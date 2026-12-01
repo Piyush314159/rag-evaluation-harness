@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q296",
+      "question_id": "DEV_Q296",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21663414.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg27036941.txt",
+        "swg21638935.txt",
+        "swg1JR53918.txt",
+        "swg21670914.txt",
+        "swg21698762.txt"
+      ],
+      "prompt_sha256": "9f7ef359bf94222236f6a88dce545702f904c2cb5b13e825f083df78fd3e1e64",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, there is no mention or information regarding whether the BPM internal Document Store works with IBM DB2 pureScale, or how to solve hanging threads occurring during startup and initialization when using IBM DB2 pureScale. Therefore, the available evidence is insufficient to answer the question.",
+      "finish_reason": "STOP",
+      "input_tokens": 6719,
+      "output_tokens": 58,
+      "usage": {
+        "promptTokenCount": 6719,
+        "candidatesTokenCount": 58,
+        "totalTokenCount": 6777,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6719
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q035",
+      "question_id": "DEV_Q035",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg22013168.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22013168.txt",
+        "swg22009964.txt",
+        "swg22013088.txt",
+        "swg21986144.txt",
+        "swg21999445.txt"
+      ],
+      "prompt_sha256": "a26c5fc7288ad306b463616c02a8b29ffe2b804a04b2724e26a5ad175f7fc4da",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "You can find the details regarding this issue in the IBM Security Bulletin titled \"IBM Security Bulletin: API Connect is affected by a Node.js denial of service vulnerability (CVE-2017-14919)\" [swg22013168.txt]. \n\nHere are the details provided regarding the vulnerability and its remediation:\n\n* **Vulnerability Summary:** Node.js is vulnerable to a denial of service caused by an uncaught exception flaw in the zlib module, where an invalid value (8) for the `windowBits` parameter allows a remote attacker to crash the application [swg22013168.txt].\n* **CVSS Base Score:** 7.5 [swg22013168.txt]\n* **Affected Products and Versions:**\n  * IBM API Connect 5.0.0.0 - 5.0.6.4 [swg22013168.txt]\n  \n* IBM API Connect 5.0.7.0 - 5.0.7.2 [swg22013168.txt]\n  * IBM API Connect 5.0.8.0 - 5.0.8.1 [swg22013168.txt]\n* **Remediation / Fixes:**\n  * For **IBM API Connect V5.0.0.0 - 5.0.6.4**: Addressed in V5.0.6.5 (APAR LI79994); find the \"APIConnect-Portal\" package on Fix Central [swg22013168.txt].\n  * For **IBM API Connect V5.0.7.0 - 5.0.7.2** and **V5.0.8.0 - 5.0.8.1**: Addressed in V5.0.8.2 (APAR LI79994); find the \"APIConnect_Management\" and \"APIConnect-Portal\" packages on Fix Central [swg22013168.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 6985,
+      "output_tokens": 468,
+      "usage": {
+        "promptTokenCount": 6985,
+        "candidatesTokenCount": 468,
+        "totalTokenCount": 7453,
+        "cachedContentTokenCount": 4076,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6985
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4076
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 2,
+      "status": "generated",
+      "cited_files": [
+        "swg22013168.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

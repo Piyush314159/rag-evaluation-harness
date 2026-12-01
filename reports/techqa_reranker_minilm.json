@@ -1,0 +1,2058 @@
+{
+  "configuration": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens_per_pair": 512,
+    "batch_size": 16,
+    "device": "mps:0",
+    "k": 5,
+    "candidate_report": "techqa_hybrid_bm25_qwen.json",
+    "candidate_report_sha256": "eecbbe7b9c40a26353fdc9ef4e9c095133ebcc97cc1d13394e4dd297401072de"
+  },
+  "dataset": {
+    "documents": 28481,
+    "records": 910,
+    "labels_sha256": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "corpus_sha256": "b8298780f88cd08835e36916fb7a28bd68e35b5de392c307c675d14803ed2862",
+    "eligible_dev_questions": 141
+  },
+  "metrics": {
+    "hybrid": {
+      "hits_at_5": 102,
+      "recall_at_5": 0.723404255319149
+    },
+    "reranker": {
+      "hits_at_5": 91,
+      "recall_at_5": 0.6453900709219859
+    }
+  },
+  "gained": [
+    "DEV_Q021",
+    "DEV_Q114",
+    "DEV_Q162",
+    "DEV_Q243"
+  ],
+  "lost": [
+    "DEV_Q011",
+    "DEV_Q016",
+    "DEV_Q039",
+    "DEV_Q052",
+    "DEV_Q068",
+    "DEV_Q080",
+    "DEV_Q108",
+    "DEV_Q158",
+    "DEV_Q193",
+    "DEV_Q196",
+    "DEV_Q209",
+    "DEV_Q216",
+    "DEV_Q239",
+    "DEV_Q266",
+    "DEV_Q305"
+  ],
+  "tracked_questions": [
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 9,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21330218.txt",
+        "swg21298897.txt",
+        "swg1IC87187.txt",
+        "swg21384937.txt",
+        "swg21574515.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "candidate_count": 26,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24042656.txt",
+        "swg27048605.txt",
+        "swg24037431.txt",
+        "swg24043360.txt",
+        "swg24041283.txt"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "DEV_Q000",
+      "reference": "swg24042191.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 17,
+      "reranker_rank": 33,
+      "reranked_top5": [
+        "swg21681385.txt",
+        "swg21675814.txt",
+        "swg21980863.txt",
+        "swg21993505.txt",
+        "swg21981870.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q002",
+      "reference": "swg21978390.txt",
+      "candidate_count": 29,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21978390.txt",
+        "swg21652999.txt",
+        "swg1LI79172.txt",
+        "swg1LI79171.txt",
+        "swg1IV92234.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q007",
+      "reference": "swg21625776.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21625776.txt",
+        "swg21613117.txt",
+        "swg21978428.txt",
+        "swg21613138.txt",
+        "swg21613144.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q008",
+      "reference": "swg21412061.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21446015.txt",
+        "swg1IT01034.txt",
+        "swg22009297.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q010",
+      "reference": "swg21317981.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21366625.txt",
+        "swg21317981.txt",
+        "swg21383033.txt",
+        "swg21365673.txt",
+        "swg21468672.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q011",
+      "reference": "swg21577379.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 7,
+      "reranked_top5": [
+        "swg1IV25299.txt",
+        "swg21556276.txt",
+        "swg22015892.txt",
+        "swg1IV09358.txt",
+        "swg21626849.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q012",
+      "reference": "swg21959723.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959723.txt",
+        "swg21980250.txt",
+        "swg21988581.txt",
+        "swg21571232.txt",
+        "swg21697329.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q013",
+      "reference": "swg21665766.txt",
+      "candidate_count": 22,
+      "hybrid_rank": 6,
+      "reranker_rank": 20,
+      "reranked_top5": [
+        "swg24039235.txt",
+        "swg24041821.txt",
+        "swg24044043.txt",
+        "swg24043530.txt",
+        "swg24037905.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q016",
+      "reference": "swg21502095.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 4,
+      "reranker_rank": 18,
+      "reranked_top5": [
+        "swg21615508.txt",
+        "swg21678244.txt",
+        "swg21267468.txt",
+        "swg21679679.txt",
+        "swg1RS02482.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q019",
+      "reference": "swg21700397.txt",
+      "candidate_count": 28,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21700397.txt",
+        "swg21701336.txt",
+        "swg21701338.txt",
+        "swg21700896.txt",
+        "swg21701272.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 9,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21330218.txt",
+        "swg21298897.txt",
+        "swg1IC87187.txt",
+        "swg21384937.txt",
+        "swg21574515.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q022",
+      "reference": "swg22005352.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 12,
+      "reranker_rank": 7,
+      "reranked_top5": [
+        "swg24038839.txt",
+        "swg24026680.txt",
+        "swg27021731.txt",
+        "swg24026220.txt",
+        "swg27050726.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q023",
+      "reference": "swg21433278.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21433278.txt",
+        "swg21627010.txt",
+        "swg21452630.txt",
+        "swg21586717.txt",
+        "swg21426871.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q025",
+      "reference": "swg21959588.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959588.txt",
+        "swg21982765.txt",
+        "swg21646081.txt",
+        "swg21682753.txt",
+        "nas8N1012543.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q027",
+      "reference": "swg21618564.txt",
+      "candidate_count": 36,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21672896.txt",
+        "swg21607277.txt",
+        "swg21274666.txt",
+        "swg27043298.txt",
+        "swg21642839.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q028",
+      "reference": "swg21975747.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21968857.txt",
+        "swg21975747.txt",
+        "swg21968674.txt",
+        "swg21976558.txt",
+        "swg22010112.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q030",
+      "reference": "swg21636533.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21636533.txt",
+        "swg21384096.txt",
+        "swg21222436.txt",
+        "swg21114927.txt",
+        "swg21390458.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q032",
+      "reference": "swg21994175.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21994175.txt",
+        "swg1IO19881.txt",
+        "swg1IO25185.txt",
+        "swg1IO25072.txt",
+        "swg24038160.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q033",
+      "reference": "swg21269136.txt",
+      "candidate_count": 29,
+      "hybrid_rank": 5,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21502873.txt",
+        "swg21447824.txt",
+        "swg1IT19589.txt",
+        "swg21454483.txt",
+        "swg21269136.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q034",
+      "reference": "swg21413628.txt",
+      "candidate_count": 38,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21254829.txt",
+        "swg21425953.txt",
+        "swg21584396.txt",
+        "nas8N1021317.txt",
+        "swg27041816.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q035",
+      "reference": "swg22013168.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22013168.txt",
+        "swg22013088.txt",
+        "swg22009964.txt",
+        "swg22008372.txt",
+        "swg21999445.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q039",
+      "reference": "swg21638268.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 5,
+      "reranker_rank": 12,
+      "reranked_top5": [
+        "swg21599391.txt",
+        "swg21662595.txt",
+        "swg24033547.txt",
+        "swg24034199.txt",
+        "swg22004117.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q040",
+      "reference": "swg21600618.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 2,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21326077.txt",
+        "swg21448961.txt",
+        "swg1PI76789.txt",
+        "swg21660794.txt",
+        "swg21600618.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "candidate_count": 26,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24042656.txt",
+        "swg27048605.txt",
+        "swg24037431.txt",
+        "swg24043360.txt",
+        "swg24041283.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q046",
+      "reference": "swg22002589.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22002589.txt",
+        "swg22003215.txt",
+        "swg1PJ44898.txt",
+        "swg21998821.txt",
+        "swg21994872.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q047",
+      "reference": "swg22013294.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 15,
+      "reranker_rank": 32,
+      "reranked_top5": [
+        "swg21985888.txt",
+        "swg21480534.txt",
+        "swg21480791.txt",
+        "swg21968434.txt",
+        "swg22011329.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q048",
+      "reference": "swg21685441.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 3,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1IV44481.txt",
+        "swg21685441.txt",
+        "swg1IV33386.txt",
+        "swg21690082.txt",
+        "swg21440410.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q050",
+      "reference": "swg21991890.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21991890.txt",
+        "swg1IT09990.txt",
+        "swg1IT09774.txt",
+        "swg1IT03166.txt",
+        "swg1IZ69877.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q051",
+      "reference": "swg21495799.txt",
+      "candidate_count": 29,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21495799.txt",
+        "swg21395151.txt",
+        "swg21647105.txt",
+        "swg21984409.txt",
+        "swg21689118.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q052",
+      "reference": "swg21500046.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 5,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21570755.txt",
+        "swg21633306.txt",
+        "swg21509220.txt",
+        "swg21557353.txt",
+        "swg21472839.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q053",
+      "reference": "swg21635341.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21668632.txt",
+        "swg21681269.txt",
+        "swg21635341.txt",
+        "swg21660216.txt",
+        "swg21389679.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q055",
+      "reference": "swg21412846.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 10,
+      "reranker_rank": 35,
+      "reranked_top5": [
+        "swg21647171.txt",
+        "swg1PM72027.txt",
+        "swg1PI37924.txt",
+        "swg1IT07256.txt",
+        "swg1PQ81425.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q063",
+      "reference": "swg21509510.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 27,
+      "reranker_rank": 14,
+      "reranked_top5": [
+        "swg1IO22832.txt",
+        "swg21694159.txt",
+        "swg27044188.txt",
+        "swg21659926.txt",
+        "swg22010133.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q064",
+      "reference": "swg21995099.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21995099.txt",
+        "swg21995658.txt",
+        "swg21995057.txt",
+        "swg21995455.txt",
+        "swg21994375.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q066",
+      "reference": "swg22000947.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 27,
+      "reranker_rank": 29,
+      "reranked_top5": [
+        "swg22011754.txt",
+        "swg22011745.txt",
+        "swg22012477.txt",
+        "swg22012862.txt",
+        "swg22015916.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q067",
+      "reference": "swg21615427.txt",
+      "candidate_count": 37,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21314783.txt",
+        "swg21682300.txt",
+        "swg1JR27250.txt",
+        "swg21660162.txt",
+        "swg21688666.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q068",
+      "reference": "swg21162896.txt",
+      "candidate_count": 39,
+      "hybrid_rank": 3,
+      "reranker_rank": 14,
+      "reranked_top5": [
+        "swg24014715.txt",
+        "swg1IC54984.txt",
+        "swg21645923.txt",
+        "swg21589867.txt",
+        "swg21555001.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q071",
+      "reference": "swg21260969.txt",
+      "candidate_count": 29,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21260969.txt",
+        "swg21420638.txt",
+        "swg21610922.txt",
+        "swg21968173.txt",
+        "swg1IV84761.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q072",
+      "reference": "swg22005345.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 5,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg22010090.txt",
+        "swg21994213.txt",
+        "swg22005345.txt",
+        "swg21982646.txt",
+        "swg22016387.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q074",
+      "reference": "swg21959169.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959169.txt",
+        "swg21970106.txt",
+        "swg21972135.txt",
+        "swg21700675.txt",
+        "swg21882703.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q077",
+      "reference": "swg21592093.txt",
+      "candidate_count": 37,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21985888.txt",
+        "swg21992076.txt",
+        "swg21968434.txt",
+        "swg22011329.txt",
+        "swg1PI59778.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q080",
+      "reference": "swg21960062.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg1IV85660.txt",
+        "swg1IV85663.txt",
+        "swg21279878.txt",
+        "nas8N1019041.txt",
+        "swg21617278.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q088",
+      "reference": "swg21320206.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 7,
+      "reranker_rank": 6,
+      "reranked_top5": [
+        "swg1PK94518.txt",
+        "swg21146678.txt",
+        "swg21588356.txt",
+        "swg21320850.txt",
+        "swg21272838.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q089",
+      "reference": "swg22002063.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22002063.txt",
+        "swg22007841.txt",
+        "swg22002192.txt",
+        "swg22013801.txt",
+        "isg3T1024723.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q090",
+      "reference": "swg21608473.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 10,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21657050.txt",
+        "swg1PM95038.txt",
+        "swg21378048.txt",
+        "swg21670973.txt",
+        "swg21609592.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q093",
+      "reference": "swg21696179.txt",
+      "candidate_count": 26,
+      "hybrid_rank": 2,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21578654.txt",
+        "swg21695182.txt",
+        "swg21696179.txt",
+        "swg21653798.txt",
+        "swg21694496.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q098",
+      "reference": "swg22013955.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 1,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg22011198.txt",
+        "swg22000553.txt",
+        "swg22016430.txt",
+        "swg22013955.txt",
+        "swg21982893.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q099",
+      "reference": "swg21652265.txt",
+      "candidate_count": 39,
+      "hybrid_rank": 7,
+      "reranker_rank": 6,
+      "reranked_top5": [
+        "swg21957777.txt",
+        "swg1PI58712.txt",
+        "swg21639861.txt",
+        "swg24041454.txt",
+        "swg24041867.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q102",
+      "reference": "swg21965783.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21965783.txt",
+        "swg21698206.txt",
+        "swg21685322.txt",
+        "swg1IV27276.txt",
+        "swg1IR33008.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q106",
+      "reference": "swg21431301.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21431301.txt",
+        "swg21429382.txt",
+        "swg21502873.txt",
+        "swg1IC58635.txt",
+        "swg1IV32346.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q108",
+      "reference": "swg27048240.txt",
+      "candidate_count": 26,
+      "hybrid_rank": 3,
+      "reranker_rank": 19,
+      "reranked_top5": [
+        "swg1IC49282.txt",
+        "swg24014780.txt",
+        "swg1IC49232.txt",
+        "swg24044832.txt",
+        "swg1IT21950.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q109",
+      "reference": "swg21995079.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21995079.txt",
+        "swg22009250.txt",
+        "swg22008470.txt",
+        "swg22005331.txt",
+        "swg22008829.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q110",
+      "reference": "swg21220832.txt",
+      "candidate_count": 39,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1PM45011.txt",
+        "swg1PI13428.txt",
+        "swg21590117.txt",
+        "swg1PM10959.txt",
+        "swg21269020.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q112",
+      "reference": "swg21672071.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21294709.txt",
+        "swg21672071.txt",
+        "swg21272551.txt",
+        "swg21260983.txt",
+        "swg1IV24963.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q114",
+      "reference": "swg21989702.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 16,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21420314.txt",
+        "swg21989702.txt",
+        "swg1PQ83744.txt",
+        "swg22006739.txt",
+        "swg21694573.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q116",
+      "reference": "swg27042065.txt",
+      "candidate_count": 40,
+      "hybrid_rank": 20,
+      "reranker_rank": 23,
+      "reranked_top5": [
+        "swg1JR48445.txt",
+        "swg21983634.txt",
+        "swg1JR51113.txt",
+        "swg1JR53176.txt",
+        "swg1JR50694.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q119",
+      "reference": "swg21997033.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21997033.txt",
+        "swg22001607.txt",
+        "swg22001558.txt",
+        "swg21693837.txt",
+        "swg21980108.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q120",
+      "reference": "swg21982354.txt",
+      "candidate_count": 28,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21982354.txt",
+        "swg21982790.txt",
+        "swg21982857.txt",
+        "swg21974431.txt",
+        "swg21699489.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q121",
+      "reference": "swg24017225.txt",
+      "candidate_count": 39,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24017225.txt",
+        "swg21380356.txt",
+        "swg21977329.txt",
+        "swg27050571.txt",
+        "swg1IT10548.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q122",
+      "reference": "swg21969653.txt",
+      "candidate_count": 28,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21969653.txt",
+        "swg1IV67500.txt",
+        "swg1IZ89276.txt",
+        "swg1IV56375.txt",
+        "swg1IV83104.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q123",
+      "reference": "swg21419540.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 15,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg27045819.txt",
+        "swg22008624.txt",
+        "swg21178479.txt",
+        "swg21981416.txt",
+        "swg21694165.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q132",
+      "reference": "swg21653905.txt",
+      "candidate_count": 39,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21416947.txt",
+        "swg21598157.txt",
+        "swg21600368.txt",
+        "swg21689595.txt",
+        "swg1PI27310.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q134",
+      "reference": "swg21512291.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21512291.txt",
+        "swg1IC99305.txt",
+        "swg1IC80983.txt",
+        "swg21585939.txt",
+        "swg21289869.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q140",
+      "reference": "swg21979066.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21979066.txt",
+        "swg21991415.txt",
+        "swg1IC72043.txt",
+        "swg1IC95710.txt",
+        "swg1JR46358.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q141",
+      "reference": "swg21701910.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 6,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg22008456.txt",
+        "swg1IV14580.txt",
+        "swg1IV94069.txt",
+        "swg21131298.txt",
+        "swg1HD54454.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q145",
+      "reference": "swg1PI47826.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 18,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21413947.txt",
+        "swg1PM16430.txt",
+        "swg1PI31876.txt",
+        "swg21324648.txt",
+        "swg21612177.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q149",
+      "reference": "swg21974106.txt",
+      "candidate_count": 34,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1IJ00849.txt",
+        "swg21687060.txt",
+        "swg1IV51227.txt",
+        "swg21450729.txt",
+        "swg21665957.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q153",
+      "reference": "swg21409481.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21409481.txt",
+        "swg21427877.txt",
+        "swg21973116.txt",
+        "swg21999085.txt",
+        "swg21983833.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q154",
+      "reference": "swg21598417.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 2,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg1IZ81446.txt",
+        "swg21588811.txt",
+        "swg1IY99622.txt",
+        "swg21619295.txt",
+        "swg21598417.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q158",
+      "reference": "swg21960062.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 1,
+      "reranker_rank": 17,
+      "reranked_top5": [
+        "swg1PK27613.txt",
+        "swg21669983.txt",
+        "swg1IZ24725.txt",
+        "swg21649074.txt",
+        "swg1PQ51755.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q161",
+      "reference": "swg21610844.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21610844.txt",
+        "swg21674718.txt",
+        "swg1IZ87137.txt",
+        "swg21970833.txt",
+        "swg21596162.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q162",
+      "reference": "swg21972146.txt",
+      "candidate_count": 26,
+      "hybrid_rank": 7,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "ibm10717319.txt",
+        "swg21972146.txt",
+        "swg22013407.txt",
+        "ibm10718799.txt",
+        "swg22013410.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q164",
+      "reference": "swg21647231.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21647231.txt",
+        "swg1IC91594.txt",
+        "swg1IT15293.txt",
+        "swg1IT16873.txt",
+        "swg1IZ69682.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q167",
+      "reference": "swg21580830.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21580830.txt",
+        "swg21621554.txt",
+        "swg21403468.txt",
+        "swg21580859.txt",
+        "swg21997793.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q171",
+      "reference": "swg1PI34677.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg1PI34677.txt",
+        "swg1PI38040.txt",
+        "swg21392024.txt",
+        "swg21678209.txt",
+        "swg21640838.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q174",
+      "reference": "swg21658019.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21992029.txt",
+        "swg21658019.txt",
+        "swg1IV31462.txt",
+        "swg1LO54742.txt",
+        "swg1LO49321.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q175",
+      "reference": "swg21578744.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21994264.txt",
+        "swg21657970.txt",
+        "swg1IT15344.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q176",
+      "reference": "swg21578744.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21994264.txt",
+        "swg21697119.txt",
+        "swg1IT15344.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q181",
+      "reference": "swg21569933.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 12,
+      "reranker_rank": 28,
+      "reranked_top5": [
+        "swg21373023.txt",
+        "swg21336572.txt",
+        "swg21367735.txt",
+        "swg21485350.txt",
+        "swg1IY60474.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q182",
+      "reference": "swg22010090.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 2,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg22005345.txt",
+        "swg21982646.txt",
+        "swg22010090.txt",
+        "swg21994213.txt",
+        "swg22016387.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q183",
+      "reference": "swg21607690.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21607690.txt",
+        "swg21622160.txt",
+        "swg21660373.txt",
+        "swg21607701.txt",
+        "swg21468340.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q184",
+      "reference": "swg21584783.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1IC59660.txt",
+        "swg21584783.txt",
+        "swg21405864.txt",
+        "swg1IC50351.txt",
+        "swg1IC53246.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q186",
+      "reference": "swg21608744.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21608744.txt",
+        "swg1IZ50762.txt",
+        "swg1IC59041.txt",
+        "swg21963426.txt",
+        "swg21607474.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q187",
+      "reference": "swg22007002.txt",
+      "candidate_count": 27,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg22006996.txt",
+        "swg22011198.txt",
+        "swg21699440.txt",
+        "swg22016430.txt",
+        "swg22011324.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q188",
+      "reference": "swg21614208.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21614208.txt",
+        "swg21970414.txt",
+        "swg27042331.txt",
+        "swg21421547.txt",
+        "swg21503121.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q192",
+      "reference": "swg21511831.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21511831.txt",
+        "swg1PM50525.txt",
+        "swg21504910.txt",
+        "swg21444021.txt",
+        "swg21405348.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q193",
+      "reference": "swg22005197.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 5,
+      "reranker_rank": 7,
+      "reranked_top5": [
+        "swg1IZ52452.txt",
+        "swg1IY96876.txt",
+        "swg21568039.txt",
+        "swg1IY92774.txt",
+        "swg21569063.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q196",
+      "reference": "swg21577970.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg1PI53225.txt",
+        "swg21484890.txt",
+        "swg21903724.txt",
+        "swg21489344.txt",
+        "swg22005394.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q201",
+      "reference": "swg21679979.txt",
+      "candidate_count": 39,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1JR49376.txt",
+        "swg1IO18661.txt",
+        "swg1IV10151.txt",
+        "swg1JR43920.txt",
+        "swg21373330.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q202",
+      "reference": "swg21631478.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 10,
+      "reranker_rank": 14,
+      "reranked_top5": [
+        "swg21681385.txt",
+        "swg21455149.txt",
+        "swg21661861.txt",
+        "swg22010179.txt",
+        "swg21622513.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q204",
+      "reference": "swg21903101.txt",
+      "candidate_count": 39,
+      "hybrid_rank": 25,
+      "reranker_rank": 35,
+      "reranked_top5": [
+        "swg21416949.txt",
+        "swg21248678.txt",
+        "swg1PK88559.txt",
+        "swg21636184.txt",
+        "swg21994798.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q206",
+      "reference": "swg21672071.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21294709.txt",
+        "swg21682650.txt",
+        "swg21672071.txt",
+        "swg21272551.txt",
+        "swg1IV24963.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q208",
+      "reference": "swg21691034.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21691034.txt",
+        "swg21631337.txt",
+        "swg21678209.txt",
+        "swg1PM83453.txt",
+        "swg21687031.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q209",
+      "reference": "swg21696083.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 2,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg22013486.txt",
+        "swg21385716.txt",
+        "swg21385713.txt",
+        "swg21437964.txt",
+        "swg21978402.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q210",
+      "reference": "swg21067352.txt",
+      "candidate_count": 37,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg24035184.txt",
+        "swg1PK83238.txt",
+        "swg21613091.txt",
+        "swg21980823.txt",
+        "swg22006979.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q211",
+      "reference": "swg27050154.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg27050154.txt",
+        "swg21669244.txt",
+        "swg1PK71909.txt",
+        "swg21315303.txt",
+        "swg1PK82134.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q213",
+      "reference": "swg21648471.txt",
+      "candidate_count": 28,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21648471.txt",
+        "swg1IO19036.txt",
+        "swg21977629.txt",
+        "swg21631559.txt",
+        "swg27039472.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q216",
+      "reference": "swg21480262.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 4,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg1PI41915.txt",
+        "swg21477414.txt",
+        "swg21475365.txt",
+        "swg21489105.txt",
+        "swg21480132.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q218",
+      "reference": "swg21984588.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 5,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21984588.txt",
+        "swg1IT15252.txt",
+        "swg27048182.txt",
+        "swg1IT23719.txt",
+        "swg1IT20918.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q220",
+      "reference": "swg21960375.txt",
+      "candidate_count": 29,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21693254.txt",
+        "swg21693255.txt",
+        "swg21960375.txt",
+        "swg21694133.txt",
+        "swg21694215.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q221",
+      "reference": "swg21452870.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 18,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21661534.txt",
+        "swg21681552.txt",
+        "swg22007790.txt",
+        "swg21454982.txt",
+        "swg21631488.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q224",
+      "reference": "swg21696267.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21696267.txt",
+        "swg27042922.txt",
+        "swg21422185.txt",
+        "swg1HE12127.txt",
+        "swg21967575.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q229",
+      "reference": "swg21609958.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21609958.txt",
+        "swg21975251.txt",
+        "swg1JR49197.txt",
+        "swg1JR48851.txt",
+        "swg21680825.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q230",
+      "reference": "swg21066791.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21066791.txt",
+        "swg21304219.txt",
+        "swg1IZ26787.txt",
+        "swg21268440.txt",
+        "swg1PM35999.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q234",
+      "reference": "swg21666489.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21666489.txt",
+        "swg21666485.txt",
+        "swg21686901.txt",
+        "swg24036288.txt",
+        "swg21610171.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q235",
+      "reference": "swg22001630.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22001630.txt",
+        "swg21990404.txt",
+        "swg22000904.txt",
+        "swg21981838.txt",
+        "swg22005123.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q239",
+      "reference": "swg21330011.txt",
+      "candidate_count": 38,
+      "hybrid_rank": 2,
+      "reranker_rank": 18,
+      "reranked_top5": [
+        "swg21693563.txt",
+        "swg21636377.txt",
+        "swg1PK40663.txt",
+        "swg21255195.txt",
+        "swg21439062.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q242",
+      "reference": "swg21641516.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21641516.txt",
+        "swg21569731.txt",
+        "swg21666135.txt",
+        "swg24030121.txt",
+        "swg21569970.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q243",
+      "reference": "swg21684407.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 9,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21646672.txt",
+        "swg21578708.txt",
+        "swg21684407.txt",
+        "swg1PI33867.txt",
+        "swg21533898.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q244",
+      "reference": "swg21694876.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21959867.txt",
+        "swg21694876.txt",
+        "swg21578276.txt",
+        "swg21989865.txt",
+        "swg21991341.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q245",
+      "reference": "swg21988389.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1PK63779.txt",
+        "swg21988389.txt",
+        "swg1PM40488.txt",
+        "swg21576767.txt",
+        "swg1PI33287.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q249",
+      "reference": "swg21998663.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21998663.txt",
+        "swg21998648.txt",
+        "swg21984565.txt",
+        "swg22001468.txt",
+        "swg21696120.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q253",
+      "reference": "swg27042658.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 26,
+      "reranker_rank": 32,
+      "reranked_top5": [
+        "swg22016051.txt",
+        "swg21976776.txt",
+        "swg21972840.txt",
+        "swg21992262.txt",
+        "swg21979435.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q254",
+      "reference": "swg21980860.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21980860.txt",
+        "swg21047577.txt",
+        "swg1PI62725.txt",
+        "swg1VM65531.txt",
+        "swg21251898.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q257",
+      "reference": "swg21959281.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959281.txt",
+        "swg21381100.txt",
+        "swg21628185.txt",
+        "swg21407069.txt",
+        "swg1OA24546.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q258",
+      "reference": "swg21653905.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 19,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg21668764.txt",
+        "swg21283098.txt",
+        "swg21420277.txt",
+        "swg21598157.txt",
+        "swg21689595.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q260",
+      "reference": "swg24041394.txt",
+      "candidate_count": 33,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24041394.txt",
+        "swg21977175.txt",
+        "swg21969251.txt",
+        "swg21970193.txt",
+        "swg1PM25595.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q261",
+      "reference": "swg1PI47826.txt",
+      "candidate_count": 36,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21413947.txt",
+        "swg21612177.txt",
+        "swg1PM16430.txt",
+        "swg21377025.txt",
+        "swg1PI31876.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q262",
+      "reference": "swg21412846.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 11,
+      "reranker_rank": 34,
+      "reranked_top5": [
+        "swg21647171.txt",
+        "swg1PI37924.txt",
+        "swg1PM72027.txt",
+        "swg1IT07256.txt",
+        "swg21655250.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q263",
+      "reference": "swg21675742.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21675742.txt",
+        "swg1IC89823.txt",
+        "swg1IT13510.txt",
+        "swg1IT05663.txt",
+        "swg1IT10390.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q266",
+      "reference": "swg24037641.txt",
+      "candidate_count": 25,
+      "hybrid_rank": 1,
+      "reranker_rank": 18,
+      "reranked_top5": [
+        "swg24016094.txt",
+        "swg21589303.txt",
+        "swg21633291.txt",
+        "swg21688209.txt",
+        "swg24015280.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q267",
+      "reference": "swg21606028.txt",
+      "candidate_count": 32,
+      "hybrid_rank": 4,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg1PI08174.txt",
+        "swg21397517.txt",
+        "swg21403623.txt",
+        "swg21633910.txt",
+        "swg21606028.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q268",
+      "reference": "swg1PI53566.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg1PI53566.txt",
+        "swg1IT19921.txt",
+        "swg24041964.txt",
+        "swg1PI58594.txt",
+        "swg1PI87029.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q271",
+      "reference": "swg24031674.txt",
+      "candidate_count": 39,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21500252.txt",
+        "swg21514851.txt",
+        "swg24031674.txt",
+        "swg27035840.txt",
+        "swg21486231.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q275",
+      "reference": "swg21417266.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 8,
+      "reranker_rank": 7,
+      "reranked_top5": [
+        "swg21425997.txt",
+        "swg1IV43168.txt",
+        "swg1IZ85950.txt",
+        "swg1IV01234.txt",
+        "swg1IV45947.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q277",
+      "reference": "swg21665086.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg1PI40314.txt",
+        "swg1PI34548.txt",
+        "swg21960224.txt",
+        "swg1PI34088.txt",
+        "swg21665086.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q279",
+      "reference": "swg21988939.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21988939.txt",
+        "swg1LI73904.txt",
+        "swg1PI74740.txt",
+        "swg21996128.txt",
+        "swg21654456.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q281",
+      "reference": "swg21975568.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21975568.txt",
+        "swg21696173.txt",
+        "swg21998265.txt",
+        "swg27042940.txt",
+        "swg1IO25819.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q282",
+      "reference": "swg21978428.txt",
+      "candidate_count": 27,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21978428.txt",
+        "swg21674676.txt",
+        "swg21623766.txt",
+        "swg21613144.txt",
+        "swg21625776.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q283",
+      "reference": "swg21592093.txt",
+      "candidate_count": 35,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21480534.txt",
+        "swg21482957.txt",
+        "swg21486939.txt",
+        "swg21968944.txt",
+        "swg21486099.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q287",
+      "reference": "swg22001558.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22001558.txt",
+        "swg21980108.txt",
+        "swg22001607.txt",
+        "swg22002430.txt",
+        "swg21999055.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q288",
+      "reference": "swg21639640.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "swg22014521.txt",
+        "swg21639640.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q291",
+      "reference": "swg21639640.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 1,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "swg21639640.txt",
+        "swg22014521.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q292",
+      "reference": "swg21566663.txt",
+      "candidate_count": 30,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21566663.txt",
+        "swg21672570.txt",
+        "swg21967984.txt",
+        "swg1PJ39412.txt",
+        "swg21662484.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q296",
+      "reference": "swg21663414.txt",
+      "candidate_count": 37,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21698892.txt",
+        "swg21640607.txt",
+        "swg21698762.txt",
+        "swg27047361.txt",
+        "swg1JR55793.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q299",
+      "reference": "swg21500040.txt",
+      "candidate_count": 35,
+      "hybrid_rank": 3,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21500040.txt",
+        "swg21675316.txt",
+        "swg21418544.txt",
+        "swg21685180.txt",
+        "swg21421783.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q302",
+      "reference": "swg21412061.txt",
+      "candidate_count": 36,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21446015.txt",
+        "swg1IT01034.txt",
+        "swg21308138.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q304",
+      "reference": "swg21612222.txt",
+      "candidate_count": 34,
+      "hybrid_rank": 1,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg1IT16244.txt",
+        "swg1IC88020.txt",
+        "swg1IT04877.txt",
+        "swg21504129.txt",
+        "swg21612222.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q305",
+      "reference": "swg21656263.txt",
+      "candidate_count": 31,
+      "hybrid_rank": 3,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg22010233.txt",
+        "swg22016849.txt",
+        "swg21992627.txt",
+        "swg21998523.txt",
+        "swg1PI41576.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q306",
+      "reference": "swg21642839.txt",
+      "candidate_count": 37,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21642839.txt",
+        "swg1IO26281.txt",
+        "swg21676844.txt",
+        "swg21597217.txt",
+        "swg21694159.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q307",
+      "reference": "swg22014367.txt",
+      "candidate_count": 25,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21986593.txt",
+        "swg22014367.txt",
+        "swg21966723.txt",
+        "swg21999421.txt",
+        "swg21902519.txt"
+      ]
+    }
+  ]
+}

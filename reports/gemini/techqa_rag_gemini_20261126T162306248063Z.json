@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q116",
+      "question_id": "DEV_Q116",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg27042065.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg1PM32868.txt",
+        "swg27038754.txt",
+        "swg1IY58050.txt",
+        "swg1JR47011.txt",
+        "swg1PI84377.txt"
+      ],
+      "prompt_sha256": "aac1ac3777a83b44200308a9fa362e12c85e9881226b6a9af0c81f345603fc3b",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer whether it is possible to upgrade from IBM Business Process Manager (BPM) 8.5 to 8.5.5 [swg27038754.txt, swg1JR47011.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 4793,
+      "output_tokens": 65,
+      "usage": {
+        "promptTokenCount": 4793,
+        "candidatesTokenCount": 65,
+        "totalTokenCount": 4858,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4793
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

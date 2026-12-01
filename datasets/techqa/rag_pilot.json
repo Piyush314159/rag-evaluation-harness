@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "itnm_answer",
+    "question_id": "DEV_Q043",
+    "exclude_sources": [],
+    "expected_behavior": "answer"
+  },
+  {
+    "case_id": "db2_alternative_source",
+    "question_id": "DEV_Q055",
+    "exclude_sources": [],
+    "expected_behavior": "answer"
+  },
+  {
+    "case_id": "itnm_abstention",
+    "question_id": "DEV_Q043",
+    "exclude_sources": ["swg24042656.txt"],
+    "expected_behavior": "abstain"
+  }
+]

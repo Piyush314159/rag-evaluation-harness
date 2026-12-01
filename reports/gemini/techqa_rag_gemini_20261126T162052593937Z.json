@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q099",
+      "question_id": "DEV_Q099",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21652265.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21639861.txt",
+        "swg1PI58712.txt",
+        "swg21675899.txt",
+        "swg1PI35893.txt",
+        "swg21660979.txt"
+      ],
+      "prompt_sha256": "50ff0ac70bb488f752538faa952ba45065d09ecd6bd46a9dc4d903cb402ac34b",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer whether ITCAM Agent for WebSphere Applications 7.2.0.0.7 is available.",
+      "finish_reason": "STOP",
+      "input_tokens": 4403,
+      "output_tokens": 34,
+      "usage": {
+        "promptTokenCount": 4403,
+        "candidatesTokenCount": 34,
+        "totalTokenCount": 4437,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4403
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

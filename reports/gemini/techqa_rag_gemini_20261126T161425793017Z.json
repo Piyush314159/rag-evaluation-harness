@@ -1,0 +1,725 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q260",
+      "question_id": "DEV_Q260",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg24041394.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg24041394.txt",
+        "swg21973254.txt",
+        "swg21969251.txt",
+        "swg1JR55455.txt",
+        "swg21977175.txt"
+      ],
+      "prompt_sha256": "8c0a51a23ac2f0b994e64089fe4489de3af7ccf6a9abd7a57ebc62dd153b925f",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer the question regarding the specific details of the crash, VerifyError, or bytecodes, as those technical details are not mentioned in the provided text. \n\nHowever, the sources do confirm that PI50993 addresses Apache HTTPComponents vulnerabilities (CVE-2012-6153, CVE-2014-3577) in WebSphere Application Server [swg24041394.txt]. Applying this fix hides the Apache HttpComponents libraries so they are no longer visible to applications [swg24041394.txt, swg21969251.txt], which can lead to a `NoClassDefFoundError` if an application relies on them [swg24041394.txt, swg21969251.txt, swg1JR55455.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 6566,
+      "output_tokens": 207,
+      "usage": {
+        "promptTokenCount": 6566,
+        "candidatesTokenCount": 207,
+        "totalTokenCount": 6773,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6566
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg24041394.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q035",
+      "question_id": "DEV_Q035",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg22013168.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22013168.txt",
+        "swg22009964.txt",
+        "swg22013088.txt",
+        "swg21986144.txt",
+        "swg21999445.txt"
+      ],
+      "prompt_sha256": "a26c5fc7288ad306b463616c02a8b29ffe2b804a04b2724e26a5ad175f7fc4da",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "You can find the details regarding this security bulletin in the IBM Security Bulletin for API Connect (CVE-2017-14919) [swg22013168.txt]. \n\nHere is the summary of the details provided:\n* **Vulnerability Description:** Node.js is vulnerable to a denial of service caused by an uncaught exception flaw in the zlib module, where an invalid value (8) for the `windowBits` parameter allows a remote attacker to crash the application [swg22013168.txt].\n* **CVSS Base Score:** 7.5 [swg22013168.txt]\n* **Affected Products and Versions:** \n  * IBM API Connect 5.0.0.0 - 5.0.6.4 [swg22013168.txt]\n  * IBM API Connect 5.0.7.0 - 5.0.7.2 [swg22013168.txt]\n  * IBM API Connect 5.0.8.0 - 5.0.8.1 [swg22013168.txt]\n* **Remediation / Fixes:**\n  * For versions 5.0.0.0 - 5.0.6.4, it is addressed in IBM API Connect V5.0.6.5 (APAR LI79994); follow Fix Central links to find the \"APIConnect-Portal\" package [swg22013168.txt].\n  * For versions 5.0.7.0 - 5.0.7.2 and 5.0.8.0 - 5.0.8.1, it is addressed in IBM API Connect V5.0.8.2 (APAR LI79994); follow Fix Central links to find the \"APIConnect_Management\" and \"APIConnect-Portal\" packages [swg22013168.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 6985,
+      "output_tokens": 455,
+      "usage": {
+        "promptTokenCount": 6985,
+        "candidatesTokenCount": 455,
+        "totalTokenCount": 7440,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6985
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg22013168.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q010",
+      "question_id": "DEV_Q010",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21317981.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21317981.txt",
+        "swg21383033.txt",
+        "swg21366625.txt",
+        "swg21468672.txt",
+        "swg21385669.txt"
+      ],
+      "prompt_sha256": "a10860c65ccd8df9d52371d609bf17be9632b7ed8d7075cc53a08a4b2b5e0e26",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer the question, as the sources do not contain information specific to a Portal 8.5 environment.",
+      "finish_reason": "STOP",
+      "input_tokens": 5277,
+      "output_tokens": 33,
+      "usage": {
+        "promptTokenCount": 5277,
+        "candidatesTokenCount": 33,
+        "totalTokenCount": 5310,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5277
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q292",
+      "question_id": "DEV_Q292",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21566663.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21566663.txt",
+        "swg21672570.txt",
+        "swg21967984.txt",
+        "swg1PJ43446.txt",
+        "swg1PJ43553.txt"
+      ],
+      "prompt_sha256": "32208ede3a90da688176d30b3b34e344029c561cf099275db247dfe3e8c5f5a2",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "When the FileNet Content Engine Health Page displays red icons next to the Fixed Content Devices and Storage Areas (reporting them as unavailable even though users can add and access content), it is typically caused by the Content Engine Bootstrap User lacking sufficient access rights [swg21566663.txt]. \n\nBuilding the information on the Content Engine Health Page uses the Content Engine Bootstrap user account [swg21967984.txt]. If this bootstrap user does not have permissions on the Object Stores, the health page information cannot be assembled properly, resulting in errors such as `E_ACCESS_DENIED` in the log [swg21566663.txt, swg21967984.txt].\n\n### Resolving the Problem\n\nTo correct the issue, ensure that the Content Engine Bootstrap User has Full Control over the Object Store and all associated Storage Areas [swg21566663.txt, swg21967984.txt]:\n\n**Using ACCE:**\n1. Open the object store [swg21967984.txt].\n2. Expand **Storage** [swg21967984.txt].\n3. Expand **Storage Areas** [swg21967984.txt].\n4. Open the storage area [swg21967984.txt].\n5. Select the **Security** tab and verify that the user/bootstrap user has Full Control [swg21566663.txt, swg21967984.txt].\n\n**Using FEM:**\n1. Right-click on the Object Store and choose **Properties** (or open the object store properties) [swg21566663.txt, swg21967984.txt].\n2. Select the **Properties** tab and choose the **All Properties** radio button to view the Storage Area property name [swg21566663.txt, swg21967984.txt].\n3. Click on the drop-down list (or select the dropdown next to the \"Storage Areas\" property) to select the specific Storage Area [swg21566663.txt, swg21967984.txt].\n4. The Storage Area properties screen will appear [swg21566663.txt].\n5. Verify that the **Security** tab allows the Content Engine Bootstrap User / user Full Control [swg21566663.txt, swg21672570.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 8538,
+      "output_tokens": 590,
+      "usage": {
+        "promptTokenCount": 8538,
+        "candidatesTokenCount": 590,
+        "totalTokenCount": 9128,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8538
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21566663.txt",
+        "swg21967984.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q109",
+      "question_id": "DEV_Q109",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21995079.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21995079.txt",
+        "swg22009250.txt",
+        "swg21994213.txt",
+        "swg22008470.txt",
+        "swg21995532.txt"
+      ],
+      "prompt_sha256": "4d2e0071c3d851d8d569398dbcd4bda50c48d3495f2f03be94b0ba99c0d33b6e",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "You can find the details regarding Security Bulletin: Authentication vulnerability affects IBM Integration Bus V10.0.0.4 onwards (CVE-2016-8918) in source `swg21995079.txt` [swg21995079.txt]. \n\nHere are the key details provided in that source:\n\n* **Summary:** In IBM Integration Bus V10.0.0.4 and later versions, web user accounts can be authenticated against an LDAP server, but under some circumstances, it is possible for a remote user to be authenticated without providing valid credentials [swg21995079.txt].\n* **Vulnerability Details:** \n  * **CVEID:** CVE-2016-8918 [swg21995079.txt]\n  * **Description:** In non-default configurations, IBM Integration Bus could allow a remote user to authenticate without providing valid credentials [swg21995079.txt].\n  * **CVSS Base Score:** 5.9 [swg21995079.txt]\n  * **CVSS Vector:** `(CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N)` [swg21995079.txt]\n* **Affected Products and Versions:** IBM Integration Bus V10 [swg21995079.txt].\n* **Remediation/Fixes:** \n  * **Product VRMF:** IBM Integration Bus V10 [swg21995079.txt]\n  * **APAR:** IT15920 [swg21995079.txt]\n  * **Remediation/Fix:** The APAR is available in Fix Pack 10.0.0.7 (available at https://www-304.ibm.com/support/docview.wss?uid=swg24043068) [swg21995079.txt].\n* **Workarounds and Mitigations:** None [swg21995079.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 6327,
+      "output_tokens": 510,
+      "usage": {
+        "promptTokenCount": 6327,
+        "candidatesTokenCount": 510,
+        "totalTokenCount": 6837,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6327
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21995079.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q098",
+      "question_id": "DEV_Q098",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg22013955.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22013955.txt",
+        "swg22016430.txt",
+        "swg22011198.txt",
+        "swg21985335.txt",
+        "swg21971058.txt"
+      ],
+      "prompt_sha256": "bda019e578cb2eef3529c796e209c9fecff8dac585c74512dc7d9f6a5b27f546",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Information regarding the Security Bulletin for multiple vulnerabilities identified in the IBM Java SDK affecting WebSphere Service Registry and Repository and WebSphere Service Registry and Repository Studio (associated with CVE-2018-2633) can be found in source file `swg22013955.txt` [swg22013955.txt]. \n\nHere are the details provided in that source:\n* **Summary:** Multiple vulnerabilities in IBM® SDK Java™ Technology Edition, Version 6 used by WebSphere Service Registry and Repository and WebSphere Service Registry and Repository Studio, disclosed as part of the January 2018 IBM Java SDK updates [swg22013955.txt].\n* **Vulnerability Details for CVE-2018-2633:**\n  * **Description:** An unspecified vulnerability related to the Java SE JNDI component could allow an unauthenticated attacker to take control of the system [swg22013955.txt].\n  * **CVSS Base Score:** 8.3 [swg22013955.txt]\n  * **CVSS Vector:** `(CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H)` [swg22013955.txt]\n* **Affected Products and Versions:** WebSphere Service Registry and Repository V8.5 and V8.0, and WebSphere Service Registry and Repository Studio V8.5 [swg22013955.txt].\n* **Remediation/Fixes:** \n  * For WebSphere Service Registry and Repository Studio, upgrade to version `V8.5.6.1_IJ04332` [swg22013955.txt].\n  * For WebSphere Service Registry and Repository, the issues are addressed by WebSphere Application Server (specifically WebSphere Application Server V8.5.5 for WSRR V8.5, and WebSphere Application Server V8.0 for WSRR V8.0) [swg22013955.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 6357,
+      "output_tokens": 487,
+      "usage": {
+        "promptTokenCount": 6357,
+        "candidatesTokenCount": 487,
+        "totalTokenCount": 6844,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6357
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg22013955.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q080",
+      "question_id": "DEV_Q080",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21960062.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21960062.txt",
+        "swg21617278.txt",
+        "swg1IV85660.txt",
+        "swg1IV85663.txt",
+        "swg1IV09210.txt"
+      ],
+      "prompt_sha256": "af6128d24c840a6d43778adeb54dd4aaa402d23527b9e31388941b685dd31512",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to explain why the `OUTPUT_TYPE` specified in the properties file for the custom scripting feature is ignored, as the sources do not state that it *is* ignored [swg21960062.txt]. Instead, the documentation specifies that `OUTPUT_TYPE` defines the type of the first token (accepting STRING, INTEGER, or FLOAT) and details how each type behaves when configured [swg21960062.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 14921,
+      "output_tokens": 109,
+      "usage": {
+        "promptTokenCount": 14921,
+        "candidatesTokenCount": 109,
+        "totalTokenCount": 15030,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14921
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21960062.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q046",
+      "question_id": "DEV_Q046",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg22002589.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22002589.txt",
+        "swg21994872.txt",
+        "swg27020669.txt",
+        "swg21985623.txt",
+        "swg21998821.txt"
+      ],
+      "prompt_sha256": "0af8397805502c228670b2403e5f63c5f70550178819d3c662fa07de59d391f0",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, case workers who created the Box collaboration folder are assigned Viewer/Uploader permission on that folder [swg22002589.txt]. They cannot have a permission higher than editor (such as Editor/Co-owner/Owner) because case workers have Viewer/Uploader permission by default, and allowing higher permissions or deletion capabilities could result in missing data in the associated cases [swg22002589.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 4137,
+      "output_tokens": 99,
+      "usage": {
+        "promptTokenCount": 4137,
+        "candidatesTokenCount": 99,
+        "totalTokenCount": 4236,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4137
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg22002589.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q033",
+      "question_id": "DEV_Q033",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21269136.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21622313.txt",
+        "swg21987398.txt",
+        "swg1IT19589.txt",
+        "swg21454483.txt",
+        "swg21269136.txt"
+      ],
+      "prompt_sha256": "c64fb09cb1ebc2a96f515bfa41d9b1606ecc4b2cf976b8cb536e60168a7c6134",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to fully explain why the payload is getting truncated or how to workaround payload truncation for a `syslog-TCP` log target on DataPower Gateways. \n\nHowever, the sources provide the following related information regarding DataPower log actions and log targets:\n* When configuring a **Log Action**, options such as `syslog://`, `syslog-tcp://`, and `syslog-tcpssl://` in the Destination field are **not supported** and can result in unparseable log messages [swg21454483.txt]. \n* To use a log action with syslog or syslog-ng, the workaround is to create a specific log category and a log target of type `syslog` or `syslog-ng`, set event subscriptions, and then configure the Log Action to select the logging category under the Log Type list rather than selecting an unsupported destination [swg21454483.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 4901,
+      "output_tokens": 209,
+      "usage": {
+        "promptTokenCount": 4901,
+        "candidatesTokenCount": 209,
+        "totalTokenCount": 5110,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4901
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21454483.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q271",
+      "question_id": "DEV_Q271",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg24031674.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg24031674.txt",
+        "swg1JR43608.txt",
+        "swg21514851.txt",
+        "swg27024345.txt",
+        "swg27035840.txt"
+      ],
+      "prompt_sha256": "32690a10b436915848e364ef80956aa4aa24ba139c2f88961ae3819629510dd0",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, here are the answers regarding Parascript FieldScript for IBM Datacap Taskmaster Capture:\n\n* **Postal Database Components:** The United States Postal Service (USPS) database is contained on an associated data disk that is available for download through Passport Advantage [swg24031674.txt]. Note that the address information in this USPS database is automatically disabled 105 days after the date of issue [swg24031674.txt]. \n* **Other Questions:** The provided sources are insufficient to answer your questions regarding why multiple values in the vocabulary file are overridden, how to access the postal database, or whether Parascript helps achieve better recognition.",
+      "finish_reason": "STOP",
+      "input_tokens": 5825,
+      "output_tokens": 149,
+      "usage": {
+        "promptTokenCount": 5825,
+        "candidatesTokenCount": 149,
+        "totalTokenCount": 5974,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5825
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 2,
+      "status": "generated",
+      "cited_files": [
+        "swg24031674.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q224",
+      "question_id": "DEV_Q224",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21696267.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21696267.txt",
+        "swg1HE12127.txt",
+        "swg27042922.txt",
+        "swg21422185.txt",
+        "swg1HE12624.txt"
+      ],
+      "prompt_sha256": "4e5b0a47f90b351a608eca92d4bf77834ea171e6c72794dd0f5f7a63667d8e63",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "To set the HttpOnly and secure flags in Oracle WebLogic 12c to secure IBM Atlas, follow these steps:\n\n1. Undeploy any existing PolicyAtlas deployments using the Oracle WebLogic console [swg21696267.txt].\n2. Open the `PolicyAtlas.ear` file using a tool like 7zip or a similar tool, and update the `weblogic.xml` file (or locate `weblogic.xml` in the `$DOMAIN_HOME/servers/<APPSERVER NAME>/tmp/_WL_user/<APPLICATION NAME>/<random_string>/war/WEB-INF` directory) to include the session-descriptor configurations [swg21696267.txt, swg27042922.txt]:\n\n```xml\n<wls:session-descriptor>\n<wls:cookie-secure>true</wls:cookie-secure>\n<wls:cookie-http-only>true</wls:cookie-http-only>\n<wls:url-rewriting-enabled>false</wls:url-rewriting-enabled>\n</wls:session-descriptor>\n```\n*(Note: Source swg27042922.txt lists the tags as `<cookie-http-only>`, `<cookie-secure>`, and `<cookie-rewriting-enabled>` without the `wls:` prefix, and source swg21696267.txt uses `<wls:cookie-secure>`, `<wls:cookie-http-only>`, and `<wls:url-rewriting-enabled>`)* [swg21696267.txt, swg27042922.txt].\n\n3. Save the changes by updating the ear file [swg21696267.txt].\n4. Redeploy the updated ear file using the Oracle WebLogic console [swg21696267.txt].\n5. Restart the application server for the changes to take effect [swg27042922.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 3595,
+      "output_tokens": 458,
+      "usage": {
+        "promptTokenCount": 3595,
+        "candidatesTokenCount": 458,
+        "totalTokenCount": 4053,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3595
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21696267.txt",
+        "swg27042922.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q030",
+      "question_id": "DEV_Q030",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21636533.txt",
+      "reference_in_top5": true,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21636533.txt",
+        "swg21384096.txt",
+        "swg21562190.txt",
+        "swg21625834.txt",
+        "swg21252051.txt"
+      ],
+      "prompt_sha256": "1a9c8f9f9e2e4d7572164510c782ef04a874deb45f0772588d8fb9507552bd51",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "To write verbose gc output to a log file other than the default location on HP-UX, you need to configure it by adding specific parameters to the generic JVM arguments [swg21636533.txt, swg21562190.txt]. \n\nFor HP, add the following parameters to the generic JVM arguments:\n* `-XX:+PrintGCDetails` [swg21636533.txt]\n* `-XX:+PrintGCDateStamps` [swg21636533.txt]\n* `-XX:+PrintHeapAtGC` [swg21636533.txt]\n* `-Xverbosegc:file=/tmp/gc_pid$$.vgc` (where `$$` maps to the PID of the java process) [swg21636533.txt]\n\nTo enable log file rotation, you can also add:\n* `-XX:+UseGCLogFileRotation` [swg21636533.txt]\n* `-XX:NumberOfGCLogFiles=10` [swg21636533.txt]\n* `-XX:GCLogFileSize=10M` [swg21636533.txt]\n\nAlternatively, outside of the WebSphere generic JVM arguments context, the command-line format to send `-Xverbosegc` output to a text file (such as `yourApp_pid<pid>.vgc`) is:\n`java -Xverbosegc:file=yourApp_pid<pid>.vgc yourApp` [swg21562190.txt]",
+      "finish_reason": "STOP",
+      "input_tokens": 3757,
+      "output_tokens": 367,
+      "usage": {
+        "promptTokenCount": 3757,
+        "candidatesTokenCount": 367,
+        "totalTokenCount": 4124,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3757
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21562190.txt",
+        "swg21636533.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q296",
+      "question_id": "DEV_Q296",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21663414.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg27036941.txt",
+        "swg21638935.txt",
+        "swg1JR53918.txt",
+        "swg21670914.txt",
+        "swg21698762.txt"
+      ],
+      "prompt_sha256": "9f7ef359bf94222236f6a88dce545702f904c2cb5b13e825f083df78fd3e1e64",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, there is no mention of IBM DB2 pureScale or whether the BPM internal Document Store works with it. Therefore, the available evidence is insufficient to answer the question.",
+      "finish_reason": "STOP",
+      "input_tokens": 6719,
+      "output_tokens": 39,
+      "usage": {
+        "promptTokenCount": 6719,
+        "candidatesTokenCount": 39,
+        "totalTokenCount": 6758,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6719
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q204",
+      "question_id": "DEV_Q204",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21903101.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21243594.txt",
+        "swg21245727.txt",
+        "swg21973067.txt",
+        "swg21630331.txt",
+        "swg21994798.txt"
+      ],
+      "prompt_sha256": "afe35b2b596476fedc7d86498ca2661225732590f07cded269aeb3da54eac39a",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to recommend a specific WTX version to upgrade to.",
+      "finish_reason": "STOP",
+      "input_tokens": 4616,
+      "output_tokens": 22,
+      "usage": {
+        "promptTokenCount": 4616,
+        "candidatesTokenCount": 22,
+        "totalTokenCount": 4638,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4616
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "case_id": "dev_q021",
+      "question_id": "DEV_Q021",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21298897.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg1IC87187.txt",
+        "swg21574515.txt",
+        "swg1IC99511.txt",
+        "swg1IC83678.txt",
+        "swg21642398.txt"
+      ],
+      "prompt_sha256": "da1e8e0faad0fd111f984882c5bb20f0df87e46f2c1bc9e45a3b20b946d2b23f",
+      "status": "generation_error",
+      "error": "HTTP 429 RESOURCE_EXHAUSTED"
+    }
+  ]
+}

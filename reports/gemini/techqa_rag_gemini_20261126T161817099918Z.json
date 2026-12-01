@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q013",
+      "question_id": "DEV_Q013",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21665766.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg24044043.txt",
+        "swg24037905.txt",
+        "swg24039916.txt",
+        "swg24041821.txt",
+        "swg24039235.txt"
+      ],
+      "prompt_sha256": "8e6ee0ec67cd3a2e2c9615b57416093fb66dc399267e767e0d199ed593f1cef8",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Yes, after you install the fix pack, you might have to perform additional steps to apply the fix pack in your environment [swg24044043.txt]. To complete the update, you should refer to the instructions provided in the resource titled \"When and how to apply a modification or fix pack\" [swg24044043.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 14269,
+      "output_tokens": 80,
+      "usage": {
+        "promptTokenCount": 14269,
+        "candidatesTokenCount": 80,
+        "totalTokenCount": 14349,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 14269
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg24044043.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

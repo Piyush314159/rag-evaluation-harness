@@ -1,0 +1,2676 @@
+{
+  "configuration": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens_per_pair": 512,
+    "batch_size": 16,
+    "device": "mps:0",
+    "k": 5,
+    "candidate_report": "techqa_hybrid_bm25_qwen.json",
+    "candidate_report_sha256": "eecbbe7b9c40a26353fdc9ef4e9c095133ebcc97cc1d13394e4dd297401072de",
+    "mode": "passages",
+    "window_tokens": 256,
+    "overlap_tokens": 64,
+    "file_score": "maximum passage score",
+    "question_prefix_limit": 253
+  },
+  "dataset": {
+    "documents": 28481,
+    "records": 910,
+    "labels_sha256": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "corpus_sha256": "b8298780f88cd08835e36916fb7a28bd68e35b5de392c307c675d14803ed2862",
+    "eligible_dev_questions": 141
+  },
+  "metrics": {
+    "hybrid": {
+      "hits_at_5": 102,
+      "recall_at_5": 0.723404255319149
+    },
+    "reranker": {
+      "hits_at_5": 93,
+      "recall_at_5": 0.6595744680851063
+    },
+    "whole_document": {
+      "hits_at_5": 91,
+      "recall_at_5": 0.6453900709219859
+    }
+  },
+  "gained": [
+    "DEV_Q021",
+    "DEV_Q088",
+    "DEV_Q114",
+    "DEV_Q116",
+    "DEV_Q162",
+    "DEV_Q202",
+    "DEV_Q243",
+    "DEV_Q258"
+  ],
+  "lost": [
+    "DEV_Q011",
+    "DEV_Q016",
+    "DEV_Q039",
+    "DEV_Q048",
+    "DEV_Q052",
+    "DEV_Q068",
+    "DEV_Q154",
+    "DEV_Q186",
+    "DEV_Q193",
+    "DEV_Q196",
+    "DEV_Q209",
+    "DEV_Q239",
+    "DEV_Q288",
+    "DEV_Q291",
+    "DEV_Q304",
+    "DEV_Q305",
+    "DEV_Q306"
+  ],
+  "tracked_questions": [
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "candidate_count": 34,
+      "scored_pairs": 119,
+      "hybrid_rank": 9,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21330218.txt",
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21574515.txt",
+        "swg1IC99511.txt"
+      ],
+      "question_tokens_original": 94,
+      "question_tokens_used": 94,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "candidate_count": 26,
+      "scored_pairs": 283,
+      "hybrid_rank": 2,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg24037431.txt",
+        "swg24035480.txt",
+        "swg24041283.txt",
+        "swg24042656.txt",
+        "swg27048605.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "DEV_Q000",
+      "reference": "swg24042191.txt",
+      "candidate_count": 36,
+      "scored_pairs": 165,
+      "hybrid_rank": 17,
+      "reranker_rank": 14,
+      "reranked_top5": [
+        "swg21681385.txt",
+        "swg21962250.txt",
+        "swg21675814.txt",
+        "swg21980863.txt",
+        "swg21993505.txt"
+      ],
+      "question_tokens_original": 83,
+      "question_tokens_used": 83,
+      "whole_document_rank": 33
+    },
+    {
+      "id": "DEV_Q002",
+      "reference": "swg21978390.txt",
+      "candidate_count": 29,
+      "scored_pairs": 194,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21978390.txt",
+        "swg21652999.txt",
+        "swg22003554.txt",
+        "swg1LI79173.txt",
+        "swg1LI79172.txt"
+      ],
+      "question_tokens_original": 653,
+      "question_tokens_used": 253,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q007",
+      "reference": "swg21625776.txt",
+      "candidate_count": 31,
+      "scored_pairs": 158,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21625776.txt",
+        "swg21613117.txt",
+        "swg21623766.txt",
+        "swg24033296.txt",
+        "swg21613138.txt"
+      ],
+      "question_tokens_original": 76,
+      "question_tokens_used": 76,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q008",
+      "reference": "swg21412061.txt",
+      "candidate_count": 34,
+      "scored_pairs": 183,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21446015.txt",
+        "swg21308138.txt",
+        "swg21516505.txt"
+      ],
+      "question_tokens_original": 30,
+      "question_tokens_used": 30,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q010",
+      "reference": "swg21317981.txt",
+      "candidate_count": 33,
+      "scored_pairs": 204,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21383033.txt",
+        "swg21366625.txt",
+        "swg21317981.txt",
+        "swg21365673.txt",
+        "swg21327720.txt"
+      ],
+      "question_tokens_original": 439,
+      "question_tokens_used": 253,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q011",
+      "reference": "swg21577379.txt",
+      "candidate_count": 34,
+      "scored_pairs": 241,
+      "hybrid_rank": 1,
+      "reranker_rank": 19,
+      "reranked_top5": [
+        "swg1IV25299.txt",
+        "swg21246238.txt",
+        "swg21572522.txt",
+        "swg1IV34232.txt",
+        "swg21053924.txt"
+      ],
+      "question_tokens_original": 97,
+      "question_tokens_used": 97,
+      "whole_document_rank": 7
+    },
+    {
+      "id": "DEV_Q012",
+      "reference": "swg21959723.txt",
+      "candidate_count": 36,
+      "scored_pairs": 164,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959723.txt",
+        "swg21697329.txt",
+        "swg21980250.txt",
+        "swg21571232.txt",
+        "swg21959930.txt"
+      ],
+      "question_tokens_original": 35,
+      "question_tokens_used": 35,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q013",
+      "reference": "swg21665766.txt",
+      "candidate_count": 22,
+      "scored_pairs": 284,
+      "hybrid_rank": 6,
+      "reranker_rank": 19,
+      "reranked_top5": [
+        "swg24037227.txt",
+        "swg24039275.txt",
+        "swg24039916.txt",
+        "swg24041725.txt",
+        "swg21578211.txt"
+      ],
+      "question_tokens_original": 55,
+      "question_tokens_used": 55,
+      "whole_document_rank": 20
+    },
+    {
+      "id": "DEV_Q016",
+      "reference": "swg21502095.txt",
+      "candidate_count": 34,
+      "scored_pairs": 196,
+      "hybrid_rank": 4,
+      "reranker_rank": 26,
+      "reranked_top5": [
+        "swg21615508.txt",
+        "swg21679679.txt",
+        "swg21267468.txt",
+        "swg21678239.txt",
+        "swg21663395.txt"
+      ],
+      "question_tokens_original": 229,
+      "question_tokens_used": 229,
+      "whole_document_rank": 18
+    },
+    {
+      "id": "DEV_Q019",
+      "reference": "swg21700397.txt",
+      "candidate_count": 28,
+      "scored_pairs": 192,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21700896.txt",
+        "swg21700397.txt",
+        "swg21701336.txt",
+        "swg21701272.txt",
+        "swg21701338.txt"
+      ],
+      "question_tokens_original": 104,
+      "question_tokens_used": 104,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "candidate_count": 34,
+      "scored_pairs": 119,
+      "hybrid_rank": 9,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21330218.txt",
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21574515.txt",
+        "swg1IC99511.txt"
+      ],
+      "question_tokens_original": 94,
+      "question_tokens_used": 94,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q022",
+      "reference": "swg22005352.txt",
+      "candidate_count": 32,
+      "scored_pairs": 325,
+      "hybrid_rank": 12,
+      "reranker_rank": 6,
+      "reranked_top5": [
+        "swg27021731.txt",
+        "swg24026680.txt",
+        "swg24042177.txt",
+        "swg24038839.txt",
+        "swg21676099.txt"
+      ],
+      "question_tokens_original": 133,
+      "question_tokens_used": 133,
+      "whole_document_rank": 7
+    },
+    {
+      "id": "DEV_Q023",
+      "reference": "swg21433278.txt",
+      "candidate_count": 30,
+      "scored_pairs": 183,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21627010.txt",
+        "swg21433278.txt",
+        "swg21452630.txt",
+        "swg21426871.txt",
+        "swg21586717.txt"
+      ],
+      "question_tokens_original": 243,
+      "question_tokens_used": 243,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q025",
+      "reference": "swg21959588.txt",
+      "candidate_count": 33,
+      "scored_pairs": 116,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21959588.txt",
+        "swg21982765.txt",
+        "nas8N1019818.txt",
+        "swg21682753.txt",
+        "swg21521629.txt"
+      ],
+      "question_tokens_original": 25,
+      "question_tokens_used": 25,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q027",
+      "reference": "swg21618564.txt",
+      "candidate_count": 36,
+      "scored_pairs": 202,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21274666.txt",
+        "swg27043298.txt",
+        "swg21672896.txt",
+        "swg21607277.txt",
+        "swg21642839.txt"
+      ],
+      "question_tokens_original": 119,
+      "question_tokens_used": 119,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q028",
+      "reference": "swg21975747.txt",
+      "candidate_count": 34,
+      "scored_pairs": 176,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21975747.txt",
+        "swg21968857.txt",
+        "swg21968674.txt",
+        "swg22010112.txt",
+        "swg21681915.txt"
+      ],
+      "question_tokens_original": 79,
+      "question_tokens_used": 79,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q030",
+      "reference": "swg21636533.txt",
+      "candidate_count": 33,
+      "scored_pairs": 195,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21636533.txt",
+        "swg21384096.txt",
+        "swg21595902.txt",
+        "swg1PI82789.txt",
+        "swg21222436.txt"
+      ],
+      "question_tokens_original": 76,
+      "question_tokens_used": 76,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q032",
+      "reference": "swg21994175.txt",
+      "candidate_count": 27,
+      "scored_pairs": 131,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21994175.txt",
+        "swg1IO25185.txt",
+        "swg1IO19881.txt",
+        "swg1IO25586.txt",
+        "swg1IO25072.txt"
+      ],
+      "question_tokens_original": 60,
+      "question_tokens_used": 60,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q033",
+      "reference": "swg21269136.txt",
+      "candidate_count": 29,
+      "scored_pairs": 118,
+      "hybrid_rank": 5,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21502873.txt",
+        "swg21447824.txt",
+        "swg1IT07482.txt",
+        "swg1IT19589.txt",
+        "swg21269136.txt"
+      ],
+      "question_tokens_original": 67,
+      "question_tokens_used": 67,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q034",
+      "reference": "swg21413628.txt",
+      "candidate_count": 38,
+      "scored_pairs": 299,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21653445.txt",
+        "swg1PI40224.txt",
+        "swg21254829.txt",
+        "swg21425953.txt",
+        "swg21414403.txt"
+      ],
+      "question_tokens_original": 69,
+      "question_tokens_used": 69,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q035",
+      "reference": "swg22013168.txt",
+      "candidate_count": 35,
+      "scored_pairs": 233,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22013168.txt",
+        "swg22013088.txt",
+        "swg22009964.txt",
+        "swg22006472.txt",
+        "swg21999445.txt"
+      ],
+      "question_tokens_original": 68,
+      "question_tokens_used": 68,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q039",
+      "reference": "swg21638268.txt",
+      "candidate_count": 37,
+      "scored_pairs": 181,
+      "hybrid_rank": 5,
+      "reranker_rank": 12,
+      "reranked_top5": [
+        "swg21662595.txt",
+        "swg21402883.txt",
+        "swg1IC92476.txt",
+        "swg21295634.txt",
+        "swg21599391.txt"
+      ],
+      "question_tokens_original": 62,
+      "question_tokens_used": 62,
+      "whole_document_rank": 12
+    },
+    {
+      "id": "DEV_Q040",
+      "reference": "swg21600618.txt",
+      "candidate_count": 27,
+      "scored_pairs": 166,
+      "hybrid_rank": 2,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg1PI76789.txt",
+        "nas8N1019946.txt",
+        "swg21326077.txt",
+        "swg21660794.txt",
+        "swg21600618.txt"
+      ],
+      "question_tokens_original": 194,
+      "question_tokens_used": 194,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "candidate_count": 26,
+      "scored_pairs": 283,
+      "hybrid_rank": 2,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg24037431.txt",
+        "swg24035480.txt",
+        "swg24041283.txt",
+        "swg24042656.txt",
+        "swg27048605.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q046",
+      "reference": "swg22002589.txt",
+      "candidate_count": 33,
+      "scored_pairs": 180,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22002589.txt",
+        "swg21994872.txt",
+        "swg22003215.txt",
+        "swg21998821.txt",
+        "swg1PJ44898.txt"
+      ],
+      "question_tokens_original": 129,
+      "question_tokens_used": 129,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q047",
+      "reference": "swg22013294.txt",
+      "candidate_count": 35,
+      "scored_pairs": 152,
+      "hybrid_rank": 15,
+      "reranker_rank": 33,
+      "reranked_top5": [
+        "swg21480568.txt",
+        "swg21985888.txt",
+        "swg21480791.txt",
+        "swg21477884.txt",
+        "swg21480534.txt"
+      ],
+      "question_tokens_original": 93,
+      "question_tokens_used": 93,
+      "whole_document_rank": 32
+    },
+    {
+      "id": "DEV_Q048",
+      "reference": "swg21685441.txt",
+      "candidate_count": 32,
+      "scored_pairs": 165,
+      "hybrid_rank": 3,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg1IZ64862.txt",
+        "swg1IV33386.txt",
+        "swg21440410.txt",
+        "swg21686422.txt",
+        "swg1IV44481.txt"
+      ],
+      "question_tokens_original": 53,
+      "question_tokens_used": 53,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q050",
+      "reference": "swg21991890.txt",
+      "candidate_count": 34,
+      "scored_pairs": 233,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21991890.txt",
+        "swg1IT09774.txt",
+        "swg1IT09990.txt",
+        "swg1IZ62609.txt",
+        "swg1IT03166.txt"
+      ],
+      "question_tokens_original": 40,
+      "question_tokens_used": 40,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q051",
+      "reference": "swg21495799.txt",
+      "candidate_count": 29,
+      "scored_pairs": 127,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21495799.txt",
+        "swg21984409.txt",
+        "swg21395151.txt",
+        "swg21647105.txt",
+        "swg21676096.txt"
+      ],
+      "question_tokens_original": 309,
+      "question_tokens_used": 253,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q052",
+      "reference": "swg21500046.txt",
+      "candidate_count": 35,
+      "scored_pairs": 225,
+      "hybrid_rank": 5,
+      "reranker_rank": 12,
+      "reranked_top5": [
+        "swg21570755.txt",
+        "nas8N1020801.txt",
+        "swg21633306.txt",
+        "swg21509220.txt",
+        "swg21570154.txt"
+      ],
+      "question_tokens_original": 138,
+      "question_tokens_used": 138,
+      "whole_document_rank": 15
+    },
+    {
+      "id": "DEV_Q053",
+      "reference": "swg21635341.txt",
+      "candidate_count": 36,
+      "scored_pairs": 206,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21681269.txt",
+        "swg21701478.txt",
+        "swg21635341.txt",
+        "swg21620606.txt",
+        "swg21662923.txt"
+      ],
+      "question_tokens_original": 214,
+      "question_tokens_used": 214,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q055",
+      "reference": "swg21412846.txt",
+      "candidate_count": 35,
+      "scored_pairs": 188,
+      "hybrid_rank": 10,
+      "reranker_rank": 32,
+      "reranked_top5": [
+        "swg21647171.txt",
+        "swg21655250.txt",
+        "swg1PI37924.txt",
+        "swg1JR34863.txt",
+        "swg1PM72027.txt"
+      ],
+      "question_tokens_original": 65,
+      "question_tokens_used": 65,
+      "whole_document_rank": 35
+    },
+    {
+      "id": "DEV_Q063",
+      "reference": "swg21509510.txt",
+      "candidate_count": 34,
+      "scored_pairs": 186,
+      "hybrid_rank": 27,
+      "reranker_rank": 18,
+      "reranked_top5": [
+        "swg21694159.txt",
+        "swg27050692.txt",
+        "swg27044188.txt",
+        "swg21659926.txt",
+        "swg27050766.txt"
+      ],
+      "question_tokens_original": 154,
+      "question_tokens_used": 154,
+      "whole_document_rank": 14
+    },
+    {
+      "id": "DEV_Q064",
+      "reference": "swg21995099.txt",
+      "candidate_count": 30,
+      "scored_pairs": 180,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21995099.txt",
+        "swg21999690.txt",
+        "swg21995658.txt",
+        "swg21991548.txt",
+        "swg21995455.txt"
+      ],
+      "question_tokens_original": 50,
+      "question_tokens_used": 50,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q066",
+      "reference": "swg22000947.txt",
+      "candidate_count": 31,
+      "scored_pairs": 56,
+      "hybrid_rank": 27,
+      "reranker_rank": 28,
+      "reranked_top5": [
+        "swg22011754.txt",
+        "swg22011745.txt",
+        "swg22012477.txt",
+        "swg22012862.txt",
+        "swg22015916.txt"
+      ],
+      "question_tokens_original": 77,
+      "question_tokens_used": 77,
+      "whole_document_rank": 29
+    },
+    {
+      "id": "DEV_Q067",
+      "reference": "swg21615427.txt",
+      "candidate_count": 37,
+      "scored_pairs": 313,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21682300.txt",
+        "swg21314783.txt",
+        "swg21321575.txt",
+        "swg1JR27250.txt",
+        "swg21660162.txt"
+      ],
+      "question_tokens_original": 591,
+      "question_tokens_used": 253,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q068",
+      "reference": "swg21162896.txt",
+      "candidate_count": 39,
+      "scored_pairs": 294,
+      "hybrid_rank": 3,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg24014715.txt",
+        "swg1IC54984.txt",
+        "swg1JR40155.txt",
+        "swg21419463.txt",
+        "swg21589867.txt"
+      ],
+      "question_tokens_original": 448,
+      "question_tokens_used": 253,
+      "whole_document_rank": 14
+    },
+    {
+      "id": "DEV_Q071",
+      "reference": "swg21260969.txt",
+      "candidate_count": 29,
+      "scored_pairs": 150,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21260969.txt",
+        "swg21420638.txt",
+        "swg1PK57357.txt",
+        "swg21902955.txt",
+        "swg1IV84761.txt"
+      ],
+      "question_tokens_original": 25,
+      "question_tokens_used": 25,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q072",
+      "reference": "swg22005345.txt",
+      "candidate_count": 33,
+      "scored_pairs": 332,
+      "hybrid_rank": 5,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg22010090.txt",
+        "swg21982646.txt",
+        "swg22005345.txt",
+        "swg21994213.txt",
+        "swg22016387.txt"
+      ],
+      "question_tokens_original": 57,
+      "question_tokens_used": 57,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q074",
+      "reference": "swg21959169.txt",
+      "candidate_count": 32,
+      "scored_pairs": 127,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21970106.txt",
+        "swg21959169.txt",
+        "swg21700675.txt",
+        "swg21972135.txt",
+        "swg21959305.txt"
+      ],
+      "question_tokens_original": 80,
+      "question_tokens_used": 80,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q077",
+      "reference": "swg21592093.txt",
+      "candidate_count": 37,
+      "scored_pairs": 148,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21985888.txt",
+        "swg21992076.txt",
+        "swg22011329.txt",
+        "swg21968434.txt",
+        "swg21308308.txt"
+      ],
+      "question_tokens_original": 103,
+      "question_tokens_used": 103,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q080",
+      "reference": "swg21960062.txt",
+      "candidate_count": 36,
+      "scored_pairs": 269,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21960062.txt",
+        "swg1IV85660.txt",
+        "swg1IV85663.txt",
+        "swg1IV77559.txt",
+        "swg1PK60622.txt"
+      ],
+      "question_tokens_original": 83,
+      "question_tokens_used": 83,
+      "whole_document_rank": 8
+    },
+    {
+      "id": "DEV_Q088",
+      "reference": "swg21320206.txt",
+      "candidate_count": 31,
+      "scored_pairs": 169,
+      "hybrid_rank": 7,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21272838.txt",
+        "swg1PK94518.txt",
+        "swg21146678.txt",
+        "swg21320850.txt",
+        "swg21320206.txt"
+      ],
+      "question_tokens_original": 173,
+      "question_tokens_used": 173,
+      "whole_document_rank": 6
+    },
+    {
+      "id": "DEV_Q089",
+      "reference": "swg22002063.txt",
+      "candidate_count": 34,
+      "scored_pairs": 217,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22002063.txt",
+        "swg22002192.txt",
+        "swg22013801.txt",
+        "isg3T1024723.txt",
+        "swg22000609.txt"
+      ],
+      "question_tokens_original": 58,
+      "question_tokens_used": 58,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q090",
+      "reference": "swg21608473.txt",
+      "candidate_count": 33,
+      "scored_pairs": 154,
+      "hybrid_rank": 10,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21657050.txt",
+        "swg1PM95038.txt",
+        "swg21670973.txt",
+        "swg21378048.txt",
+        "swg21608470.txt"
+      ],
+      "question_tokens_original": 76,
+      "question_tokens_used": 76,
+      "whole_document_rank": 15
+    },
+    {
+      "id": "DEV_Q093",
+      "reference": "swg21696179.txt",
+      "candidate_count": 26,
+      "scored_pairs": 132,
+      "hybrid_rank": 2,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21695182.txt",
+        "swg21883636.txt",
+        "swg21696179.txt",
+        "swg21578654.txt",
+        "swg21653798.txt"
+      ],
+      "question_tokens_original": 23,
+      "question_tokens_used": 23,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q098",
+      "reference": "swg22013955.txt",
+      "candidate_count": 27,
+      "scored_pairs": 207,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg22011198.txt",
+        "swg22000553.txt",
+        "swg22013955.txt",
+        "swg22016430.txt",
+        "swg21976844.txt"
+      ],
+      "question_tokens_original": 84,
+      "question_tokens_used": 84,
+      "whole_document_rank": 4
+    },
+    {
+      "id": "DEV_Q099",
+      "reference": "swg21652265.txt",
+      "candidate_count": 39,
+      "scored_pairs": 163,
+      "hybrid_rank": 7,
+      "reranker_rank": 7,
+      "reranked_top5": [
+        "swg21957777.txt",
+        "swg21639861.txt",
+        "swg24041454.txt",
+        "swg24041867.txt",
+        "swg1PI58712.txt"
+      ],
+      "question_tokens_original": 38,
+      "question_tokens_used": 38,
+      "whole_document_rank": 6
+    },
+    {
+      "id": "DEV_Q102",
+      "reference": "swg21965783.txt",
+      "candidate_count": 35,
+      "scored_pairs": 217,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21965783.txt",
+        "swg21698206.txt",
+        "swg1IZ87137.txt",
+        "swg21610313.txt",
+        "swg1IR33008.txt"
+      ],
+      "question_tokens_original": 50,
+      "question_tokens_used": 50,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q106",
+      "reference": "swg21431301.txt",
+      "candidate_count": 37,
+      "scored_pairs": 166,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21431301.txt",
+        "swg21429382.txt",
+        "swg21502873.txt",
+        "swg21410251.txt",
+        "swg1IC58635.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q108",
+      "reference": "swg27048240.txt",
+      "candidate_count": 26,
+      "scored_pairs": 371,
+      "hybrid_rank": 3,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg27048240.txt",
+        "swg24014780.txt",
+        "swg24044832.txt",
+        "swg1IC49232.txt",
+        "swg21667396.txt"
+      ],
+      "question_tokens_original": 145,
+      "question_tokens_used": 145,
+      "whole_document_rank": 19
+    },
+    {
+      "id": "DEV_Q109",
+      "reference": "swg21995079.txt",
+      "candidate_count": 36,
+      "scored_pairs": 315,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21995079.txt",
+        "swg21992894.txt",
+        "swg21972391.txt",
+        "swg22009250.txt",
+        "swg21969672.txt"
+      ],
+      "question_tokens_original": 69,
+      "question_tokens_used": 69,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q110",
+      "reference": "swg21220832.txt",
+      "candidate_count": 39,
+      "scored_pairs": 285,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1PI13428.txt",
+        "swg1PM10959.txt",
+        "swg1PM45011.txt",
+        "swg21590117.txt",
+        "swg21226704.txt"
+      ],
+      "question_tokens_original": 36,
+      "question_tokens_used": 36,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q112",
+      "reference": "swg21672071.txt",
+      "candidate_count": 30,
+      "scored_pairs": 144,
+      "hybrid_rank": 1,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21294709.txt",
+        "swg24027482.txt",
+        "swg21672071.txt",
+        "swg21272551.txt",
+        "swg1IV24963.txt"
+      ],
+      "question_tokens_original": 79,
+      "question_tokens_used": 79,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q114",
+      "reference": "swg21989702.txt",
+      "candidate_count": 37,
+      "scored_pairs": 231,
+      "hybrid_rank": 16,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg21420314.txt",
+        "swg21968869.txt",
+        "swg21989702.txt",
+        "swg21656130.txt",
+        "swg21964766.txt"
+      ],
+      "question_tokens_original": 98,
+      "question_tokens_used": 98,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q116",
+      "reference": "swg27042065.txt",
+      "candidate_count": 40,
+      "scored_pairs": 296,
+      "hybrid_rank": 20,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21983634.txt",
+        "swg1JR51113.txt",
+        "swg1JR48445.txt",
+        "swg1JR53176.txt",
+        "swg27042065.txt"
+      ],
+      "question_tokens_original": 51,
+      "question_tokens_used": 51,
+      "whole_document_rank": 23
+    },
+    {
+      "id": "DEV_Q119",
+      "reference": "swg21997033.txt",
+      "candidate_count": 34,
+      "scored_pairs": 177,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21997033.txt",
+        "swg22001607.txt",
+        "swg21693837.txt",
+        "swg22001558.txt",
+        "swg21998410.txt"
+      ],
+      "question_tokens_original": 40,
+      "question_tokens_used": 40,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q120",
+      "reference": "swg21982354.txt",
+      "candidate_count": 28,
+      "scored_pairs": 101,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21982354.txt",
+        "swg21982790.txt",
+        "swg21982857.txt",
+        "swg21974431.txt",
+        "swg21699489.txt"
+      ],
+      "question_tokens_original": 48,
+      "question_tokens_used": 48,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q121",
+      "reference": "swg24017225.txt",
+      "candidate_count": 39,
+      "scored_pairs": 347,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24017225.txt",
+        "isg3T1022427.txt",
+        "swg1IT10548.txt",
+        "swg21977329.txt",
+        "swg21380356.txt"
+      ],
+      "question_tokens_original": 93,
+      "question_tokens_used": 93,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q122",
+      "reference": "swg21969653.txt",
+      "candidate_count": 28,
+      "scored_pairs": 155,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21969653.txt",
+        "swg1IV56375.txt",
+        "swg1IZ73561.txt",
+        "swg1IV83104.txt",
+        "swg1IZ89276.txt"
+      ],
+      "question_tokens_original": 88,
+      "question_tokens_used": 88,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q123",
+      "reference": "swg21419540.txt",
+      "candidate_count": 37,
+      "scored_pairs": 192,
+      "hybrid_rank": 15,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg22008624.txt",
+        "swg27045819.txt",
+        "swg21981416.txt",
+        "swg22003978.txt",
+        "swg21457897.txt"
+      ],
+      "question_tokens_original": 147,
+      "question_tokens_used": 147,
+      "whole_document_rank": 11
+    },
+    {
+      "id": "DEV_Q132",
+      "reference": "swg21653905.txt",
+      "candidate_count": 39,
+      "scored_pairs": 173,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21416947.txt",
+        "swg21209144.txt",
+        "swg1IZ68077.txt",
+        "swg21400486.txt",
+        "swg21264828.txt"
+      ],
+      "question_tokens_original": 34,
+      "question_tokens_used": 34,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q134",
+      "reference": "swg21512291.txt",
+      "candidate_count": 32,
+      "scored_pairs": 184,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21512291.txt",
+        "swg1IC99305.txt",
+        "swg1IC80983.txt",
+        "swg21585939.txt",
+        "swg21289869.txt"
+      ],
+      "question_tokens_original": 84,
+      "question_tokens_used": 84,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q140",
+      "reference": "swg21979066.txt",
+      "candidate_count": 31,
+      "scored_pairs": 183,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21979066.txt",
+        "swg21991415.txt",
+        "swg1IC72043.txt",
+        "swg1IC87667.txt",
+        "swg1IC65588.txt"
+      ],
+      "question_tokens_original": 237,
+      "question_tokens_used": 237,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q141",
+      "reference": "swg21701910.txt",
+      "candidate_count": 37,
+      "scored_pairs": 165,
+      "hybrid_rank": 6,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg22008456.txt",
+        "swg1IV94069.txt",
+        "swg1IV14580.txt",
+        "swg1IY75243.txt",
+        "swg1HD54454.txt"
+      ],
+      "question_tokens_original": 46,
+      "question_tokens_used": 46,
+      "whole_document_rank": 8
+    },
+    {
+      "id": "DEV_Q145",
+      "reference": "swg1PI47826.txt",
+      "candidate_count": 35,
+      "scored_pairs": 178,
+      "hybrid_rank": 18,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg21413947.txt",
+        "swg1PM16430.txt",
+        "nas8N1021893.txt",
+        "swg1IC76589.txt",
+        "swg1PI31876.txt"
+      ],
+      "question_tokens_original": 52,
+      "question_tokens_used": 52,
+      "whole_document_rank": 15
+    },
+    {
+      "id": "DEV_Q149",
+      "reference": "swg21974106.txt",
+      "candidate_count": 34,
+      "scored_pairs": 141,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1IJ00849.txt",
+        "swg21687060.txt",
+        "nas8N1021014.txt",
+        "swg1IV51227.txt",
+        "swg21665957.txt"
+      ],
+      "question_tokens_original": 44,
+      "question_tokens_used": 44,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q153",
+      "reference": "swg21409481.txt",
+      "candidate_count": 34,
+      "scored_pairs": 125,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21409481.txt",
+        "swg21427877.txt",
+        "swg21514518.txt",
+        "swg22000822.txt",
+        "swg21999085.txt"
+      ],
+      "question_tokens_original": 34,
+      "question_tokens_used": 34,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q154",
+      "reference": "swg21598417.txt",
+      "candidate_count": 34,
+      "scored_pairs": 363,
+      "hybrid_rank": 2,
+      "reranker_rank": 6,
+      "reranked_top5": [
+        "swg1IV99602.txt",
+        "swg1IV11127.txt",
+        "swg1IZ81446.txt",
+        "swg21588811.txt",
+        "swg21619295.txt"
+      ],
+      "question_tokens_original": 88,
+      "question_tokens_used": 88,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q158",
+      "reference": "swg21960062.txt",
+      "candidate_count": 37,
+      "scored_pairs": 239,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21960062.txt",
+        "swg1PK27613.txt",
+        "swg1PM40558.txt",
+        "swg1OA44764.txt",
+        "swg1PK68226.txt"
+      ],
+      "question_tokens_original": 38,
+      "question_tokens_used": 38,
+      "whole_document_rank": 17
+    },
+    {
+      "id": "DEV_Q161",
+      "reference": "swg21610844.txt",
+      "candidate_count": 32,
+      "scored_pairs": 176,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21610844.txt",
+        "swg21674718.txt",
+        "swg21970833.txt",
+        "swg1IV98662.txt",
+        "swg21592376.txt"
+      ],
+      "question_tokens_original": 55,
+      "question_tokens_used": 55,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q162",
+      "reference": "swg21972146.txt",
+      "candidate_count": 26,
+      "scored_pairs": 133,
+      "hybrid_rank": 7,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21972884.txt",
+        "swg21972146.txt",
+        "swg21973027.txt",
+        "ibm10718799.txt",
+        "ibm10717319.txt"
+      ],
+      "question_tokens_original": 48,
+      "question_tokens_used": 48,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q164",
+      "reference": "swg21647231.txt",
+      "candidate_count": 30,
+      "scored_pairs": 180,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21647231.txt",
+        "swg1IC91594.txt",
+        "swg1IT16873.txt",
+        "swg1IZ52693.txt",
+        "swg1IT10128.txt"
+      ],
+      "question_tokens_original": 44,
+      "question_tokens_used": 44,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q167",
+      "reference": "swg21580830.txt",
+      "candidate_count": 31,
+      "scored_pairs": 123,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21580830.txt",
+        "swg21621554.txt",
+        "swg21403468.txt",
+        "swg21585104.txt",
+        "swg21997793.txt"
+      ],
+      "question_tokens_original": 31,
+      "question_tokens_used": 31,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q171",
+      "reference": "swg1PI34677.txt",
+      "candidate_count": 34,
+      "scored_pairs": 197,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg1PI34677.txt",
+        "swg1PI38040.txt",
+        "swg21392024.txt",
+        "swg21668339.txt",
+        "swg21459952.txt"
+      ],
+      "question_tokens_original": 109,
+      "question_tokens_used": 109,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q174",
+      "reference": "swg21658019.txt",
+      "candidate_count": 37,
+      "scored_pairs": 186,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21992029.txt",
+        "swg21658019.txt",
+        "swg27047895.txt",
+        "swg21211630.txt",
+        "swg1IV31462.txt"
+      ],
+      "question_tokens_original": 19,
+      "question_tokens_used": 19,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q175",
+      "reference": "swg21578744.txt",
+      "candidate_count": 32,
+      "scored_pairs": 232,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21976442.txt",
+        "swg21972659.txt",
+        "swg21692398.txt"
+      ],
+      "question_tokens_original": 49,
+      "question_tokens_used": 49,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q176",
+      "reference": "swg21578744.txt",
+      "candidate_count": 33,
+      "scored_pairs": 225,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21976442.txt",
+        "swg21972659.txt",
+        "swg21692398.txt"
+      ],
+      "question_tokens_original": 49,
+      "question_tokens_used": 49,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q181",
+      "reference": "swg21569933.txt",
+      "candidate_count": 37,
+      "scored_pairs": 218,
+      "hybrid_rank": 12,
+      "reranker_rank": 32,
+      "reranked_top5": [
+        "swg21373023.txt",
+        "swg21485350.txt",
+        "swg1IY60474.txt",
+        "swg21367735.txt",
+        "swg1IV98662.txt"
+      ],
+      "question_tokens_original": 65,
+      "question_tokens_used": 65,
+      "whole_document_rank": 28
+    },
+    {
+      "id": "DEV_Q182",
+      "reference": "swg22010090.txt",
+      "candidate_count": 33,
+      "scored_pairs": 357,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg22005345.txt",
+        "swg22010090.txt",
+        "swg21982646.txt",
+        "swg21994213.txt",
+        "swg22016387.txt"
+      ],
+      "question_tokens_original": 92,
+      "question_tokens_used": 92,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q183",
+      "reference": "swg21607690.txt",
+      "candidate_count": 27,
+      "scored_pairs": 125,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21607690.txt",
+        "swg21468340.txt",
+        "swg21626348.txt",
+        "swg21622160.txt",
+        "swg21607701.txt"
+      ],
+      "question_tokens_original": 35,
+      "question_tokens_used": 35,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q184",
+      "reference": "swg21584783.txt",
+      "candidate_count": 32,
+      "scored_pairs": 193,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21584783.txt",
+        "swg21405864.txt",
+        "swg1IC59660.txt",
+        "swg21575926.txt",
+        "swg1IC50351.txt"
+      ],
+      "question_tokens_original": 160,
+      "question_tokens_used": 160,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q186",
+      "reference": "swg21608744.txt",
+      "candidate_count": 36,
+      "scored_pairs": 397,
+      "hybrid_rank": 1,
+      "reranker_rank": 13,
+      "reranked_top5": [
+        "swg1IZ50762.txt",
+        "swg21963426.txt",
+        "swg1IC59041.txt",
+        "swg27050336.txt",
+        "swg27050337.txt"
+      ],
+      "question_tokens_original": 131,
+      "question_tokens_used": 131,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q187",
+      "reference": "swg22007002.txt",
+      "candidate_count": 27,
+      "scored_pairs": 188,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg22007669.txt",
+        "swg22000553.txt",
+        "swg22011198.txt",
+        "swg22011324.txt",
+        "swg22006996.txt"
+      ],
+      "question_tokens_original": 66,
+      "question_tokens_used": 66,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q188",
+      "reference": "swg21614208.txt",
+      "candidate_count": 27,
+      "scored_pairs": 109,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21614208.txt",
+        "swg21241242.txt",
+        "swg21611377.txt",
+        "swg21613417.txt",
+        "swg21967845.txt"
+      ],
+      "question_tokens_original": 31,
+      "question_tokens_used": 31,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q192",
+      "reference": "swg21511831.txt",
+      "candidate_count": 31,
+      "scored_pairs": 116,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21511831.txt",
+        "swg1PM50525.txt",
+        "swg21444021.txt",
+        "swg21430028.txt",
+        "swg21504910.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q193",
+      "reference": "swg22005197.txt",
+      "candidate_count": 34,
+      "scored_pairs": 164,
+      "hybrid_rank": 5,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg21689969.txt",
+        "swg1IZ52452.txt",
+        "swg1IY96876.txt",
+        "swg21679282.txt",
+        "swg21613417.txt"
+      ],
+      "question_tokens_original": 80,
+      "question_tokens_used": 80,
+      "whole_document_rank": 7
+    },
+    {
+      "id": "DEV_Q196",
+      "reference": "swg21577970.txt",
+      "candidate_count": 36,
+      "scored_pairs": 209,
+      "hybrid_rank": 1,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg1PI53225.txt",
+        "swg21903724.txt",
+        "swg1PI60809.txt",
+        "swg21986738.txt",
+        "swg21484890.txt"
+      ],
+      "question_tokens_original": 58,
+      "question_tokens_used": 58,
+      "whole_document_rank": 9
+    },
+    {
+      "id": "DEV_Q201",
+      "reference": "swg21679979.txt",
+      "candidate_count": 39,
+      "scored_pairs": 285,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg1JR54232.txt",
+        "swg1JR49376.txt",
+        "swg1JR43920.txt",
+        "swg1IV10151.txt",
+        "swg1IO18661.txt"
+      ],
+      "question_tokens_original": 58,
+      "question_tokens_used": 58,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q202",
+      "reference": "swg21631478.txt",
+      "candidate_count": 37,
+      "scored_pairs": 260,
+      "hybrid_rank": 10,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg21681385.txt",
+        "swg21661861.txt",
+        "swg21438776.txt",
+        "swg21631478.txt",
+        "swg21455149.txt"
+      ],
+      "question_tokens_original": 35,
+      "question_tokens_used": 35,
+      "whole_document_rank": 14
+    },
+    {
+      "id": "DEV_Q204",
+      "reference": "swg21903101.txt",
+      "candidate_count": 39,
+      "scored_pairs": 233,
+      "hybrid_rank": 25,
+      "reranker_rank": 31,
+      "reranked_top5": [
+        "swg21307499.txt",
+        "swg24015131.txt",
+        "swg1PK88559.txt",
+        "swg21984774.txt",
+        "swg21416949.txt"
+      ],
+      "question_tokens_original": 95,
+      "question_tokens_used": 95,
+      "whole_document_rank": 35
+    },
+    {
+      "id": "DEV_Q206",
+      "reference": "swg21672071.txt",
+      "candidate_count": 30,
+      "scored_pairs": 137,
+      "hybrid_rank": 1,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg21294709.txt",
+        "swg24027482.txt",
+        "swg21682650.txt",
+        "swg21672071.txt",
+        "swg21272551.txt"
+      ],
+      "question_tokens_original": 84,
+      "question_tokens_used": 84,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q208",
+      "reference": "swg21691034.txt",
+      "candidate_count": 31,
+      "scored_pairs": 250,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21691034.txt",
+        "swg21678209.txt",
+        "swg1PM83453.txt",
+        "swg21631337.txt",
+        "swg21622453.txt"
+      ],
+      "question_tokens_original": 164,
+      "question_tokens_used": 164,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q209",
+      "reference": "swg21696083.txt",
+      "candidate_count": 32,
+      "scored_pairs": 118,
+      "hybrid_rank": 2,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg21385713.txt",
+        "swg21437964.txt",
+        "swg22013486.txt",
+        "swg21385716.txt",
+        "swg22005901.txt"
+      ],
+      "question_tokens_original": 65,
+      "question_tokens_used": 65,
+      "whole_document_rank": 8
+    },
+    {
+      "id": "DEV_Q210",
+      "reference": "swg21067352.txt",
+      "candidate_count": 37,
+      "scored_pairs": 156,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg24035184.txt",
+        "swg21980823.txt",
+        "swg1PK83238.txt",
+        "swg21551911.txt",
+        "swg21613091.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q211",
+      "reference": "swg27050154.txt",
+      "candidate_count": 36,
+      "scored_pairs": 275,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg27050154.txt",
+        "swg21231054.txt",
+        "swg1IV22043.txt",
+        "swg1IV78400.txt",
+        "swg21669244.txt"
+      ],
+      "question_tokens_original": 42,
+      "question_tokens_used": 42,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q213",
+      "reference": "swg21648471.txt",
+      "candidate_count": 28,
+      "scored_pairs": 90,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21977629.txt",
+        "swg21648471.txt",
+        "swg21631559.txt",
+        "swg1IO19036.txt",
+        "swg21622439.txt"
+      ],
+      "question_tokens_original": 48,
+      "question_tokens_used": 48,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q216",
+      "reference": "swg21480262.txt",
+      "candidate_count": 36,
+      "scored_pairs": 145,
+      "hybrid_rank": 4,
+      "reranker_rank": 5,
+      "reranked_top5": [
+        "swg21477414.txt",
+        "swg1PI41915.txt",
+        "swg21475365.txt",
+        "swg21489105.txt",
+        "swg21480262.txt"
+      ],
+      "question_tokens_original": 88,
+      "question_tokens_used": 88,
+      "whole_document_rank": 11
+    },
+    {
+      "id": "DEV_Q218",
+      "reference": "swg21984588.txt",
+      "candidate_count": 37,
+      "scored_pairs": 221,
+      "hybrid_rank": 5,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1IT15252.txt",
+        "swg21984588.txt",
+        "swg1IT23719.txt",
+        "swg27048182.txt",
+        "swg24040027.txt"
+      ],
+      "question_tokens_original": 97,
+      "question_tokens_used": 97,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q220",
+      "reference": "swg21960375.txt",
+      "candidate_count": 29,
+      "scored_pairs": 154,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21960375.txt",
+        "swg21693254.txt",
+        "swg21693255.txt",
+        "swg21693877.txt",
+        "swg21693657.txt"
+      ],
+      "question_tokens_original": 66,
+      "question_tokens_used": 66,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q221",
+      "reference": "swg21452870.txt",
+      "candidate_count": 34,
+      "scored_pairs": 118,
+      "hybrid_rank": 18,
+      "reranker_rank": 15,
+      "reranked_top5": [
+        "swg21661534.txt",
+        "swg21681552.txt",
+        "swg22007790.txt",
+        "swg21454982.txt",
+        "swg21631488.txt"
+      ],
+      "question_tokens_original": 42,
+      "question_tokens_used": 42,
+      "whole_document_rank": 15
+    },
+    {
+      "id": "DEV_Q224",
+      "reference": "swg21696267.txt",
+      "candidate_count": 31,
+      "scored_pairs": 154,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21696267.txt",
+        "swg27042922.txt",
+        "swg21422185.txt",
+        "swg1HE12127.txt",
+        "swg21967575.txt"
+      ],
+      "question_tokens_original": 42,
+      "question_tokens_used": 42,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q229",
+      "reference": "swg21609958.txt",
+      "candidate_count": 30,
+      "scored_pairs": 108,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21609958.txt",
+        "swg21975251.txt",
+        "swg1JR49197.txt",
+        "swg1JR48851.txt",
+        "swg21680825.txt"
+      ],
+      "question_tokens_original": 27,
+      "question_tokens_used": 27,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q230",
+      "reference": "swg21066791.txt",
+      "candidate_count": 27,
+      "scored_pairs": 133,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21066791.txt",
+        "swg21268440.txt",
+        "swg1IZ26787.txt",
+        "swg1PM45198.txt",
+        "swg21304219.txt"
+      ],
+      "question_tokens_original": 59,
+      "question_tokens_used": 59,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q234",
+      "reference": "swg21666489.txt",
+      "candidate_count": 31,
+      "scored_pairs": 148,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21666489.txt",
+        "swg21666485.txt",
+        "swg21686901.txt",
+        "swg24036288.txt",
+        "swg1IV24707.txt"
+      ],
+      "question_tokens_original": 79,
+      "question_tokens_used": 79,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q235",
+      "reference": "swg22001630.txt",
+      "candidate_count": 37,
+      "scored_pairs": 304,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22001630.txt",
+        "swg21990404.txt",
+        "swg22000904.txt",
+        "swg22005123.txt",
+        "swg21981838.txt"
+      ],
+      "question_tokens_original": 64,
+      "question_tokens_used": 64,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q239",
+      "reference": "swg21330011.txt",
+      "candidate_count": 38,
+      "scored_pairs": 223,
+      "hybrid_rank": 2,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg21693563.txt",
+        "swg1PK40663.txt",
+        "swg21636377.txt",
+        "swg21273330.txt",
+        "swg21255195.txt"
+      ],
+      "question_tokens_original": 356,
+      "question_tokens_used": 253,
+      "whole_document_rank": 18
+    },
+    {
+      "id": "DEV_Q242",
+      "reference": "swg21641516.txt",
+      "candidate_count": 31,
+      "scored_pairs": 264,
+      "hybrid_rank": 2,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21641516.txt",
+        "swg21569731.txt",
+        "swg21666135.txt",
+        "swg21569970.txt",
+        "swg21666278.txt"
+      ],
+      "question_tokens_original": 30,
+      "question_tokens_used": 30,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q243",
+      "reference": "swg21684407.txt",
+      "candidate_count": 33,
+      "scored_pairs": 145,
+      "hybrid_rank": 9,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg21646672.txt",
+        "swg21578708.txt",
+        "swg27018910.txt",
+        "swg21684407.txt",
+        "swg1PI33867.txt"
+      ],
+      "question_tokens_original": 50,
+      "question_tokens_used": 50,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q244",
+      "reference": "swg21694876.txt",
+      "candidate_count": 35,
+      "scored_pairs": 194,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21959867.txt",
+        "swg21694876.txt",
+        "swg21578276.txt",
+        "swg21989865.txt",
+        "swg21991341.txt"
+      ],
+      "question_tokens_original": 20,
+      "question_tokens_used": 20,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q245",
+      "reference": "swg21988389.txt",
+      "candidate_count": 31,
+      "scored_pairs": 140,
+      "hybrid_rank": 2,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1PK63779.txt",
+        "swg21988389.txt",
+        "swg1PM40488.txt",
+        "swg1PM60038.txt",
+        "swg21576767.txt"
+      ],
+      "question_tokens_original": 73,
+      "question_tokens_used": 73,
+      "whole_document_rank": 2
+    },
+    {
+      "id": "DEV_Q249",
+      "reference": "swg21998663.txt",
+      "candidate_count": 34,
+      "scored_pairs": 235,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21998663.txt",
+        "swg21998648.txt",
+        "swg21984565.txt",
+        "swg22001468.txt",
+        "swg21696120.txt"
+      ],
+      "question_tokens_original": 66,
+      "question_tokens_used": 66,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q253",
+      "reference": "swg27042658.txt",
+      "candidate_count": 32,
+      "scored_pairs": 155,
+      "hybrid_rank": 26,
+      "reranker_rank": 10,
+      "reranked_top5": [
+        "swg22016051.txt",
+        "swg21963922.txt",
+        "swg21976776.txt",
+        "swg21964330.txt",
+        "swg27048504.txt"
+      ],
+      "question_tokens_original": 23,
+      "question_tokens_used": 23,
+      "whole_document_rank": 32
+    },
+    {
+      "id": "DEV_Q254",
+      "reference": "swg21980860.txt",
+      "candidate_count": 36,
+      "scored_pairs": 227,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21980860.txt",
+        "swg21047577.txt",
+        "swg1PI62725.txt",
+        "swg1VM65531.txt",
+        "swg21328426.txt"
+      ],
+      "question_tokens_original": 84,
+      "question_tokens_used": 84,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q257",
+      "reference": "swg21959281.txt",
+      "candidate_count": 35,
+      "scored_pairs": 188,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg21381100.txt",
+        "swg21959281.txt",
+        "swg21628185.txt",
+        "swg1IZ41966.txt",
+        "swg1OA24546.txt"
+      ],
+      "question_tokens_original": 54,
+      "question_tokens_used": 54,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q258",
+      "reference": "swg21653905.txt",
+      "candidate_count": 36,
+      "scored_pairs": 191,
+      "hybrid_rank": 19,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21653905.txt",
+        "swg21598157.txt",
+        "swg1PM80532.txt",
+        "swg21420277.txt",
+        "swg1IV62730.txt"
+      ],
+      "question_tokens_original": 87,
+      "question_tokens_used": 87,
+      "whole_document_rank": 8
+    },
+    {
+      "id": "DEV_Q260",
+      "reference": "swg24041394.txt",
+      "candidate_count": 33,
+      "scored_pairs": 314,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg24041394.txt",
+        "swg21969251.txt",
+        "swg21977175.txt",
+        "swg1JR55455.txt",
+        "swg21961713.txt"
+      ],
+      "question_tokens_original": 372,
+      "question_tokens_used": 253,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q261",
+      "reference": "swg1PI47826.txt",
+      "candidate_count": 36,
+      "scored_pairs": 241,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21413947.txt",
+        "swg1PM16430.txt",
+        "swg21612177.txt",
+        "swg1PI31876.txt",
+        "swg21377025.txt"
+      ],
+      "question_tokens_original": 161,
+      "question_tokens_used": 161,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q262",
+      "reference": "swg21412846.txt",
+      "candidate_count": 35,
+      "scored_pairs": 189,
+      "hybrid_rank": 11,
+      "reranker_rank": 30,
+      "reranked_top5": [
+        "swg21647171.txt",
+        "swg21655250.txt",
+        "swg1JR34863.txt",
+        "swg1PM72027.txt",
+        "swg1IT07256.txt"
+      ],
+      "question_tokens_original": 74,
+      "question_tokens_used": 74,
+      "whole_document_rank": 34
+    },
+    {
+      "id": "DEV_Q263",
+      "reference": "swg21675742.txt",
+      "candidate_count": 37,
+      "scored_pairs": 212,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21675742.txt",
+        "swg1IC89823.txt",
+        "swg21609051.txt",
+        "swg21645356.txt",
+        "swg1IT07881.txt"
+      ],
+      "question_tokens_original": 60,
+      "question_tokens_used": 60,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q266",
+      "reference": "swg24037641.txt",
+      "candidate_count": 25,
+      "scored_pairs": 128,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg24016094.txt",
+        "swg24037641.txt",
+        "swg24015280.txt",
+        "swg24016648.txt",
+        "swg21633291.txt"
+      ],
+      "question_tokens_original": 12,
+      "question_tokens_used": 12,
+      "whole_document_rank": 18
+    },
+    {
+      "id": "DEV_Q267",
+      "reference": "swg21606028.txt",
+      "candidate_count": 32,
+      "scored_pairs": 113,
+      "hybrid_rank": 4,
+      "reranker_rank": 3,
+      "reranked_top5": [
+        "swg1PI08174.txt",
+        "swg21397517.txt",
+        "swg21606028.txt",
+        "swg21627717.txt",
+        "swg21423183.txt"
+      ],
+      "question_tokens_original": 30,
+      "question_tokens_used": 30,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q268",
+      "reference": "swg1PI53566.txt",
+      "candidate_count": 36,
+      "scored_pairs": 224,
+      "hybrid_rank": 1,
+      "reranker_rank": 2,
+      "reranked_top5": [
+        "swg1IT19921.txt",
+        "swg1PI53566.txt",
+        "swg24041964.txt",
+        "swg1PI58594.txt",
+        "swg1PI87029.txt"
+      ],
+      "question_tokens_original": 34,
+      "question_tokens_used": 34,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q271",
+      "reference": "swg24031674.txt",
+      "candidate_count": 39,
+      "scored_pairs": 233,
+      "hybrid_rank": 1,
+      "reranker_rank": 4,
+      "reranked_top5": [
+        "swg21514851.txt",
+        "swg21500252.txt",
+        "swg27044439.txt",
+        "swg24031674.txt",
+        "swg1PK80330.txt"
+      ],
+      "question_tokens_original": 119,
+      "question_tokens_used": 119,
+      "whole_document_rank": 3
+    },
+    {
+      "id": "DEV_Q275",
+      "reference": "swg21417266.txt",
+      "candidate_count": 36,
+      "scored_pairs": 171,
+      "hybrid_rank": 8,
+      "reranker_rank": 9,
+      "reranked_top5": [
+        "swg21425997.txt",
+        "swg1IV43168.txt",
+        "swg1IZ85950.txt",
+        "swg1IV52625.txt",
+        "swg1IZ65413.txt"
+      ],
+      "question_tokens_original": 50,
+      "question_tokens_used": 50,
+      "whole_document_rank": 7
+    },
+    {
+      "id": "DEV_Q277",
+      "reference": "swg21665086.txt",
+      "candidate_count": 31,
+      "scored_pairs": 258,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21665086.txt",
+        "swg1PM51996.txt",
+        "swg1PI40314.txt",
+        "swg1PI34088.txt",
+        "swg1PI34548.txt"
+      ],
+      "question_tokens_original": 77,
+      "question_tokens_used": 77,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q279",
+      "reference": "swg21988939.txt",
+      "candidate_count": 36,
+      "scored_pairs": 285,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21988939.txt",
+        "swg1LI73904.txt",
+        "swg1PI74740.txt",
+        "swg21996128.txt",
+        "swg21988234.txt"
+      ],
+      "question_tokens_original": 75,
+      "question_tokens_used": 75,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q281",
+      "reference": "swg21975568.txt",
+      "candidate_count": 34,
+      "scored_pairs": 137,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21975568.txt",
+        "swg1IO25819.txt",
+        "swg1PI58456.txt",
+        "swg1IO25161.txt",
+        "swg21696173.txt"
+      ],
+      "question_tokens_original": 44,
+      "question_tokens_used": 44,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q282",
+      "reference": "swg21978428.txt",
+      "candidate_count": 27,
+      "scored_pairs": 109,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21978428.txt",
+        "swg21674676.txt",
+        "swg21598876.txt",
+        "swg21409595.txt",
+        "swg21613138.txt"
+      ],
+      "question_tokens_original": 32,
+      "question_tokens_used": 32,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q283",
+      "reference": "swg21592093.txt",
+      "candidate_count": 35,
+      "scored_pairs": 137,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21480534.txt",
+        "swg21486939.txt",
+        "swg21486099.txt",
+        "swg21674988.txt",
+        "swg21480817.txt"
+      ],
+      "question_tokens_original": 88,
+      "question_tokens_used": 88,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q287",
+      "reference": "swg22001558.txt",
+      "candidate_count": 31,
+      "scored_pairs": 128,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22001558.txt",
+        "swg21980108.txt",
+        "swg22001607.txt",
+        "swg22002430.txt",
+        "swg21998828.txt"
+      ],
+      "question_tokens_original": 42,
+      "question_tokens_used": 42,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q288",
+      "reference": "swg21639640.txt",
+      "candidate_count": 31,
+      "scored_pairs": 195,
+      "hybrid_rank": 1,
+      "reranker_rank": 10,
+      "reranked_top5": [
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "nas8N1020185.txt",
+        "swg22014521.txt"
+      ],
+      "question_tokens_original": 84,
+      "question_tokens_used": 84,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q291",
+      "reference": "swg21639640.txt",
+      "candidate_count": 31,
+      "scored_pairs": 196,
+      "hybrid_rank": 1,
+      "reranker_rank": 11,
+      "reranked_top5": [
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "swg22014521.txt",
+        "nas8N1020185.txt"
+      ],
+      "question_tokens_original": 79,
+      "question_tokens_used": 79,
+      "whole_document_rank": 4
+    },
+    {
+      "id": "DEV_Q292",
+      "reference": "swg21566663.txt",
+      "candidate_count": 30,
+      "scored_pairs": 207,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21566663.txt",
+        "swg21672570.txt",
+        "swg21662484.txt",
+        "swg1PJ43553.txt",
+        "swg1PJ43554.txt"
+      ],
+      "question_tokens_original": 42,
+      "question_tokens_used": 42,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q296",
+      "reference": "swg21663414.txt",
+      "candidate_count": 37,
+      "scored_pairs": 260,
+      "hybrid_rank": null,
+      "reranker_rank": null,
+      "reranked_top5": [
+        "swg21640607.txt",
+        "swg21698762.txt",
+        "swg1JR55793.txt",
+        "swg21591243.txt",
+        "swg27037045.txt"
+      ],
+      "question_tokens_original": 66,
+      "question_tokens_used": 66,
+      "whole_document_rank": null
+    },
+    {
+      "id": "DEV_Q299",
+      "reference": "swg21500040.txt",
+      "candidate_count": 35,
+      "scored_pairs": 219,
+      "hybrid_rank": 3,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21500040.txt",
+        "swg21515756.txt",
+        "swg21675316.txt",
+        "swg21418544.txt",
+        "swg21515952.txt"
+      ],
+      "question_tokens_original": 129,
+      "question_tokens_used": 129,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q302",
+      "reference": "swg21412061.txt",
+      "candidate_count": 36,
+      "scored_pairs": 193,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21983696.txt",
+        "swg21446015.txt",
+        "swg21308138.txt"
+      ],
+      "question_tokens_original": 31,
+      "question_tokens_used": 31,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q304",
+      "reference": "swg21612222.txt",
+      "candidate_count": 34,
+      "scored_pairs": 172,
+      "hybrid_rank": 1,
+      "reranker_rank": 17,
+      "reranked_top5": [
+        "swg1IT04877.txt",
+        "swg21504129.txt",
+        "swg1IC88020.txt",
+        "swg1IT16244.txt",
+        "swg1IT13795.txt"
+      ],
+      "question_tokens_original": 33,
+      "question_tokens_used": 33,
+      "whole_document_rank": 5
+    },
+    {
+      "id": "DEV_Q305",
+      "reference": "swg21656263.txt",
+      "candidate_count": 31,
+      "scored_pairs": 96,
+      "hybrid_rank": 3,
+      "reranker_rank": 8,
+      "reranked_top5": [
+        "swg22016849.txt",
+        "swg22010233.txt",
+        "swg21992627.txt",
+        "swg21998523.txt",
+        "swg21698034.txt"
+      ],
+      "question_tokens_original": 60,
+      "question_tokens_used": 60,
+      "whole_document_rank": 9
+    },
+    {
+      "id": "DEV_Q306",
+      "reference": "swg21642839.txt",
+      "candidate_count": 37,
+      "scored_pairs": 170,
+      "hybrid_rank": 1,
+      "reranker_rank": 6,
+      "reranked_top5": [
+        "swg1IO20050.txt",
+        "swg21509512.txt",
+        "swg27037899.txt",
+        "swg1IO24002.txt",
+        "swg1IO26281.txt"
+      ],
+      "question_tokens_original": 55,
+      "question_tokens_used": 55,
+      "whole_document_rank": 1
+    },
+    {
+      "id": "DEV_Q307",
+      "reference": "swg22014367.txt",
+      "candidate_count": 25,
+      "scored_pairs": 207,
+      "hybrid_rank": 1,
+      "reranker_rank": 1,
+      "reranked_top5": [
+        "swg22014367.txt",
+        "swg21986593.txt",
+        "swg21966723.txt",
+        "swg21999421.txt",
+        "swg21902519.txt"
+      ],
+      "question_tokens_original": 79,
+      "question_tokens_used": 79,
+      "whole_document_rank": 2
+    }
+  ],
+  "compared_with_whole_documents": {
+    "gained": [
+      "DEV_Q080",
+      "DEV_Q088",
+      "DEV_Q108",
+      "DEV_Q116",
+      "DEV_Q158",
+      "DEV_Q202",
+      "DEV_Q216",
+      "DEV_Q258",
+      "DEV_Q266"
+    ],
+    "lost": [
+      "DEV_Q048",
+      "DEV_Q154",
+      "DEV_Q186",
+      "DEV_Q288",
+      "DEV_Q291",
+      "DEV_Q304",
+      "DEV_Q306"
+    ]
+  },
+  "shortened_questions": [
+    "DEV_Q002",
+    "DEV_Q010",
+    "DEV_Q051",
+    "DEV_Q067",
+    "DEV_Q068",
+    "DEV_Q239",
+    "DEV_Q260"
+  ]
+}

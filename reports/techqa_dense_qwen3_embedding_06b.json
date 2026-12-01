@@ -1,0 +1,3109 @@
+{
+  "configuration": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "unit": "whole document",
+    "max_tokens": 32768,
+    "dimensions": 1024,
+    "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+    "document_prompt": "",
+    "device": "mps",
+    "dtype": "torch.bfloat16",
+    "batch_size": 8,
+    "max_padded_batch_tokens": 4096,
+    "corpus_sha256": "b8298780f88cd08835e36916fb7a28bd68e35b5de392c307c675d14803ed2862",
+    "versions": {
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.24.0",
+      "torch": "2.15.0"
+    },
+    "k": 5,
+    "truncated_documents": 2
+  },
+  "dataset": {
+    "documents": 28481,
+    "records": 910,
+    "labels_sha256": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "corpus_sha256": "b8298780f88cd08835e36916fb7a28bd68e35b5de392c307c675d14803ed2862",
+    "eligible_dev_questions": 141
+  },
+  "metrics": {
+    "bm25": {
+      "hits_at_5": 91,
+      "recall_at_5": 0.6453900709219859
+    },
+    "bge": {
+      "hits_at_5": 91,
+      "recall_at_5": 0.6453900709219859
+    },
+    "qwen": {
+      "hits_at_5": 101,
+      "recall_at_5": 0.7163120567375887
+    }
+  },
+  "qwen_vs_bge": {
+    "gained": [
+      "DEV_Q011",
+      "DEV_Q022",
+      "DEV_Q039",
+      "DEV_Q043",
+      "DEV_Q068",
+      "DEV_Q080",
+      "DEV_Q090",
+      "DEV_Q098",
+      "DEV_Q108",
+      "DEV_Q141",
+      "DEV_Q158",
+      "DEV_Q186",
+      "DEV_Q249",
+      "DEV_Q266",
+      "DEV_Q267",
+      "DEV_Q268"
+    ],
+    "lost": [
+      "DEV_Q013",
+      "DEV_Q016",
+      "DEV_Q033",
+      "DEV_Q174",
+      "DEV_Q230",
+      "DEV_Q305"
+    ]
+  },
+  "qwen_vs_bm25": {
+    "gained": [
+      "DEV_Q021",
+      "DEV_Q022",
+      "DEV_Q039",
+      "DEV_Q048",
+      "DEV_Q068",
+      "DEV_Q090",
+      "DEV_Q099",
+      "DEV_Q108",
+      "DEV_Q141",
+      "DEV_Q193",
+      "DEV_Q216",
+      "DEV_Q218",
+      "DEV_Q243",
+      "DEV_Q245",
+      "DEV_Q263",
+      "DEV_Q267",
+      "DEV_Q275"
+    ],
+    "lost": [
+      "DEV_Q013",
+      "DEV_Q055",
+      "DEV_Q174",
+      "DEV_Q209",
+      "DEV_Q230",
+      "DEV_Q239",
+      "DEV_Q305"
+    ]
+  },
+  "tracked_questions": [
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 7,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg24035480.txt",
+        "swg24043360.txt",
+        "swg24037431.txt",
+        "swg24020865.txt",
+        "swg24020863.txt"
+      ],
+      "qwen_top5": [
+        "swg24043360.txt",
+        "swg24042656.txt",
+        "swg24035480.txt",
+        "swg24041283.txt",
+        "swg24037431.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21330218.txt",
+        "swg21574515.txt",
+        "swg21450806.txt"
+      ],
+      "qwen_top5": [
+        "swg21330218.txt",
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21450806.txt",
+        "swg21574515.txt"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "DEV_Q000",
+      "reference": "swg24042191.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2113,
+      "qwen_rank": 109,
+      "bge_top5": [
+        "swg21681385.txt",
+        "swg21993505.txt",
+        "swg22011544.txt",
+        "swg21687937.txt",
+        "swg21979427.txt"
+      ],
+      "qwen_top5": [
+        "swg21993505.txt",
+        "swg21681385.txt",
+        "swg21962250.txt",
+        "swg21993497.txt",
+        "swg21971363.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q002",
+      "reference": "swg21978390.txt",
+      "bm25_rank_in_top5": 5,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21978390.txt",
+        "swg21652999.txt",
+        "swg1PK17890.txt",
+        "swg1LI79472.txt",
+        "swg1LI79172.txt"
+      ],
+      "qwen_top5": [
+        "swg21978390.txt",
+        "swg21652999.txt",
+        "swg22003554.txt",
+        "swg21694334.txt",
+        "swg1IO10742.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q007",
+      "reference": "swg21625776.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21625776.txt",
+        "swg21978428.txt",
+        "swg21414805.txt",
+        "swg21613418.txt",
+        "swg21613144.txt"
+      ],
+      "qwen_top5": [
+        "swg21625776.txt",
+        "swg21688224.txt",
+        "swg21623766.txt",
+        "swg21978428.txt",
+        "swg21598876.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q008",
+      "reference": "swg21412061.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21308138.txt",
+        "swg21255841.txt",
+        "swg1IT17125.txt"
+      ],
+      "qwen_top5": [
+        "swg21412061.txt",
+        "swg21260903.txt",
+        "swg21677393.txt",
+        "swg21587451.txt",
+        "swg1IT09865.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q010",
+      "reference": "swg21317981.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 3,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21383033.txt",
+        "swg21366625.txt",
+        "swg21317981.txt",
+        "swg21580533.txt",
+        "swg1PK85218.txt"
+      ],
+      "qwen_top5": [
+        "swg21317981.txt",
+        "swg21383033.txt",
+        "swg21366625.txt",
+        "swg21575142.txt",
+        "swg21412846.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q011",
+      "reference": "swg21577379.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 6,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg1IV25299.txt",
+        "swg21556276.txt",
+        "swg1IZ45246.txt",
+        "swg21644719.txt",
+        "swg21222490.txt"
+      ],
+      "qwen_top5": [
+        "swg1IV25299.txt",
+        "swg1IV34232.txt",
+        "swg21636414.txt",
+        "swg21577379.txt",
+        "swg1IV09358.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q012",
+      "reference": "swg21959723.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21959723.txt",
+        "swg21415101.txt",
+        "swg21599305.txt",
+        "ibm10717983.txt",
+        "swg21959930.txt"
+      ],
+      "qwen_top5": [
+        "swg21959723.txt",
+        "swg21980250.txt",
+        "swg21599305.txt",
+        "swg1PM00321.txt",
+        "ibm10717983.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q013",
+      "reference": "swg21665766.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 5,
+      "qwen_rank": 16,
+      "bge_top5": [
+        "swg24039916.txt",
+        "swg24041725.txt",
+        "swg24044043.txt",
+        "swg24043530.txt",
+        "swg21665766.txt"
+      ],
+      "qwen_top5": [
+        "swg24037905.txt",
+        "swg24044043.txt",
+        "swg24041821.txt",
+        "swg24039235.txt",
+        "swg24039916.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q016",
+      "reference": "swg21502095.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 3,
+      "qwen_rank": 6,
+      "bge_top5": [
+        "swg21615508.txt",
+        "swg21443946.txt",
+        "swg21502095.txt",
+        "swg21679679.txt",
+        "swg21678244.txt"
+      ],
+      "qwen_top5": [
+        "swg21443946.txt",
+        "swg21615508.txt",
+        "swg21679679.txt",
+        "swg1RS02626.txt",
+        "swg1RS02482.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q019",
+      "reference": "swg21700397.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21700397.txt",
+        "swg21701338.txt",
+        "swg21701217.txt",
+        "swg21701272.txt",
+        "swg21701336.txt"
+      ],
+      "qwen_top5": [
+        "swg21700397.txt",
+        "swg21701546.txt",
+        "swg21700676.txt",
+        "swg21701306.txt",
+        "swg21700675.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q021",
+      "reference": "swg21298897.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21330218.txt",
+        "swg21574515.txt",
+        "swg21450806.txt"
+      ],
+      "qwen_top5": [
+        "swg21330218.txt",
+        "swg1IC87187.txt",
+        "swg21298897.txt",
+        "swg21450806.txt",
+        "swg21574515.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q022",
+      "reference": "swg22005352.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 142,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg24042153.txt",
+        "swg24024306.txt",
+        "nas8N1021349.txt",
+        "swg21427178.txt",
+        "swg24026220.txt"
+      ],
+      "qwen_top5": [
+        "swg27049869.txt",
+        "swg27048596.txt",
+        "swg22005352.txt",
+        "swg27050541.txt",
+        "swg27050291.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q023",
+      "reference": "swg21433278.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 1,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21433278.txt",
+        "swg21452630.txt",
+        "swg21627010.txt",
+        "swg21586717.txt",
+        "swg21426871.txt"
+      ],
+      "qwen_top5": [
+        "swg21452630.txt",
+        "swg21433278.txt",
+        "swg21586717.txt",
+        "swg21627010.txt",
+        "swg21433167.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q025",
+      "reference": "swg21959588.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21959588.txt",
+        "swg21982765.txt",
+        "swg21646081.txt",
+        "swg21682753.txt",
+        "swg21681635.txt"
+      ],
+      "qwen_top5": [
+        "swg21959588.txt",
+        "swg21982765.txt",
+        "swg21682753.txt",
+        "swg21677393.txt",
+        "swg21646081.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q027",
+      "reference": "swg21618564.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 63,
+      "qwen_rank": 53,
+      "bge_top5": [
+        "swg21672896.txt",
+        "swg21665307.txt",
+        "swg21642839.txt",
+        "swg21450659.txt",
+        "swg21500257.txt"
+      ],
+      "qwen_top5": [
+        "swg1IO24875.txt",
+        "swg1IO26281.txt",
+        "swg21672896.txt",
+        "swg1IO23292.txt",
+        "swg21516768.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q028",
+      "reference": "swg21975747.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 4,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22006813.txt",
+        "swg22007582.txt",
+        "swg21968674.txt",
+        "swg21975747.txt",
+        "swg21976558.txt"
+      ],
+      "qwen_top5": [
+        "swg21975747.txt",
+        "swg21968674.txt",
+        "swg21965152.txt",
+        "swg21997466.txt",
+        "swg21976558.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q030",
+      "reference": "swg21636533.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21384096.txt",
+        "swg21636533.txt",
+        "swg21562190.txt",
+        "swg21222436.txt",
+        "swg21557663.txt"
+      ],
+      "qwen_top5": [
+        "swg21636533.txt",
+        "swg21384096.txt",
+        "swg21222436.txt",
+        "swg21390458.txt",
+        "swg21562190.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q032",
+      "reference": "swg21994175.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21994175.txt",
+        "swg24044114.txt",
+        "swg24044212.txt",
+        "swg24043706.txt",
+        "swg24043050.txt"
+      ],
+      "qwen_top5": [
+        "swg21994175.txt",
+        "swg1IO25072.txt",
+        "swg1IO25185.txt",
+        "swg1IO26002.txt",
+        "swg1IO19881.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q033",
+      "reference": "swg21269136.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 4,
+      "qwen_rank": 8,
+      "bge_top5": [
+        "swg1IT19589.txt",
+        "swg1IT07482.txt",
+        "swg21651652.txt",
+        "swg21269136.txt",
+        "swg21454483.txt"
+      ],
+      "qwen_top5": [
+        "swg1IT19589.txt",
+        "swg1IT07482.txt",
+        "swg21622313.txt",
+        "swg21987398.txt",
+        "swg1IT19683.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q034",
+      "reference": "swg21413628.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 121,
+      "qwen_rank": 64,
+      "bge_top5": [
+        "swg21683286.txt",
+        "swg21425953.txt",
+        "nas8N1021317.txt",
+        "swg22002960.txt",
+        "swg21460720.txt"
+      ],
+      "qwen_top5": [
+        "swg21967031.txt",
+        "nas8N1020084.txt",
+        "swg21414403.txt",
+        "swg21683286.txt",
+        "swg22002960.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q035",
+      "reference": "swg22013168.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22013168.txt",
+        "swg22013088.txt",
+        "swg22015968.txt",
+        "swg22013061.txt",
+        "swg22013054.txt"
+      ],
+      "qwen_top5": [
+        "swg22013168.txt",
+        "swg22009964.txt",
+        "swg22006472.txt",
+        "swg22013088.txt",
+        "swg21999445.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q039",
+      "reference": "swg21638268.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 38,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg24032511.txt",
+        "swg21662595.txt",
+        "swg24039059.txt",
+        "swg24037830.txt",
+        "swg24034199.txt"
+      ],
+      "qwen_top5": [
+        "swg1IC92476.txt",
+        "swg21638268.txt",
+        "swg22006292.txt",
+        "swg1IT05864.txt",
+        "swg1IC91310.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q040",
+      "reference": "swg21600618.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 4,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21316538.txt",
+        "swg21264477.txt",
+        "swg21177702.txt",
+        "swg21600618.txt",
+        "swg21433593.txt"
+      ],
+      "qwen_top5": [
+        "swg1PI76789.txt",
+        "swg1PM72629.txt",
+        "swg21628233.txt",
+        "swg21600618.txt",
+        "swg21177702.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q043",
+      "reference": "swg24042656.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 7,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg24035480.txt",
+        "swg24043360.txt",
+        "swg24037431.txt",
+        "swg24020865.txt",
+        "swg24020863.txt"
+      ],
+      "qwen_top5": [
+        "swg24043360.txt",
+        "swg24042656.txt",
+        "swg24035480.txt",
+        "swg24041283.txt",
+        "swg24037431.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q046",
+      "reference": "swg22002589.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22002589.txt",
+        "swg21998821.txt",
+        "swg21994872.txt",
+        "swg21985623.txt",
+        "swg27020669.txt"
+      ],
+      "qwen_top5": [
+        "swg22002589.txt",
+        "swg21985623.txt",
+        "swg1LO57216.txt",
+        "swg21994872.txt",
+        "swg27020669.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q047",
+      "reference": "swg22013294.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 26,
+      "qwen_rank": 8,
+      "bge_top5": [
+        "swg21968434.txt",
+        "swg21968944.txt",
+        "swg21480568.txt",
+        "swg21477068.txt",
+        "swg21480343.txt"
+      ],
+      "qwen_top5": [
+        "swg21968434.txt",
+        "swg21994470.txt",
+        "swg21985888.txt",
+        "swg22011329.txt",
+        "swg21480791.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q048",
+      "reference": "swg21685441.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21447905.txt",
+        "swg21685441.txt",
+        "swg21412512.txt",
+        "swg21579024.txt",
+        "swg21474592.txt"
+      ],
+      "qwen_top5": [
+        "swg21685441.txt",
+        "swg21649464.txt",
+        "swg1IZ17024.txt",
+        "swg1IV44481.txt",
+        "swg1IV53227.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q050",
+      "reference": "swg21991890.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21991890.txt",
+        "swg1IT09990.txt",
+        "swg1IT09774.txt",
+        "swg1IC94378.txt",
+        "swg1IC71318.txt"
+      ],
+      "qwen_top5": [
+        "swg21991890.txt",
+        "swg1IT09990.txt",
+        "swg1IT09774.txt",
+        "swg1IT03166.txt",
+        "swg21997704.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q051",
+      "reference": "swg21495799.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21495799.txt",
+        "swg21970741.txt",
+        "swg21608612.txt",
+        "swg21600650.txt",
+        "swg21984409.txt"
+      ],
+      "qwen_top5": [
+        "swg21495799.txt",
+        "swg21970741.txt",
+        "swg21600650.txt",
+        "swg21608612.txt",
+        "swg1PJ33786.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q052",
+      "reference": "swg21500046.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 8,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "swg21509220.txt",
+        "swg21633306.txt",
+        "swg21472839.txt",
+        "swg21411196.txt",
+        "swg21455210.txt"
+      ],
+      "qwen_top5": [
+        "swg21509220.txt",
+        "swg21455210.txt",
+        "swg21633306.txt",
+        "swg21902574.txt",
+        "swg21570755.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q053",
+      "reference": "swg21635341.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21635341.txt",
+        "swg21681269.txt",
+        "swg21660216.txt",
+        "swg21662923.txt",
+        "swg21677696.txt"
+      ],
+      "qwen_top5": [
+        "swg21635341.txt",
+        "swg1PK68652.txt",
+        "swg21681269.txt",
+        "swg21660216.txt",
+        "swg21320503.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q055",
+      "reference": "swg21412846.txt",
+      "bm25_rank_in_top5": 5,
+      "bge_rank": 349,
+      "qwen_rank": 344,
+      "bge_top5": [
+        "swg21647171.txt",
+        "swg1PM34408.txt",
+        "swg22015150.txt",
+        "swg1PQ81425.txt",
+        "swg1PM84458.txt"
+      ],
+      "qwen_top5": [
+        "swg21647171.txt",
+        "swg1PJ32546.txt",
+        "swg1IC99035.txt",
+        "swg21655250.txt",
+        "swg1PI37924.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q063",
+      "reference": "swg21509510.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 8,
+      "qwen_rank": 17,
+      "bge_top5": [
+        "swg21965750.txt",
+        "swg21659926.txt",
+        "swg22010133.txt",
+        "swg21684970.txt",
+        "swg27045562.txt"
+      ],
+      "qwen_top5": [
+        "swg22010133.txt",
+        "swg1IO22832.txt",
+        "swg1IO20050.txt",
+        "swg1IO24540.txt",
+        "swg21609196.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q064",
+      "reference": "swg21995099.txt",
+      "bm25_rank_in_top5": 5,
+      "bge_rank": 1,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21995099.txt",
+        "swg21999690.txt",
+        "swg21995057.txt",
+        "swg21991548.txt",
+        "swg21995455.txt"
+      ],
+      "qwen_top5": [
+        "swg21999690.txt",
+        "swg21995099.txt",
+        "swg22004843.txt",
+        "swg1IT18095.txt",
+        "swg1LI79299.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q066",
+      "reference": "swg22000947.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 39,
+      "qwen_rank": 17,
+      "bge_top5": [
+        "swg22005035.txt",
+        "swg22011754.txt",
+        "swg22003256.txt",
+        "swg22011696.txt",
+        "swg22011748.txt"
+      ],
+      "qwen_top5": [
+        "swg22013693.txt",
+        "swg22015916.txt",
+        "swg22012862.txt",
+        "swg22012477.txt",
+        "swg22013692.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q067",
+      "reference": "swg21615427.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2718,
+      "qwen_rank": 318,
+      "bge_top5": [
+        "swg1JR53918.txt",
+        "swg21682300.txt",
+        "swg1JR55293.txt",
+        "swg1IC79259.txt",
+        "swg1IZ68236.txt"
+      ],
+      "qwen_top5": [
+        "swg21682300.txt",
+        "swg1JR53918.txt",
+        "swg1JR55293.txt",
+        "swg21595531.txt",
+        "swg1JR27250.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q068",
+      "reference": "swg21162896.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 15,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21499459.txt",
+        "swg1JR45889.txt",
+        "swg1IC54984.txt",
+        "swg1JR49184.txt",
+        "swg1PM04328.txt"
+      ],
+      "qwen_top5": [
+        "swg21162896.txt",
+        "swg1RS02317.txt",
+        "swg21634176.txt",
+        "swg1JR45889.txt",
+        "swg1JR49184.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q071",
+      "reference": "swg21260969.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21260969.txt",
+        "swg21420638.txt",
+        "swg1IV84761.txt",
+        "swg1PM74332.txt",
+        "swg21267468.txt"
+      ],
+      "qwen_top5": [
+        "swg21260969.txt",
+        "swg21420638.txt",
+        "swg21267468.txt",
+        "swg21444231.txt",
+        "swg21902955.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q072",
+      "reference": "swg22005345.txt",
+      "bm25_rank_in_top5": 4,
+      "bge_rank": 1,
+      "qwen_rank": 5,
+      "bge_top5": [
+        "swg22005345.txt",
+        "swg21994213.txt",
+        "swg22010090.txt",
+        "swg21982646.txt",
+        "swg22016387.txt"
+      ],
+      "qwen_top5": [
+        "swg21982646.txt",
+        "swg22010090.txt",
+        "swg21994213.txt",
+        "swg22016387.txt",
+        "swg22005345.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q074",
+      "reference": "swg21959169.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21959169.txt",
+        "swg21972135.txt",
+        "swg21970106.txt",
+        "swg21970092.txt",
+        "swg21959305.txt"
+      ],
+      "qwen_top5": [
+        "swg21959169.txt",
+        "swg21959305.txt",
+        "swg21970106.txt",
+        "swg21903252.txt",
+        "swg21972135.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q077",
+      "reference": "swg21592093.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 81,
+      "qwen_rank": 240,
+      "bge_top5": [
+        "swg21985888.txt",
+        "swg21476483.txt",
+        "swg21477254.txt",
+        "swg21480973.txt",
+        "swg21477068.txt"
+      ],
+      "qwen_top5": [
+        "swg21985888.txt",
+        "swg21480566.txt",
+        "swg21486099.txt",
+        "swg21989792.txt",
+        "swg21968944.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q080",
+      "reference": "swg21960062.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 18,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg21430534.txt",
+        "swg21617278.txt",
+        "swg27039558.txt",
+        "swg21676279.txt",
+        "swg21425810.txt"
+      ],
+      "qwen_top5": [
+        "swg1IV09210.txt",
+        "swg21617278.txt",
+        "swg21960062.txt",
+        "swg1IJ02490.txt",
+        "swg1IV47057.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q088",
+      "reference": "swg21320206.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 8,
+      "qwen_rank": 10,
+      "bge_top5": [
+        "swg21272838.txt",
+        "swg1PK77706.txt",
+        "swg21273537.txt",
+        "swg1PM16956.txt",
+        "swg21567010.txt"
+      ],
+      "qwen_top5": [
+        "swg21416533.txt",
+        "swg21567010.txt",
+        "swg21272838.txt",
+        "swg21376001.txt",
+        "swg1PK77706.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q089",
+      "reference": "swg22002063.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22002063.txt",
+        "swg21982374.txt",
+        "swg22007841.txt",
+        "swg21698507.txt",
+        "swg21996760.txt"
+      ],
+      "qwen_top5": [
+        "swg22002063.txt",
+        "swg22007841.txt",
+        "swg22013801.txt",
+        "swg21995935.txt",
+        "swg22006126.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q090",
+      "reference": "swg21608473.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 7,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21610274.txt",
+        "swg21657050.txt",
+        "swg1PM95038.txt",
+        "swg21670973.txt",
+        "swg21378048.txt"
+      ],
+      "qwen_top5": [
+        "swg21610274.txt",
+        "swg1PM95038.txt",
+        "swg21657050.txt",
+        "swg21608473.txt",
+        "swg21643030.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q093",
+      "reference": "swg21696179.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 4,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21695182.txt",
+        "swg21883969.txt",
+        "swg21694496.txt",
+        "swg21696179.txt",
+        "swg21882914.txt"
+      ],
+      "qwen_top5": [
+        "swg21883969.txt",
+        "swg21695182.txt",
+        "swg21988650.txt",
+        "swg21696179.txt",
+        "swg21694496.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q098",
+      "reference": "swg22013955.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 15,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22011198.txt",
+        "swg21699440.txt",
+        "swg21971058.txt",
+        "swg21969911.txt",
+        "swg21982893.txt"
+      ],
+      "qwen_top5": [
+        "swg22013955.txt",
+        "swg22016430.txt",
+        "swg22011198.txt",
+        "swg21985335.txt",
+        "swg22000553.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q099",
+      "reference": "swg21652265.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 5,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21957777.txt",
+        "swg21968507.txt",
+        "swg21639861.txt",
+        "swg21975705.txt",
+        "swg21652265.txt"
+      ],
+      "qwen_top5": [
+        "swg1PI58712.txt",
+        "swg21639861.txt",
+        "swg21660979.txt",
+        "swg21652265.txt",
+        "swg21625036.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q102",
+      "reference": "swg21965783.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21965783.txt",
+        "swg1PI95059.txt",
+        "swg21996010.txt",
+        "swg21622709.txt",
+        "swg21999599.txt"
+      ],
+      "qwen_top5": [
+        "swg21965783.txt",
+        "swg1IR33008.txt",
+        "swg21610313.txt",
+        "swg1IV27276.txt",
+        "swg1PK60265.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q106",
+      "reference": "swg21431301.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21431301.txt",
+        "swg21683568.txt",
+        "swg1IT18153.txt",
+        "swg21673208.txt",
+        "swg21429382.txt"
+      ],
+      "qwen_top5": [
+        "swg21431301.txt",
+        "swg1IT18153.txt",
+        "swg1IT02476.txt",
+        "swg1IT14409.txt",
+        "swg1IC81628.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q108",
+      "reference": "swg27048240.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 58,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg27006797.txt",
+        "swg24014780.txt",
+        "swg1IC49232.txt",
+        "swg27006796.txt",
+        "swg24018764.txt"
+      ],
+      "qwen_top5": [
+        "swg27006797.txt",
+        "swg24014780.txt",
+        "swg1IC49232.txt",
+        "swg27048240.txt",
+        "swg27006796.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q109",
+      "reference": "swg21995079.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22011695.txt",
+        "swg21995079.txt",
+        "swg21689775.txt",
+        "swg21959328.txt",
+        "swg22011830.txt"
+      ],
+      "qwen_top5": [
+        "swg21995079.txt",
+        "swg22011695.txt",
+        "swg22012039.txt",
+        "swg22010659.txt",
+        "swg22010141.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q110",
+      "reference": "swg21220832.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 542,
+      "qwen_rank": 4588,
+      "bge_top5": [
+        "swg1PM45011.txt",
+        "swg21269020.txt",
+        "swg21395626.txt",
+        "swg1PI08109.txt",
+        "swg1PM10959.txt"
+      ],
+      "qwen_top5": [
+        "swg21414638.txt",
+        "swg21269020.txt",
+        "swg1PM45011.txt",
+        "swg21670780.txt",
+        "swg1IZ68236.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q112",
+      "reference": "swg21672071.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21672071.txt",
+        "swg21294709.txt",
+        "swg21272551.txt",
+        "swg1IV45775.txt",
+        "swg1IZ67229.txt"
+      ],
+      "qwen_top5": [
+        "swg21672071.txt",
+        "swg21294709.txt",
+        "swg1IV45775.txt",
+        "swg21272551.txt",
+        "swg1IZ67229.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q114",
+      "reference": "swg21989702.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 6,
+      "qwen_rank": 8,
+      "bge_top5": [
+        "swg21964179.txt",
+        "swg27012212.txt",
+        "swg22007296.txt",
+        "swg21986065.txt",
+        "swg1PQ83744.txt"
+      ],
+      "qwen_top5": [
+        "swg21420314.txt",
+        "swg1IT01411.txt",
+        "swg22006739.txt",
+        "swg27012212.txt",
+        "swg21986065.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q116",
+      "reference": "swg27042065.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 54,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "swg22014771.txt",
+        "swg21624562.txt",
+        "swg21670813.txt",
+        "swg21983634.txt",
+        "swg27049143.txt"
+      ],
+      "qwen_top5": [
+        "swg27038754.txt",
+        "swg1JR47011.txt",
+        "swg27038755.txt",
+        "swg27038756.txt",
+        "swg21639640.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q119",
+      "reference": "swg21997033.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21997033.txt",
+        "swg22001607.txt",
+        "swg21998312.txt",
+        "swg1IT07105.txt",
+        "swg21693837.txt"
+      ],
+      "qwen_top5": [
+        "swg21997033.txt",
+        "swg27046128.txt",
+        "swg22001332.txt",
+        "swg22001607.txt",
+        "swg21693837.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q120",
+      "reference": "swg21982354.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21982354.txt",
+        "swg21979512.txt",
+        "swg21699489.txt",
+        "swg21485479.txt",
+        "swg22009966.txt"
+      ],
+      "qwen_top5": [
+        "swg21982354.txt",
+        "swg21699489.txt",
+        "swg21979512.txt",
+        "swg21485479.txt",
+        "swg22009966.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q121",
+      "reference": "swg24017225.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg24017225.txt",
+        "isg3T1027202.txt",
+        "swg21513734.txt",
+        "isg3T1027244.txt",
+        "swg21549626.txt"
+      ],
+      "qwen_top5": [
+        "swg24017225.txt",
+        "swg1IV56039.txt",
+        "nas8N1020583.txt",
+        "nas8N1020591.txt",
+        "swg1IV92932.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q122",
+      "reference": "swg21969653.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21969653.txt",
+        "swg21626666.txt",
+        "swg1IV67500.txt",
+        "swg1IZ89276.txt",
+        "swg1IV83104.txt"
+      ],
+      "qwen_top5": [
+        "swg21969653.txt",
+        "swg21626666.txt",
+        "swg1IZ73561.txt",
+        "swg1IV67500.txt",
+        "swg1IZ78090.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q123",
+      "reference": "swg21419540.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 21,
+      "qwen_rank": 7,
+      "bge_top5": [
+        "swg22015521.txt",
+        "swg22008624.txt",
+        "swg21689906.txt",
+        "swg21457897.txt",
+        "swg22003978.txt"
+      ],
+      "qwen_top5": [
+        "swg22015521.txt",
+        "swg22008624.txt",
+        "swg22003978.txt",
+        "swg21457897.txt",
+        "swg21689906.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q132",
+      "reference": "swg21653905.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 91,
+      "qwen_rank": 469,
+      "bge_top5": [
+        "swg1PM73277.txt",
+        "swg1PM15892.txt",
+        "swg1PI20472.txt",
+        "swg1PM73703.txt",
+        "swg21571932.txt"
+      ],
+      "qwen_top5": [
+        "swg21420277.txt",
+        "swg1PM65957.txt",
+        "swg1PM80532.txt",
+        "swg1PM41799.txt",
+        "swg1IT03635.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q134",
+      "reference": "swg21512291.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21512291.txt",
+        "swg1IC99305.txt",
+        "swg21289869.txt",
+        "swg1IC80983.txt",
+        "swg21585939.txt"
+      ],
+      "qwen_top5": [
+        "swg1IC99305.txt",
+        "swg21512291.txt",
+        "swg21289869.txt",
+        "swg21585939.txt",
+        "swg1IC80983.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q140",
+      "reference": "swg21979066.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21979066.txt",
+        "swg21991415.txt",
+        "swg1IC72043.txt",
+        "swg1JR46358.txt",
+        "swg1IC96260.txt"
+      ],
+      "qwen_top5": [
+        "swg21979066.txt",
+        "swg1JR45496.txt",
+        "swg1JR37278.txt",
+        "swg1JR37277.txt",
+        "swg1JR37279.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q141",
+      "reference": "swg21701910.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 13,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg22008456.txt",
+        "swg21131298.txt",
+        "swg1HD07437.txt",
+        "swg1HD54454.txt",
+        "swg21884051.txt"
+      ],
+      "qwen_top5": [
+        "swg22008456.txt",
+        "swg21701910.txt",
+        "swg1HD54454.txt",
+        "swg21131298.txt",
+        "swg1PK07788.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q145",
+      "reference": "swg1PI47826.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 55,
+      "qwen_rank": 10,
+      "bge_top5": [
+        "swg21413947.txt",
+        "swg1PI31876.txt",
+        "swg21612177.txt",
+        "swg1PM16430.txt",
+        "swg1IY98014.txt"
+      ],
+      "qwen_top5": [
+        "swg21413947.txt",
+        "swg1PM16430.txt",
+        "swg21612177.txt",
+        "swg1PI31876.txt",
+        "swg1PM36484.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q149",
+      "reference": "swg21974106.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 101,
+      "qwen_rank": 57,
+      "bge_top5": [
+        "swg1IJ00849.txt",
+        "swg21987608.txt",
+        "swg21450729.txt",
+        "swg1IV73539.txt",
+        "swg21990269.txt"
+      ],
+      "qwen_top5": [
+        "swg1IT18467.txt",
+        "swg1IV73539.txt",
+        "swg1IJ00849.txt",
+        "swg1IV33729.txt",
+        "swg1IT24620.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q153",
+      "reference": "swg21409481.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21409481.txt",
+        "swg21427877.txt",
+        "swg21973116.txt",
+        "swg21999085.txt",
+        "swg21983833.txt"
+      ],
+      "qwen_top5": [
+        "swg21409481.txt",
+        "swg21999085.txt",
+        "swg21983833.txt",
+        "swg21973116.txt",
+        "swg21427877.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q154",
+      "reference": "swg21598417.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 4,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21588811.txt",
+        "swg1IZ81446.txt",
+        "swg21590625.txt",
+        "swg21598417.txt",
+        "swg21578032.txt"
+      ],
+      "qwen_top5": [
+        "swg21598417.txt",
+        "swg21588811.txt",
+        "swg1IZ81446.txt",
+        "swg1IY88294.txt",
+        "swg21619295.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q158",
+      "reference": "swg21960062.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 311,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21669983.txt",
+        "swg1PK27613.txt",
+        "swg1PK28529.txt",
+        "swg1IY60474.txt",
+        "swg1HD94813.txt"
+      ],
+      "qwen_top5": [
+        "swg1IZ24725.txt",
+        "swg21960062.txt",
+        "swg21669983.txt",
+        "swg1IY60474.txt",
+        "swg21966046.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q161",
+      "reference": "swg21610844.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21610844.txt",
+        "swg21674718.txt",
+        "swg21970833.txt",
+        "swg21592376.txt",
+        "swg21459392.txt"
+      ],
+      "qwen_top5": [
+        "swg21610844.txt",
+        "swg21970833.txt",
+        "swg21674718.txt",
+        "swg1IV31226.txt",
+        "swg21596162.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q162",
+      "reference": "swg21972146.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 17,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "ibm10717319.txt",
+        "ibm10718799.txt",
+        "ibm10717329.txt",
+        "swg22013407.txt",
+        "swg22013410.txt"
+      ],
+      "qwen_top5": [
+        "swg22013410.txt",
+        "ibm10717329.txt",
+        "swg22014592.txt",
+        "ibm10718799.txt",
+        "ibm10717337.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q164",
+      "reference": "swg21647231.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21647231.txt",
+        "swg1IC91594.txt",
+        "swg1IT18157.txt",
+        "swg1IT16873.txt",
+        "swg1IT15293.txt"
+      ],
+      "qwen_top5": [
+        "swg21647231.txt",
+        "swg1IC91594.txt",
+        "swg1IT17153.txt",
+        "swg1IT14409.txt",
+        "swg1IT02476.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q167",
+      "reference": "swg21580830.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21580830.txt",
+        "swg21580859.txt",
+        "swg21621554.txt",
+        "swg21403468.txt",
+        "swg21997793.txt"
+      ],
+      "qwen_top5": [
+        "swg21580830.txt",
+        "swg21403468.txt",
+        "swg21621554.txt",
+        "swg21997793.txt",
+        "swg21298705.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q171",
+      "reference": "swg1PI34677.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg1PI34677.txt",
+        "swg1PI38040.txt",
+        "swg21392024.txt",
+        "swg21500772.txt",
+        "swg21700839.txt"
+      ],
+      "qwen_top5": [
+        "swg1PI34677.txt",
+        "swg1PI38040.txt",
+        "swg21392024.txt",
+        "swg21978797.txt",
+        "swg21459952.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q174",
+      "reference": "swg21658019.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 6,
+      "bge_top5": [
+        "swg21992029.txt",
+        "swg21658019.txt",
+        "swg21459253.txt",
+        "swg22005966.txt",
+        "swg21608410.txt"
+      ],
+      "qwen_top5": [
+        "swg21992029.txt",
+        "swg27044942.txt",
+        "swg22005014.txt",
+        "swg27045041.txt",
+        "swg21973836.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q175",
+      "reference": "swg21578744.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21602521.txt",
+        "swg21696762.txt",
+        "swg21700787.txt"
+      ],
+      "qwen_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg27019093.txt",
+        "swg27019091.txt",
+        "swg21657970.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q176",
+      "reference": "swg21578744.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg21602521.txt",
+        "swg21696762.txt",
+        "swg21960466.txt"
+      ],
+      "qwen_top5": [
+        "swg21976215.txt",
+        "swg21578744.txt",
+        "swg27019093.txt",
+        "swg27019091.txt",
+        "swg21657970.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q181",
+      "reference": "swg21569933.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 38,
+      "qwen_rank": 6,
+      "bge_top5": [
+        "swg1IV76111.txt",
+        "swg21373023.txt",
+        "swg21336572.txt",
+        "swg21324364.txt",
+        "swg1IZ97234.txt"
+      ],
+      "qwen_top5": [
+        "swg21373023.txt",
+        "swg21336572.txt",
+        "swg1PN66350.txt",
+        "swg1PN59611.txt",
+        "swg1IV76111.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q182",
+      "reference": "swg22010090.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg22005345.txt",
+        "swg22010090.txt",
+        "swg21994213.txt",
+        "swg21982646.txt",
+        "swg22016387.txt"
+      ],
+      "qwen_top5": [
+        "swg22010659.txt",
+        "swg22010090.txt",
+        "swg21982646.txt",
+        "swg22005345.txt",
+        "swg22016387.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q183",
+      "reference": "swg21607690.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21607690.txt",
+        "swg21667679.txt",
+        "swg21684054.txt",
+        "swg21622160.txt",
+        "swg21291414.txt"
+      ],
+      "qwen_top5": [
+        "swg21607690.txt",
+        "swg21684054.txt",
+        "swg1IV10209.txt",
+        "swg21468340.txt",
+        "swg21624836.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q184",
+      "reference": "swg21584783.txt",
+      "bm25_rank_in_top5": 4,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21584783.txt",
+        "swg21405864.txt",
+        "swg1JR42025.txt",
+        "swg1IC50351.txt",
+        "swg1IT03649.txt"
+      ],
+      "qwen_top5": [
+        "swg21584783.txt",
+        "swg21405864.txt",
+        "swg1IC61532.txt",
+        "swg1IC52655.txt",
+        "swg1IC54874.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q186",
+      "reference": "swg21608744.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 19,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1IZ50762.txt",
+        "swg21607474.txt",
+        "swg21685124.txt",
+        "swg21432483.txt",
+        "swg21308290.txt"
+      ],
+      "qwen_top5": [
+        "swg21308290.txt",
+        "swg21432483.txt",
+        "swg21608744.txt",
+        "swg1IZ50762.txt",
+        "swg21607474.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q187",
+      "reference": "swg22007002.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 13,
+      "qwen_rank": 27,
+      "bge_top5": [
+        "swg22011198.txt",
+        "swg21699440.txt",
+        "swg21991149.txt",
+        "swg21988005.txt",
+        "swg22007669.txt"
+      ],
+      "qwen_top5": [
+        "swg22007669.txt",
+        "swg22004956.txt",
+        "swg22011198.txt",
+        "swg22000553.txt",
+        "swg22016430.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q188",
+      "reference": "swg21614208.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 1,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21614208.txt",
+        "swg27042331.txt",
+        "swg21579030.txt",
+        "swg21970414.txt",
+        "swg21599279.txt"
+      ],
+      "qwen_top5": [
+        "swg21679282.txt",
+        "swg21614208.txt",
+        "swg1IZ74516.txt",
+        "swg21665213.txt",
+        "swg21450078.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q192",
+      "reference": "swg21511831.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21511831.txt",
+        "swg1PM50525.txt",
+        "swg21430028.txt",
+        "swg21444021.txt",
+        "swg1PI19687.txt"
+      ],
+      "qwen_top5": [
+        "swg21511831.txt",
+        "swg1PM50525.txt",
+        "swg1PM48658.txt",
+        "swg1PM68200.txt",
+        "swg1PI84449.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q193",
+      "reference": "swg22005197.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 5,
+      "bge_top5": [
+        "swg1IY96876.txt",
+        "swg22005197.txt",
+        "swg21569063.txt",
+        "swg1IY92774.txt",
+        "swg21970417.txt"
+      ],
+      "qwen_top5": [
+        "swg1IY96876.txt",
+        "swg1IZ52452.txt",
+        "swg1IV27910.txt",
+        "swg21569063.txt",
+        "swg22005197.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q196",
+      "reference": "swg21577970.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21481476.txt",
+        "swg21577970.txt",
+        "swg1PI53225.txt",
+        "swg21676555.txt",
+        "swg24044066.txt"
+      ],
+      "qwen_top5": [
+        "swg21577970.txt",
+        "swg1PI53225.txt",
+        "swg21903724.txt",
+        "swg21481476.txt",
+        "swg22005394.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q201",
+      "reference": "swg21679979.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 105,
+      "qwen_rank": 44,
+      "bge_top5": [
+        "swg1IV10151.txt",
+        "swg21373330.txt",
+        "swg1LO78902.txt",
+        "swg27014036.txt",
+        "swg21330333.txt"
+      ],
+      "qwen_top5": [
+        "swg1JR42894.txt",
+        "swg1JR54232.txt",
+        "swg1IV10151.txt",
+        "swg1JR49376.txt",
+        "swg1JR50092.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q202",
+      "reference": "swg21631478.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 288,
+      "qwen_rank": 6,
+      "bge_top5": [
+        "swg21681385.txt",
+        "swg21675509.txt",
+        "swg21962168.txt",
+        "swg21962250.txt",
+        "swg1IY93656.txt"
+      ],
+      "qwen_top5": [
+        "swg1IY93656.txt",
+        "swg21962250.txt",
+        "swg24035538.txt",
+        "swg21681385.txt",
+        "swg24033486.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q204",
+      "reference": "swg21903101.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 11,
+      "qwen_rank": 13,
+      "bge_top5": [
+        "swg24015131.txt",
+        "swg21609637.txt",
+        "swg21605513.txt",
+        "swg1PK88559.txt",
+        "swg21973067.txt"
+      ],
+      "qwen_top5": [
+        "swg21973067.txt",
+        "swg21994798.txt",
+        "swg21243594.txt",
+        "swg21663912.txt",
+        "swg21605513.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q206",
+      "reference": "swg21672071.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21672071.txt",
+        "swg21294709.txt",
+        "swg21272551.txt",
+        "swg1IV45775.txt",
+        "swg1IZ67229.txt"
+      ],
+      "qwen_top5": [
+        "swg21672071.txt",
+        "swg21294709.txt",
+        "swg1IV45775.txt",
+        "swg21272551.txt",
+        "swg1IZ67229.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q208",
+      "reference": "swg21691034.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21691034.txt",
+        "swg21678209.txt",
+        "swg21903554.txt",
+        "swg21631337.txt",
+        "swg21696379.txt"
+      ],
+      "qwen_top5": [
+        "swg21691034.txt",
+        "swg21628853.txt",
+        "swg21631337.txt",
+        "swg21678209.txt",
+        "swg21960636.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q209",
+      "reference": "swg21696083.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 8,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "swg21385716.txt",
+        "swg22013486.txt",
+        "swg21978402.txt",
+        "swg21694202.txt",
+        "swg21698917.txt"
+      ],
+      "qwen_top5": [
+        "swg21978402.txt",
+        "swg22013486.txt",
+        "swg21385713.txt",
+        "swg21385716.txt",
+        "swg21694202.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q210",
+      "reference": "swg21067352.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 13,
+      "qwen_rank": 31,
+      "bge_top5": [
+        "swg1PK23985.txt",
+        "swg21980823.txt",
+        "swg21468765.txt",
+        "swg21613091.txt",
+        "swg21698405.txt"
+      ],
+      "qwen_top5": [
+        "swg1PK09326.txt",
+        "swg21641660.txt",
+        "swg21218737.txt",
+        "swg21572431.txt",
+        "swg21980823.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q211",
+      "reference": "swg27050154.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg27050154.txt",
+        "swg21599886.txt",
+        "swg21424924.txt",
+        "swg1IZ71422.txt",
+        "swg21318303.txt"
+      ],
+      "qwen_top5": [
+        "swg27050154.txt",
+        "swg1IC88401.txt",
+        "swg1OA28843.txt",
+        "swg21231054.txt",
+        "swg1IV42074.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q213",
+      "reference": "swg21648471.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21648471.txt",
+        "swg21977629.txt",
+        "swg1IO22899.txt",
+        "swg21974687.txt",
+        "swg1IO19036.txt"
+      ],
+      "qwen_top5": [
+        "swg21648471.txt",
+        "swg1IO19036.txt",
+        "swg1IO22899.txt",
+        "swg21631559.txt",
+        "swg1PJ36608.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q216",
+      "reference": "swg21480262.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg21477414.txt",
+        "swg21480262.txt",
+        "swg21634398.txt",
+        "swg21489105.txt",
+        "swg21480740.txt"
+      ],
+      "qwen_top5": [
+        "swg21634398.txt",
+        "swg21477414.txt",
+        "swg21480262.txt",
+        "swg21489105.txt",
+        "swg21479339.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q218",
+      "reference": "swg21984588.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1IT23719.txt",
+        "swg21984588.txt",
+        "swg1IT15252.txt",
+        "swg1IT15066.txt",
+        "swg22010861.txt"
+      ],
+      "qwen_top5": [
+        "swg1IT15252.txt",
+        "swg1IT23719.txt",
+        "swg21984588.txt",
+        "swg1IT15066.txt",
+        "swg1IT20918.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q220",
+      "reference": "swg21960375.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21960375.txt",
+        "swg21693255.txt",
+        "swg21693254.txt",
+        "swg21693981.txt",
+        "swg21692711.txt"
+      ],
+      "qwen_top5": [
+        "swg21960375.txt",
+        "swg21693255.txt",
+        "swg21693254.txt",
+        "swg21694133.txt",
+        "swg21694215.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q221",
+      "reference": "swg21452870.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 510,
+      "qwen_rank": 87,
+      "bge_top5": [
+        "swg21681552.txt",
+        "swg22007790.txt",
+        "swg21454982.txt",
+        "swg21661534.txt",
+        "swg21452903.txt"
+      ],
+      "qwen_top5": [
+        "swg21661534.txt",
+        "swg21681552.txt",
+        "swg21673533.txt",
+        "swg21673524.txt",
+        "swg21454982.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q224",
+      "reference": "swg21696267.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21696267.txt",
+        "swg27042922.txt",
+        "swg1HE12127.txt",
+        "swg21422185.txt",
+        "swg27039894.txt"
+      ],
+      "qwen_top5": [
+        "swg21696267.txt",
+        "swg1HE12127.txt",
+        "swg27042922.txt",
+        "swg21422185.txt",
+        "swg1HE12624.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q229",
+      "reference": "swg21609958.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21609958.txt",
+        "swg21975251.txt",
+        "swg1JR49197.txt",
+        "swg21972461.txt",
+        "swg1JR48851.txt"
+      ],
+      "qwen_top5": [
+        "swg21609958.txt",
+        "swg1JR48851.txt",
+        "swg21975251.txt",
+        "swg1JR49197.txt",
+        "swg21680825.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q230",
+      "reference": "swg21066791.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 4,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "swg21304219.txt",
+        "swg1PI37165.txt",
+        "swg21988681.txt",
+        "swg21066791.txt",
+        "swg1PM35999.txt"
+      ],
+      "qwen_top5": [
+        "swg1IZ26787.txt",
+        "swg24013152.txt",
+        "swg1PK21372.txt",
+        "swg1IY94052.txt",
+        "swg21304219.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q234",
+      "reference": "swg21666489.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21666489.txt",
+        "swg21666485.txt",
+        "swg21686901.txt",
+        "swg21610171.txt",
+        "swg1IV35930.txt"
+      ],
+      "qwen_top5": [
+        "swg21666489.txt",
+        "swg21666485.txt",
+        "swg1IZ99951.txt",
+        "swg21647981.txt",
+        "swg1IV35930.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q235",
+      "reference": "swg22001630.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22001630.txt",
+        "swg21981838.txt",
+        "swg22000904.txt",
+        "swg21673233.txt",
+        "swg22005123.txt"
+      ],
+      "qwen_top5": [
+        "swg22001630.txt",
+        "swg22007571.txt",
+        "swg21984638.txt",
+        "swg21982566.txt",
+        "swg21982284.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q239",
+      "reference": "swg21330011.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 18,
+      "qwen_rank": 6,
+      "bge_top5": [
+        "swg21693563.txt",
+        "swg21461495.txt",
+        "swg21693373.txt",
+        "swg21646440.txt",
+        "swg21680804.txt"
+      ],
+      "qwen_top5": [
+        "swg21693563.txt",
+        "swg1PI82041.txt",
+        "swg21461495.txt",
+        "swg21636377.txt",
+        "swg1PK40663.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q242",
+      "reference": "swg21641516.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 1,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21641516.txt",
+        "swg21569731.txt",
+        "swg21680148.txt",
+        "swg21611598.txt",
+        "swg21569970.txt"
+      ],
+      "qwen_top5": [
+        "swg21569731.txt",
+        "swg21641516.txt",
+        "swg24030121.txt",
+        "swg21680148.txt",
+        "swg21666135.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q243",
+      "reference": "swg21684407.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 2,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21578708.txt",
+        "swg21684407.txt",
+        "swg1PI33867.txt",
+        "swg21689327.txt",
+        "swg21646672.txt"
+      ],
+      "qwen_top5": [
+        "swg21578708.txt",
+        "swg21684407.txt",
+        "swg21689327.txt",
+        "swg1PI33867.txt",
+        "swg21533898.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q244",
+      "reference": "swg21694876.txt",
+      "bm25_rank_in_top5": 5,
+      "bge_rank": 3,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21959867.txt",
+        "swg21578276.txt",
+        "swg21694876.txt",
+        "swg21572633.txt",
+        "swg21695413.txt"
+      ],
+      "qwen_top5": [
+        "swg21959867.txt",
+        "swg21694876.txt",
+        "swg21578276.txt",
+        "swg21572633.txt",
+        "swg21600728.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q245",
+      "reference": "swg21988389.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 4,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1PK63779.txt",
+        "swg21576767.txt",
+        "swg1PM03510.txt",
+        "swg21988389.txt",
+        "swg1PI11874.txt"
+      ],
+      "qwen_top5": [
+        "swg1PK63779.txt",
+        "swg1PM60038.txt",
+        "swg21988389.txt",
+        "swg1PM40488.txt",
+        "swg1PI52998.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q249",
+      "reference": "swg21998663.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 8,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21696120.txt",
+        "swg21998648.txt",
+        "swg22001468.txt",
+        "swg21999232.txt",
+        "swg21984565.txt"
+      ],
+      "qwen_top5": [
+        "swg21999232.txt",
+        "swg21998663.txt",
+        "swg21984565.txt",
+        "swg21696120.txt",
+        "swg21991588.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q253",
+      "reference": "swg27042658.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 4519,
+      "qwen_rank": 38,
+      "bge_top5": [
+        "swg22016051.txt",
+        "swg21992262.txt",
+        "swg21972840.txt",
+        "swg21519909.txt",
+        "swg21978407.txt"
+      ],
+      "qwen_top5": [
+        "swg22016051.txt",
+        "swg21976776.txt",
+        "swg21972840.txt",
+        "swg21992262.txt",
+        "swg21987054.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q254",
+      "reference": "swg21980860.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21980860.txt",
+        "swg1PK45444.txt",
+        "swg21902167.txt",
+        "swg21052455.txt",
+        "swg21351099.txt"
+      ],
+      "qwen_top5": [
+        "swg21980860.txt",
+        "swg21047577.txt",
+        "swg1VM65531.txt",
+        "swg21597316.txt",
+        "swg1PK45444.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q257",
+      "reference": "swg21959281.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21959281.txt",
+        "swg21681048.txt",
+        "swg21381100.txt",
+        "swg21641086.txt",
+        "swg21394557.txt"
+      ],
+      "qwen_top5": [
+        "swg21959281.txt",
+        "swg21681048.txt",
+        "swg21381100.txt",
+        "swg21416947.txt",
+        "swg21422496.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q258",
+      "reference": "swg21653905.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 12,
+      "qwen_rank": 43,
+      "bge_top5": [
+        "swg21668764.txt",
+        "swg1IT05663.txt",
+        "swg21420277.txt",
+        "swg21264828.txt",
+        "swg1PM15892.txt"
+      ],
+      "qwen_top5": [
+        "swg21420277.txt",
+        "swg1IT03635.txt",
+        "swg21264828.txt",
+        "swg21668764.txt",
+        "swg1IT05663.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q260",
+      "reference": "swg24041394.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg24041394.txt",
+        "swg21969251.txt",
+        "swg21902432.txt",
+        "swg21973254.txt",
+        "swg21973069.txt"
+      ],
+      "qwen_top5": [
+        "swg24041394.txt",
+        "swg1JR55924.txt",
+        "swg21973254.txt",
+        "swg21969251.txt",
+        "swg1PI09596.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q261",
+      "reference": "swg1PI47826.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 59,
+      "qwen_rank": 27,
+      "bge_top5": [
+        "swg21413947.txt",
+        "swg1PI31876.txt",
+        "swg21612177.txt",
+        "swg1PM16430.txt",
+        "swg21657558.txt"
+      ],
+      "qwen_top5": [
+        "swg21413947.txt",
+        "swg1PM16430.txt",
+        "swg21612177.txt",
+        "swg1PI31876.txt",
+        "swg1PK84702.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q262",
+      "reference": "swg21412846.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 376,
+      "qwen_rank": 338,
+      "bge_top5": [
+        "swg21647171.txt",
+        "swg1PM34408.txt",
+        "swg22015150.txt",
+        "swg1PM84458.txt",
+        "swg21576022.txt"
+      ],
+      "qwen_top5": [
+        "swg21647171.txt",
+        "swg1PJ32546.txt",
+        "swg1IC99035.txt",
+        "swg21655250.txt",
+        "swg1PK04431.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q263",
+      "reference": "swg21675742.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21675742.txt",
+        "swg1IC89823.txt",
+        "swg21903167.txt",
+        "swg21675248.txt",
+        "swg1IT05663.txt"
+      ],
+      "qwen_top5": [
+        "swg21675742.txt",
+        "swg21609051.txt",
+        "swg21903167.txt",
+        "swg21987190.txt",
+        "swg1IC89823.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q266",
+      "reference": "swg24037641.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 13,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg27021004.txt",
+        "swg24020171.txt",
+        "swg24021020.txt",
+        "swg21688209.txt",
+        "swg24019074.txt"
+      ],
+      "qwen_top5": [
+        "swg24020171.txt",
+        "swg24021020.txt",
+        "swg24016648.txt",
+        "swg24037641.txt",
+        "swg24015280.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q267",
+      "reference": "swg21606028.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 7,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21423183.txt",
+        "swg1PI08174.txt",
+        "swg21397517.txt",
+        "swg21441700.txt",
+        "swg21633910.txt"
+      ],
+      "qwen_top5": [
+        "swg1PI08174.txt",
+        "swg21441700.txt",
+        "swg21423183.txt",
+        "swg21606028.txt",
+        "swg21397517.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q268",
+      "reference": "swg1PI53566.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 9,
+      "qwen_rank": 3,
+      "bge_top5": [
+        "swg1PI58594.txt",
+        "swg21002603.txt",
+        "swg1PI87029.txt",
+        "swg24037227.txt",
+        "swg21407866.txt"
+      ],
+      "qwen_top5": [
+        "swg1PM88507.txt",
+        "swg1IT19921.txt",
+        "swg1PI53566.txt",
+        "swg24037227.txt",
+        "swg1PM88670.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q271",
+      "reference": "swg24031674.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg24031674.txt",
+        "swg1HD60175.txt",
+        "swg21253294.txt",
+        "swg21977586.txt",
+        "swg21982637.txt"
+      ],
+      "qwen_top5": [
+        "swg24031674.txt",
+        "swg21514851.txt",
+        "swg27035840.txt",
+        "swg21500252.txt",
+        "swg1HE12332.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q275",
+      "reference": "swg21417266.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 4,
+      "qwen_rank": 4,
+      "bge_top5": [
+        "swg21425997.txt",
+        "swg1IV43168.txt",
+        "swg1IZ85950.txt",
+        "swg21417266.txt",
+        "swg1IV03311.txt"
+      ],
+      "qwen_top5": [
+        "swg21425997.txt",
+        "swg1IV43168.txt",
+        "swg21966438.txt",
+        "swg21417266.txt",
+        "swg1IV03311.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q277",
+      "reference": "swg21665086.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21665086.txt",
+        "swg1PI40314.txt",
+        "swg24039823.txt",
+        "swg27016293.txt",
+        "swg27018603.txt"
+      ],
+      "qwen_top5": [
+        "swg21665086.txt",
+        "swg1PI40314.txt",
+        "swg24040971.txt",
+        "swg1PI34088.txt",
+        "swg1PM51996.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q279",
+      "reference": "swg21988939.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21988939.txt",
+        "swg21996128.txt",
+        "swg1IC82098.txt",
+        "swg1JR27747.txt",
+        "swg1JR30081.txt"
+      ],
+      "qwen_top5": [
+        "swg21988939.txt",
+        "swg21996128.txt",
+        "swg1IC97601.txt",
+        "swg1JR27747.txt",
+        "swg1IC91939.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q281",
+      "reference": "swg21975568.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21975568.txt",
+        "swg21622439.txt",
+        "swg1PI71220.txt",
+        "swg21634513.txt",
+        "swg21998265.txt"
+      ],
+      "qwen_top5": [
+        "swg21975568.txt",
+        "swg1IO25819.txt",
+        "swg21998265.txt",
+        "swg21622439.txt",
+        "swg1IO25161.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q282",
+      "reference": "swg21978428.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21978428.txt",
+        "swg21613140.txt",
+        "swg21674676.txt",
+        "swg21617297.txt",
+        "swg21613134.txt"
+      ],
+      "qwen_top5": [
+        "swg21978428.txt",
+        "swg21613140.txt",
+        "swg21674676.txt",
+        "swg21613117.txt",
+        "swg21613133.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q283",
+      "reference": "swg21592093.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 315,
+      "qwen_rank": 351,
+      "bge_top5": [
+        "swg22004739.txt",
+        "swg21480534.txt",
+        "swg21482957.txt",
+        "swg21483046.txt",
+        "swg22011326.txt"
+      ],
+      "qwen_top5": [
+        "swg22004739.txt",
+        "swg22011326.txt",
+        "swg21976219.txt",
+        "swg21483046.txt",
+        "swg21968944.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q287",
+      "reference": "swg22001558.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22001558.txt",
+        "swg22001607.txt",
+        "swg21980108.txt",
+        "swg22002430.txt",
+        "swg22001352.txt"
+      ],
+      "qwen_top5": [
+        "swg22001558.txt",
+        "swg22001607.txt",
+        "swg22001352.txt",
+        "swg22001332.txt",
+        "swg22002430.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q288",
+      "reference": "swg21639640.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21999583.txt",
+        "swg21639640.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "swg21691942.txt"
+      ],
+      "qwen_top5": [
+        "swg21639640.txt",
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014521.txt",
+        "swg22014415.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q291",
+      "reference": "swg21639640.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 2,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21999583.txt",
+        "swg21639640.txt",
+        "swg22007457.txt",
+        "swg22014415.txt",
+        "swg21691942.txt"
+      ],
+      "qwen_top5": [
+        "swg21639640.txt",
+        "swg21999583.txt",
+        "swg22007457.txt",
+        "swg22014521.txt",
+        "swg22014415.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q292",
+      "reference": "swg21566663.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21566663.txt",
+        "swg21672570.txt",
+        "swg21690940.txt",
+        "swg21662484.txt",
+        "swg1PJ39412.txt"
+      ],
+      "qwen_top5": [
+        "swg21566663.txt",
+        "swg21672570.txt",
+        "swg1PJ41944.txt",
+        "swg1PJ43446.txt",
+        "swg1PJ43553.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q296",
+      "reference": "swg21663414.txt",
+      "bm25_rank_in_top5": null,
+      "bge_rank": 7,
+      "qwen_rank": 224,
+      "bge_top5": [
+        "swg21640607.txt",
+        "swg21670832.txt",
+        "swg1JR51916.txt",
+        "swg21666278.txt",
+        "swg27037045.txt"
+      ],
+      "qwen_top5": [
+        "swg21670914.txt",
+        "swg27036941.txt",
+        "swg21682300.txt",
+        "swg21640607.txt",
+        "swg1JR41618.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q299",
+      "reference": "swg21500040.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 5,
+      "qwen_rank": 2,
+      "bge_top5": [
+        "swg21418544.txt",
+        "swg21978599.txt",
+        "swg21676634.txt",
+        "swg21675316.txt",
+        "swg21500040.txt"
+      ],
+      "qwen_top5": [
+        "swg21421783.txt",
+        "swg21500040.txt",
+        "swg1IZ67227.txt",
+        "swg1IZ61956.txt",
+        "swg1IV53483.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q302",
+      "reference": "swg21412061.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21412061.txt",
+        "swg21412060.txt",
+        "swg21308138.txt",
+        "swg21255841.txt",
+        "swg1IT12608.txt"
+      ],
+      "qwen_top5": [
+        "swg21412061.txt",
+        "swg21260903.txt",
+        "swg21677393.txt",
+        "swg1IT09865.txt",
+        "swg21587451.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q304",
+      "reference": "swg21612222.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21612222.txt",
+        "swg1IC88020.txt",
+        "swg1IT12061.txt",
+        "swg1IT16244.txt",
+        "swg1IT18793.txt"
+      ],
+      "qwen_top5": [
+        "swg21612222.txt",
+        "swg21504129.txt",
+        "swg21260903.txt",
+        "swg1IT16244.txt",
+        "swg21246298.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q305",
+      "reference": "swg21656263.txt",
+      "bm25_rank_in_top5": 2,
+      "bge_rank": 2,
+      "qwen_rank": 9,
+      "bge_top5": [
+        "swg22010233.txt",
+        "swg21656263.txt",
+        "swg21342608.txt",
+        "swg21342542.txt",
+        "swg21998523.txt"
+      ],
+      "qwen_top5": [
+        "swg22010233.txt",
+        "swg21651715.txt",
+        "swg1PI34406.txt",
+        "swg1PM92524.txt",
+        "swg1PI41576.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q306",
+      "reference": "swg21642839.txt",
+      "bm25_rank_in_top5": 3,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg21642839.txt",
+        "swg1IO22832.txt",
+        "swg21608052.txt",
+        "swg21694159.txt",
+        "swg21677938.txt"
+      ],
+      "qwen_top5": [
+        "swg21642839.txt",
+        "swg1IO20053.txt",
+        "swg1IO26281.txt",
+        "swg1IO22832.txt",
+        "swg21694159.txt"
+      ]
+    },
+    {
+      "id": "DEV_Q307",
+      "reference": "swg22014367.txt",
+      "bm25_rank_in_top5": 1,
+      "bge_rank": 1,
+      "qwen_rank": 1,
+      "bge_top5": [
+        "swg22014367.txt",
+        "swg21986593.txt",
+        "swg21988864.txt",
+        "swg21966723.txt",
+        "swg21902519.txt"
+      ],
+      "qwen_top5": [
+        "swg22014367.txt",
+        "swg21986593.txt",
+        "swg21999421.txt",
+        "swg21988864.txt",
+        "swg21968403.txt"
+      ]
+    }
+  ]
+}

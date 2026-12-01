@@ -1,0 +1,194 @@
+[
+  {
+    "case_id": "dev_q260",
+    "question_id": "DEV_Q260",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg24041394.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q035",
+    "question_id": "DEV_Q035",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg22013168.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q010",
+    "question_id": "DEV_Q010",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21317981.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q292",
+    "question_id": "DEV_Q292",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21566663.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q109",
+    "question_id": "DEV_Q109",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21995079.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q098",
+    "question_id": "DEV_Q098",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg22013955.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q080",
+    "question_id": "DEV_Q080",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21960062.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q046",
+    "question_id": "DEV_Q046",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg22002589.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q033",
+    "question_id": "DEV_Q033",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21269136.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q271",
+    "question_id": "DEV_Q271",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg24031674.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q224",
+    "question_id": "DEV_Q224",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21696267.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q030",
+    "question_id": "DEV_Q030",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21636533.txt",
+    "reference_in_top5": true
+  },
+  {
+    "case_id": "dev_q296",
+    "question_id": "DEV_Q296",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21663414.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q204",
+    "question_id": "DEV_Q204",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21903101.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q021",
+    "question_id": "DEV_Q021",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21298897.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q013",
+    "question_id": "DEV_Q013",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21665766.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q034",
+    "question_id": "DEV_Q034",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21413628.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q099",
+    "question_id": "DEV_Q099",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21652265.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q110",
+    "question_id": "DEV_Q110",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21220832.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q116",
+    "question_id": "DEV_Q116",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg27042065.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q141",
+    "question_id": "DEV_Q141",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg21701910.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q000",
+    "question_id": "DEV_Q000",
+    "exclude_sources": [],
+    "expected_behavior": "abstain",
+    "reference_file": "swg24042191.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q123",
+    "question_id": "DEV_Q123",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg21419540.txt",
+    "reference_in_top5": false
+  },
+  {
+    "case_id": "dev_q047",
+    "question_id": "DEV_Q047",
+    "exclude_sources": [],
+    "expected_behavior": "answer",
+    "reference_file": "swg22013294.txt",
+    "reference_in_top5": false
+  }
+]

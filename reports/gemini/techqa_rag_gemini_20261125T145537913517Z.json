@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q021",
+      "question_id": "DEV_Q021",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21298897.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg1IC87187.txt",
+        "swg21574515.txt",
+        "swg1IC99511.txt",
+        "swg1IC83678.txt",
+        "swg21642398.txt"
+      ],
+      "prompt_sha256": "da1e8e0faad0fd111f984882c5bb20f0df87e46f2c1bc9e45a3b20b946d2b23f",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer how to refresh a WebService Proxy specifically for DataPower Gateway 7.1.0 when the WebGUI does not offer a \"Refresh\" button. \n\nHowever, for handling WSDL changes and refreshing/updating the Web Service Proxy (WSP), the sources list the following local fixes and troubleshooting behaviors from related scenarios:\n\n* **Local Fixes for picking up WSDL changes:**\n  1. Add or remove the WSDL from the WSP Gateway each time you change the WSDL [swg1IC87187.txt].\n  2. Add one character to the user summary and then backspace it, which enables the apply button [swg1IC87187.txt].\n  3. Add a WSDL Cache Policy [swg1IC87187.txt].\n* **Fixing disappeared/un-configured Endpoint Handlers after updates:** If updates are made to a WSDL and the endpoint handler disappears from the WebGUI (often because the WSDL cannot compile), you can check the CLI outputs using the `show wsm-endpoint` command to verify the objects are still present, and once the WSDL is fixed and refreshed again, the endpoint handler will reappear on the WebGUI [swg21574515.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 3162,
+      "output_tokens": 285,
+      "usage": {
+        "promptTokenCount": 3162,
+        "candidatesTokenCount": 285,
+        "totalTokenCount": 3447,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3162
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 3,
+      "status": "generated",
+      "cited_files": [
+        "swg1IC87187.txt",
+        "swg21574515.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

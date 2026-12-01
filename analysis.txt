@@ -1,0 +1,27 @@
+.venv/bin/python - <<'PY'
+import json
+from pathlib import Path
+
+cases = json.loads(Path("datasets/techqa/rag_eval_24_draft.json").read_text())
+case = next(
+    row for row in cases
+    if row["reference_in_top5"] and row["expected_behavior"] is None
+)
+
+bm25 = json.loads(Path("reports/techqa_bm25.json").read_text())
+hybrid = json.loads(Path("reports/techqa_hybrid_bm25_qwen.json").read_text())
+question = next(row["question"] for row in bm25["results"]
+                if row["id"] == case["question_id"])
+ranking = next(row["hybrid_top5"] for row in hybrid["results"]
+               if row["id"] == case["question_id"])
+
+print("Case:", case["question_id"])
+print("Question:", question)
+print("Labeled reference:", case["reference_file"])
+print("Retrieved sources:")
+for rank, filename in enumerate(ranking, start=1):
+    path = Path("datasets/techqa/corpus") / filename
+    with path.open(encoding="utf-8", errors="replace") as source:
+        title = next((line.strip() for line in source if line.strip()), "")
+    print(f"  {rank}. {filename} — {title}")
+PY

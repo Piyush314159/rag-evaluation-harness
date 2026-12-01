@@ -1,0 +1,4676 @@
+{
+  "configuration": {
+    "model": "BM25",
+    "k1": 1.2,
+    "b": 0.75,
+    "k": 5,
+    "unit": "whole document",
+    "tokenizer": "casefold then Unicode word tokens",
+    "query_weighting": "each distinct term once",
+    "tie_break": "filename ascending"
+  },
+  "dataset": {
+    "documents": 28481,
+    "records": 910,
+    "labels_sha256": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "corpus_sha256": "b8298780f88cd08835e36916fb7a28bd68e35b5de392c307c675d14803ed2862"
+  },
+  "dev_categories": {
+    "eligible": 141,
+    "repeated_dev_question": 1,
+    "seen_in_train": 18,
+    "unanswerable": 150
+  },
+  "eligible_dev": {
+    "questions": 141,
+    "hits_at_5": 91,
+    "recall_at_5": 0.6453900709219859
+  },
+  "all_answerable_dev": {
+    "questions": 160,
+    "hits_at_5": 103,
+    "recall_at_5": 0.64375
+  },
+  "results": [
+    {
+      "id": "DEV_Q000",
+      "question": "Web GUI 8.1 FP7 requires DASH 3.1.2.1 or later\n\n\n\nYou wanted to install Web GUI 8.1 FP7, but your DASH version does not meet the required version.\n\nIM 1.8 displayed the following:\n\n     ERROR: The installed IBM Dashboard Application Services Hub version is 3.1.0.3, but requires version 3.1.2.1 or later.\n\n",
+      "status": "eligible",
+      "reference": "swg24042191.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21681385.txt",
+          "score": 47.798309152466956
+        },
+        {
+          "filename": "swg21675814.txt",
+          "score": 45.16850009983714
+        },
+        {
+          "filename": "swg21963295.txt",
+          "score": 43.178263640044946
+        },
+        {
+          "filename": "swg22011877.txt",
+          "score": 43.15092393732245
+        },
+        {
+          "filename": "swg21960632.txt",
+          "score": 42.26318726048444
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q002",
+      "question": "Unable to open profile from P8 Content Engine Configuration manager (CMUI) on Redhat Linux 7.2, getting GPF and javacore dump.\n\n\n\nLaunch configmgr then try to open an existing profile. Once I click ok on the dialog box to\n\"Verify your application server setting before proceeding...\" Configuration manager would crash and GPF. I can see the javacore.txt and dmp file created.\nThe javacore.txt contains the following:\n\n0SECTION TITLE subcomponent dump routine NULL =============================== 1TICHARSET UTF-8 1TISIGINFO Dump Event \"gpf\" (00002000) received 1TIDATETIME Date: 2016/05/05 at 04:53:30 1TIFILENAME Javacore filename: /opt/IBM/FileNet/ContentEngine/tools/configure/javacore.20160505.045330.25035.0002.txt 1TIREQFLAGS Request Flags: 0x81 (exclusive+preempt) 1TIPREPSTATE Prep State: 0x100 (trace_disabled) 1TIPREPINFO Exclusive VM access not taken: data may not be consistent across javacore sections NULL ------------------------------------------------------------------------ 0SECTION GPINFO subcomponent dump routine NULL ================================ 2XHOSLEVEL OS Level : Linux 3.10.0-327.13.1.el7.x86_64 2XHCPUS Processors - 3XHCPUARCH Architecture : x86 3XHNUMCPUS How Many : 1 3XHNUMASUP NUMA is either not supported or has been disabled by user NULL\n1XHEXCPCODE J9Generic_Signal_Number: 00000004 1XHEXCPCODE Signal_Number: 0000000B 1XHEXCPCODE Error_Value: 00000000 1XHEXCPCODE Signal_Code: 00000080 1XHEXCPCODE Handler1: F72A2E6A 1XHEXCPCODE Handler2: F724D00A 1XHEXCPCODE InaccessibleAddress: 00000000 NULL\n1XHEXCPMODULE Module: /lib/libcairo.so.2 1XHEXCPMODULE Module_base_address: D55FC000\n\nThis is a Redhat Linux 7.2 environment with Content Platform Engine CPE 5.2.1.4.",
+      "status": "eligible",
+      "reference": "swg21978390.txt",
+      "reference_rank_in_top5": 5,
+      "top5": [
+        {
+          "filename": "swg21673044.txt",
+          "score": 383.5110028360462
+        },
+        {
+          "filename": "swg21598554.txt",
+          "score": 379.38224837044885
+        },
+        {
+          "filename": "swg1IO10742.txt",
+          "score": 276.64884377415507
+        },
+        {
+          "filename": "swg1IC60317.txt",
+          "score": 269.33674277918897
+        },
+        {
+          "filename": "swg21978390.txt",
+          "score": 250.0969682598302
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q007",
+      "question": "Which Socket Gateway should I be using with Netcool Omnibus (NOI) ?\n\nWhich Socket Gateway should I be using with Netcool Omnibus (NOI) ?\n\nThere are 2 versions of the gateway; nco-g-socket-java-2_0 and nco-g-socket-10_0 Users may be confused what version they should download or use ",
+      "status": "eligible",
+      "reference": "swg21625776.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21625776.txt",
+          "score": 62.03501004032283
+        },
+        {
+          "filename": "swg21572340.txt",
+          "score": 59.31180023473445
+        },
+        {
+          "filename": "swg21962168.txt",
+          "score": 56.14015906774831
+        },
+        {
+          "filename": "swg21613143.txt",
+          "score": 54.894870574596766
+        },
+        {
+          "filename": "swg21970417.txt",
+          "score": 54.761101058941286
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q008",
+      "question": "How can I export a private key from DataPower Gateway Appliance?\n\n\n\nHow can I export a private key from DataPower Gateway appliance?\n\n",
+      "status": "eligible",
+      "reference": "swg21412061.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21412060.txt",
+          "score": 38.022129899125716
+        },
+        {
+          "filename": "swg1IT01034.txt",
+          "score": 34.925745994981185
+        },
+        {
+          "filename": "swg21412061.txt",
+          "score": 34.67260614233635
+        },
+        {
+          "filename": "swg21446015.txt",
+          "score": 33.47762649246418
+        },
+        {
+          "filename": "swg1IT17122.txt",
+          "score": 29.747598809915967
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q010",
+      "question": "We transferred the database to an external database on our Portal 8.5 environment and now seeing errors, EJPDB0085W and EJPFD0016E in the logs\n\n\n\nAfter transferring the Portal database we seeing the following....\n\n     [3/1/16 6:22:19:481 CST] 00000071 DataStoreServ W com.ibm.wps.services.\n     datastore.DataStoreServiceImpl checkCorrectSetup EJPDB0085W: The\n     character encoding of the database is not UTF-8.\n     [3/1/16 6:22:19:528 CST] 00000071 Servlet       E com.ibm.wps.engine.\n     Servlet init EJPFD0016E: Initialization of service failed.\n                                      com.ibm.wps.util.DataBackendException:\n     EJPDB0160E: The sanity checks of the database layer failed.\n                     at com.ibm.wps.services.datastore.DataStoreServiceImpl.\n     checkCorrectSetup(DataStoreServiceImpl.java:712)\n                     at com.ibm.wps.services.datastore.DataStoreServiceImpl.\n     init(DataStoreServiceImpl.java:288)\n\n...\n\n     [3/1/16 6:22:19:824 CST] 00000071 DatabaseInsig W com.ibm.wps.datastore.\n     dbinsight.DatabaseInsight checkCharacterEncodingForOracle EJPDB0166W:\n     The character encoding of database domain [[Domain: jcr]] is not\n     correct. The value [WE8MSWIN1252] is set for key [NLS_CHARACTERSET] in\n     parameter section [NLS_DATABASE_PARAMETERS] where expected values only\n     can contain one of [[UTF8, AL16UTF16, AL32UTF8, UTFE]].\n\\",
+      "status": "eligible",
+      "reference": "swg21317981.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21317981.txt",
+          "score": 242.62749229823604
+        },
+        {
+          "filename": "swg21383033.txt",
+          "score": 182.51036883192958
+        },
+        {
+          "filename": "swg21366625.txt",
+          "score": 170.11987233217428
+        },
+        {
+          "filename": "swg1PM50683.txt",
+          "score": 141.66394175138421
+        },
+        {
+          "filename": "swg21700839.txt",
+          "score": 111.02590467950357
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q011",
+      "question": "How to proceed when jextract utility is throwing an OutOfMemory error ?\n\n\n\nI was getting a crash and was told to provide a \"jextracted core dump\". I ran the jextract command as instructed:\n\n/java/jre/bin/jextract [CORE_PATH]\n\nbut I am getting now an OutOfMemory error when jextract itself is running so I cannot proceed with the original crash investigation.",
+      "status": "eligible",
+      "reference": "swg21577379.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21577379.txt",
+          "score": 63.76913058236311
+        },
+        {
+          "filename": "swg21055387.txt",
+          "score": 62.47633308388262
+        },
+        {
+          "filename": "swg21273291.txt",
+          "score": 59.38497321476473
+        },
+        {
+          "filename": "swg21104706.txt",
+          "score": 54.367739250850164
+        },
+        {
+          "filename": "swg21222653.txt",
+          "score": 53.17585869618538
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q012",
+      "question": "I receive the following during UDX compilation Can't exec \"/nz/kit/bin/adm/nzudxcompile\": Argument list too long\n\n",
+      "status": "eligible",
+      "reference": "swg21959723.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21959723.txt",
+          "score": 97.85812182542654
+        },
+        {
+          "filename": "swg21980250.txt",
+          "score": 50.847790015224575
+        },
+        {
+          "filename": "swg21679139.txt",
+          "score": 44.13327908258324
+        },
+        {
+          "filename": "swg21988581.txt",
+          "score": 40.106164869483365
+        },
+        {
+          "filename": "swg21967763.txt",
+          "score": 37.22871254819813
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q013",
+      "question": "Additional steps to apply fix pack to Decision Center\n\n\n\nWe are upgrading ODM 8.8.1 Decision Center to the latest 8.8.1.3.\n\nAre there any additional steps to apply the fixpack to Decision Center after we install the fixpack with Installation Manager?",
+      "status": "eligible",
+      "reference": "swg21665766.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21665766.txt",
+          "score": 44.84204878261827
+        },
+        {
+          "filename": "swg1RS02471.txt",
+          "score": 44.20097891908935
+        },
+        {
+          "filename": "swg24039916.txt",
+          "score": 43.25259254423855
+        },
+        {
+          "filename": "swg24044043.txt",
+          "score": 42.84428882858375
+        },
+        {
+          "filename": "swg21578211.txt",
+          "score": 42.68023259631012
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q014",
+      "question": "Installing fixpacks with Installation Manager - when did it change from using updateInstaller,  starting in which version of WebSphere\n\nI was using updateInstaller to install fixpacks, and there was a separate fixpack for WebSphere and separate for the JDK, independent of each other. Now I understand that with Installation Manager there is a single package containing both the WebSphere App server fixpack as well as the JDK. When did this occur, starting with which version of WebSphere ? ",
+      "status": "seen_in_train",
+      "reference": "swg21138332.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21386925.txt",
+          "score": 53.90740061270188
+        },
+        {
+          "filename": "swg21298354.txt",
+          "score": 53.659064113423554
+        },
+        {
+          "filename": "swg21427178.txt",
+          "score": 53.355708579322766
+        },
+        {
+          "filename": "swg1PK20640.txt",
+          "score": 50.35378755976709
+        },
+        {
+          "filename": "swg21657700.txt",
+          "score": 48.02076387914397
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q016",
+      "question": "How to configure DC to look on a different App server for the SSP?\n\n\n\nI have a single Application server with the RES console installed, and then a separate application server with the XU, the ssp ear, etc. on that one. Each app server is configured separately with respective ports. for example, mgmt server (with the RES console only) has port 8000, and the runtime server (with all of the runtime components) has port 9000.\n\nThe problem I am running into is the following:\n\nWhen I am trying to run a DVS test suite from Decision Center against RES, (my server endpoint in Decision Center is configured as http://hostname:port/res)\n\nI am getting a \"the host and port are responsive but the \"/testing/sspService\" cannot be found. This is expected if it is looking on the same server as the RES console since the application (ssp) is not deployed there.\n\nHowever, I cannot seem to configure the RES console to not assume that the ssp is running on the same port.",
+      "status": "eligible",
+      "reference": "swg21502095.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21615508.txt",
+          "score": 124.4354061870835
+        },
+        {
+          "filename": "swg21443946.txt",
+          "score": 112.16070930663078
+        },
+        {
+          "filename": "swg21679679.txt",
+          "score": 95.15544439765831
+        },
+        {
+          "filename": "swg21642741.txt",
+          "score": 93.82127528945263
+        },
+        {
+          "filename": "swg21449103.txt",
+          "score": 90.21976314922998
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q019",
+      "question": "Help with Security Bulletin : Multiple vulnerabilities in IBM Java Runtime affect IIB and WMB (CVE-2015-0138)\n\nI need to understand details regarding Security Bulletin : Multiple vulnerabilities in IBM Java Runtime affect IBM Integration Bus and WebSphere Message Broker (CVE-2015-0138). This is also commonly referenced as “FREAK: Factoring Attack on RSA-EXPORT keys\" TLS/SSL client and server vulnerability. Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg21700397.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21700397.txt",
+          "score": 105.90837277012236
+        },
+        {
+          "filename": "swg21701546.txt",
+          "score": 104.88157532456934
+        },
+        {
+          "filename": "swg21698831.txt",
+          "score": 98.53704511228948
+        },
+        {
+          "filename": "swg21701485.txt",
+          "score": 98.27343001850636
+        },
+        {
+          "filename": "swg21699722.txt",
+          "score": 97.73498357086726
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q021",
+      "question": "How to refresh a DataPower WebService Proxy which WSDL got changed?\n\nI have made changes to a WSDL stored in DP local filesystem.\n\nHow can I make the WSP reflect this change since DataPower Gateway 7.1.0 WebService Proxy WebGUI doesn't offer the \"Refresh\" button anymore?\n\nIs there a best practice to refresh the WSP if I modified my WSDL?",
+      "status": "eligible",
+      "reference": "swg21298897.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IC87187.txt",
+          "score": 69.15604891630332
+        },
+        {
+          "filename": "swg1IC99865.txt",
+          "score": 60.77449924142878
+        },
+        {
+          "filename": "swg1IC99511.txt",
+          "score": 56.760985407069725
+        },
+        {
+          "filename": "swg21242308.txt",
+          "score": 54.074205871097725
+        },
+        {
+          "filename": "swg21450402.txt",
+          "score": 53.643235454466264
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q022",
+      "question": "where is the websphere application server 9.0.0.4 fix for developers\n\nI am using the was 9.0.0.0 in rad/rsa 9.6.1 for Windows. I cannot upgrade to the 9.0.0.4 fixpack, because there is no developer edition. On the downloadpage there are Base, Network Deployment, DMZ Secure Proxy Server and IBM Web Enablement for IBM i, but no Developers! See link text For was 8.5.5.10 there exists a developers edition. Where can I download the Websphere Application Server fix pack 9.0.0.4 Developers?",
+      "status": "eligible",
+      "reference": "swg22005352.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg27013036.txt",
+          "score": 57.47958076315941
+        },
+        {
+          "filename": "swg21587944.txt",
+          "score": 57.38682274602646
+        },
+        {
+          "filename": "nas8N1021349.txt",
+          "score": 57.181302713079425
+        },
+        {
+          "filename": "swg21199423.txt",
+          "score": 56.819154027458474
+        },
+        {
+          "filename": "swg27050726.txt",
+          "score": 56.562462475386255
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q023",
+      "question": "No trace is logged in Decision Warehouse, and no records in EXECUTION_TRACES table for a certain ruleset\n\n\n\nFor a certain ruleset, no trace is logged in DW, and no records can be found in EXEUTION_TRACES table of DW database.\n\nServer logs do not contain any messages about the execution traces for this ruleset.\n\nThe issue reproduces only for this project. For other projects deployed in RES, traces are being logged in DW. Also, the same project generates execution traces in other environments.\n\nThe following properties have been set:\n\n     monitoring.enabled = true\n     monitoring.filters = INFO_EXECUTION_DATE=true,INFO_EXECUTION_DURATION=true,INFO_TOTAL_TASKS_EXECUTED=true,INFO_TOTAL_RULES_NOT_FIRED=true,INFO_EXECUTION_EVENTS=true,INFO_TOTAL_TASKS_NOT_EXECUTED=true,INFO_TOTAL_RULES_FIRED=true,INFO_RULESET_PROPERTIES=true\n     ruleset.bom.enabled = false (for true value, the problem still occurs)\n     ruleset.sequential.trace.enabled = true\n     ruleset.trace.enabled = true\n\nHow can I diagnose this issue?",
+      "status": "eligible",
+      "reference": "swg21433278.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21586717.txt",
+          "score": 132.2842140179279
+        },
+        {
+          "filename": "swg21433278.txt",
+          "score": 90.15499384707981
+        },
+        {
+          "filename": "swg21588859.txt",
+          "score": 83.78707088627388
+        },
+        {
+          "filename": "swg21440000.txt",
+          "score": 83.46340573043597
+        },
+        {
+          "filename": "swg21627010.txt",
+          "score": 81.80596843783393
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q025",
+      "question": "How to import a certificate in ITCAM for Data Power ?\n\nHow can I import a certificate in ITCAM for Data Power?",
+      "status": "eligible",
+      "reference": "swg21959588.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21959588.txt",
+          "score": 29.105175385533332
+        },
+        {
+          "filename": "swg21646081.txt",
+          "score": 26.371439702427338
+        },
+        {
+          "filename": "swg21982765.txt",
+          "score": 19.8800420345837
+        },
+        {
+          "filename": "nas8N1018506.txt",
+          "score": 18.937725049311744
+        },
+        {
+          "filename": "swg21469114.txt",
+          "score": 18.4366234554883
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q027",
+      "question": "How to create batches for bulk upload\n\n\n\nI am new in datacap 9.0 .I just started developing with datacap studio and currently I have learned  to recognize, capture and export the data into filenet.\n\nNow I want to Create batches of image or pdf files so that I can process images and pdf .\n\n \n\nAs per requirement client is sharing document at one shared location.I need to pickup all the documnets from shared location. For creating batches which tool I should use? how it works?\n\n \n\nCan anyone help how I proceed with this.\n\n \n\nRegards,\n\nChhaya Sahu\n",
+      "status": "eligible",
+      "reference": "swg21618564.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg27049151.txt",
+          "score": 72.04316639611591
+        },
+        {
+          "filename": "swg27050864.txt",
+          "score": 69.4272568043606
+        },
+        {
+          "filename": "swg21663541.txt",
+          "score": 68.90171102908597
+        },
+        {
+          "filename": "swg21456098.txt",
+          "score": 66.23883365187403
+        },
+        {
+          "filename": "swg27043298.txt",
+          "score": 65.110976963135
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q028",
+      "question": "Help with Security Bulletin: Multiple vulnerabilities have been identified in WebSphere Application Server shipped with WSRR (CVE-2015-4911)\n\nI need to understand details regarding Security Bulletin: Multiple vulnerabilities have been identified in WebSphere Application Server shipped with WebSphere Service Registry and Repository (CVE-2015-4911). Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg21975747.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21971058.txt",
+          "score": 70.58862548240292
+        },
+        {
+          "filename": "swg21975747.txt",
+          "score": 68.2298333670071
+        },
+        {
+          "filename": "swg22011198.txt",
+          "score": 58.76634934661919
+        },
+        {
+          "filename": "swg22016430.txt",
+          "score": 58.21073797895897
+        },
+        {
+          "filename": "swg21971580.txt",
+          "score": 57.46092590639401
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q029",
+      "question": "Recurrent RES StaleConnectionException\n\nHow to prevent rule execution failing because of recurrent StaleConnectionException on ODM 8.8 Rule Execution Server? ",
+      "status": "seen_in_train",
+      "reference": "swg21496354.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21496354.txt",
+          "score": 41.01409191325046
+        },
+        {
+          "filename": "swg21400651.txt",
+          "score": 38.59383264365831
+        },
+        {
+          "filename": "swg21615801.txt",
+          "score": 37.640239375011554
+        },
+        {
+          "filename": "swg21430461.txt",
+          "score": 35.918881603888735
+        },
+        {
+          "filename": "swg21461650.txt",
+          "score": 35.647064044685195
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q030",
+      "question": "For HP-UX how to write verbose gc output to a log file other than the native_stdout?\n\nA customer asked why no gc logs generated even if they use the -Xverbosegc option. So How can I write verbose gc output to a log file other than the native_stdout for HP-UX? ",
+      "status": "eligible",
+      "reference": "swg21636533.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21636533.txt",
+          "score": 71.68663996135906
+        },
+        {
+          "filename": "swg21384096.txt",
+          "score": 51.20586344907954
+        },
+        {
+          "filename": "swg21562190.txt",
+          "score": 48.642347656606006
+        },
+        {
+          "filename": "swg21127574.txt",
+          "score": 47.54965478238191
+        },
+        {
+          "filename": "swg21255218.txt",
+          "score": 46.84735940319366
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q032",
+      "question": "IBM Content Navigator v2.0.3 is adding a .dat extension to a CSV file during Download action on a document.\n\nIBM Content Navigator v2.0.3 is adding a .dat extension to a CSV file during Download action on a document. Why is this the case?",
+      "status": "eligible",
+      "reference": "swg21994175.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21994175.txt",
+          "score": 66.81300572317895
+        },
+        {
+          "filename": "swg27050002.txt",
+          "score": 34.352640545316994
+        },
+        {
+          "filename": "swg1IO26004.txt",
+          "score": 33.546408383760685
+        },
+        {
+          "filename": "swg1IO25185.txt",
+          "score": 33.47958881290673
+        },
+        {
+          "filename": "swg27044325.txt",
+          "score": 33.281476108334886
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q033",
+      "question": "Limitations of sylog-TCP log target using DataPower Gateways\n\nI am trying to configure a log target using type syslog-TCP. It seems that the payload is getting truncated when I try to record custom logs to it using log-action. Why is this? How can I workaround it. ",
+      "status": "eligible",
+      "reference": "swg21269136.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg27041346.txt",
+          "score": 48.77432998149711
+        },
+        {
+          "filename": "swg21622313.txt",
+          "score": 47.55489415513875
+        },
+        {
+          "filename": "swg21987398.txt",
+          "score": 47.18278866482958
+        },
+        {
+          "filename": "swg21447824.txt",
+          "score": 44.61665384564882
+        },
+        {
+          "filename": "swg21454483.txt",
+          "score": 44.07510961090302
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q034",
+      "question": "Profiler for WebSphere 8\n\n\n\nHi,\n\nWe noticed that a was application server uses 1,4 Go of memory at startup, we would like to understand what java classes are using most part of it.\n\nIs a Java profiler provided by default with WAS 8.0 ? Is there something to activate via the WAS admin console ?\n\n \n\nThanks a lot",
+      "status": "eligible",
+      "reference": "swg21413628.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1HD64484.txt",
+          "score": 49.4011613081842
+        },
+        {
+          "filename": "swg21566549.txt",
+          "score": 49.29856980145409
+        },
+        {
+          "filename": "swg27021314.txt",
+          "score": 47.21882559349736
+        },
+        {
+          "filename": "swg21227479.txt",
+          "score": 45.80979609668541
+        },
+        {
+          "filename": "swg21995397.txt",
+          "score": 45.157444357718504
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q035",
+      "question": "Help with Security Bulletin: API Connect is affected by a Node.js denial of service vulnerability (CVE-2017-14919)\n\nI need to understand details regarding Security Bulletin: API Connect is affected by a Node.js denial of service vulnerability (CVE-2017-14919). Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg22013168.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22013168.txt",
+          "score": 68.66646789354726
+        },
+        {
+          "filename": "swg22011851.txt",
+          "score": 59.59779526014239
+        },
+        {
+          "filename": "nas8N1022348.txt",
+          "score": 59.52540300364559
+        },
+        {
+          "filename": "swg22009851.txt",
+          "score": 59.32083770253558
+        },
+        {
+          "filename": "swg22009964.txt",
+          "score": 57.48059951363262
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q038",
+      "question": "ODM 8.7 TeamServer users active authoring rules and they get kicked out - transaction timeout or session timeout?\n\nSome of my users are being kicked out of TeamServer while actively authoring rules. What value would be controlling this behavior? Session timeout is at it's default 30 minutes. Does transaction timeout come in to play here or is there a different setting that might be causing this. Thanks. ",
+      "status": "seen_in_train",
+      "reference": "swg21451229.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21653948.txt",
+          "score": 57.64968728811225
+        },
+        {
+          "filename": "swg1IZ78507.txt",
+          "score": 56.96782374845385
+        },
+        {
+          "filename": "swg21451229.txt",
+          "score": 55.927659932884765
+        },
+        {
+          "filename": "swg1IV38021.txt",
+          "score": 55.24801092823836
+        },
+        {
+          "filename": "swg21997141.txt",
+          "score": 54.74522409012147
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q039",
+      "question": "How do I upgrade my virtual DataPower Appliance from 5.0 firmware to 6.0+ firmware?\n\nWhen attempting to upgrade my Virtual DataPower Appliance from 5.0.0.8 firmware version to 6.0+ firmware versions, I receive a failure message. ",
+      "status": "eligible",
+      "reference": "swg21638268.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21674513.txt",
+          "score": 43.813635285732985
+        },
+        {
+          "filename": "swg24039059.txt",
+          "score": 38.37993418478793
+        },
+        {
+          "filename": "swg21511856.txt",
+          "score": 38.10981150461802
+        },
+        {
+          "filename": "swg21984774.txt",
+          "score": 37.89527398978092
+        },
+        {
+          "filename": "swg1IC96174.txt",
+          "score": 37.10402039827384
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q040",
+      "question": "Why Plug-in log file reports an error message after install & configure the WebSphere Plugin 8.5 version on a Apache 2.4 webserver.\n\n\n\nDuring web server start-up, errors like the following will be logged into the Plug-in log file (http_plugin.log):\n\nERROR: lib_security: loadSecurityLibrary: Failed to load gsk library from /opt/IBM/WebSphere/Plugins/gsk8/gsk8_64 ERROR: ws_transport: transportInitializeSecurity: Unable to load security library ERROR: ws_server: serverAddTransport: Failed to initialize security ERROR: ws_server: serverAddTransport: HTTPS Transport is skipped\n\nNote: This is after install & configure the WebSphere Plugin 8.5 version on a Apache 2.4 webserver  on a Linux platform",
+      "status": "eligible",
+      "reference": "swg21600618.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21600618.txt",
+          "score": 189.15152372427812
+        },
+        {
+          "filename": "swg1PI76789.txt",
+          "score": 151.42571703869828
+        },
+        {
+          "filename": "swg21660794.txt",
+          "score": 143.45674386375913
+        },
+        {
+          "filename": "nas8N1019946.txt",
+          "score": 138.9231821276647
+        },
+        {
+          "filename": "swg21316538.txt",
+          "score": 132.26054430728834
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q043",
+      "question": "Where I can get ITNM 4.2.0.1 GA version download details with Part number?.\n\nHow to download and install IBM Tivoli Network Manager IP Edition Version 4.2 Fix Pack 1 (GA) using the Passport Advantage Web site?. ",
+      "status": "eligible",
+      "reference": "swg24042656.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg24035480.txt",
+          "score": 66.35155613891395
+        },
+        {
+          "filename": "swg24037431.txt",
+          "score": 64.29347440927413
+        },
+        {
+          "filename": "swg24042656.txt",
+          "score": 64.18087720473972
+        },
+        {
+          "filename": "swg24020863.txt",
+          "score": 63.85876765044026
+        },
+        {
+          "filename": "swg24043360.txt",
+          "score": 63.85831727982081
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q046",
+      "question": "Cannot delete folder in Box collab folder\n\n\n\nIn an ICM 5.3.0 environment integrated with Box, after setting up Box Collaboration, case worker can create Box collaboration folder, and can create folders and files under Box collaboration folder, however, they cannot delete the their folders and files.\n\nCase worker's default permission is 'Viewer Uploader' and case worker cannot add permission more than editor (Editor/Co-owner/Owner). So case worker can add new folder/file and edit file, but cannot delete folder/file.\n\nThe question is, why cannot case worker have permission more than editor?",
+      "status": "eligible",
+      "reference": "swg22002589.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21994872.txt",
+          "score": 75.53048222779061
+        },
+        {
+          "filename": "swg22002589.txt",
+          "score": 73.05855767456454
+        },
+        {
+          "filename": "swg27020669.txt",
+          "score": 65.6264906899054
+        },
+        {
+          "filename": "swg21664876.txt",
+          "score": 58.46690125176168
+        },
+        {
+          "filename": "swg21188684.txt",
+          "score": 56.581893143618885
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q047",
+      "question": "I need to move my perpetual license of SPSS v24 to my new machine.\n\nI have my authorization code first given to me, but since we did not renew our support contract we can't seem to download the software. I was originally told that I could download the trial version and it would have the authorization wizard where I could input the code and move forward. But the only downloadable version is subscription version with no authorization wizard. How do I move forward? ",
+      "status": "eligible",
+      "reference": "swg22013294.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21903724.txt",
+          "score": 69.49767711906419
+        },
+        {
+          "filename": "swg21480568.txt",
+          "score": 64.99560483705997
+        },
+        {
+          "filename": "swg21480791.txt",
+          "score": 61.87845502323009
+        },
+        {
+          "filename": "swg21477057.txt",
+          "score": 61.41038886453953
+        },
+        {
+          "filename": "swg21985888.txt",
+          "score": 61.11769924686988
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q048",
+      "question": "Need to understand what exact counters are needed for the ITM IIS agent?\n\nNeed to understand what exact counters are needed for the ITM IIS agent to collect website details and web site status. unable to find what \ncounters are required in the IIS doc. ",
+      "status": "eligible",
+      "reference": "swg21685441.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IZ17024.txt",
+          "score": 37.11208453645804
+        },
+        {
+          "filename": "swg1IY95715.txt",
+          "score": 34.32054015555452
+        },
+        {
+          "filename": "swg1IV44481.txt",
+          "score": 33.463938432084994
+        },
+        {
+          "filename": "swg1IV84186.txt",
+          "score": 32.63180673064677
+        },
+        {
+          "filename": "swg21347466.txt",
+          "score": 32.48355465838331
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q050",
+      "question": "Why AUTOMATIC value for NUM_IOSERVERS is changed after applying 10.5FP7?\n\nWhy AUTOMATIC value for NUM_IOSERVERS is changed after applying 10.5FP7?",
+      "status": "eligible",
+      "reference": "swg21991890.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21991890.txt",
+          "score": 49.37537815798808
+        },
+        {
+          "filename": "swg1IT09774.txt",
+          "score": 22.98008478122361
+        },
+        {
+          "filename": "swg1IT09990.txt",
+          "score": 22.937083103900886
+        },
+        {
+          "filename": "swg1IZ43719.txt",
+          "score": 21.591737240031904
+        },
+        {
+          "filename": "swg1IT03166.txt",
+          "score": 21.34535101191352
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q051",
+      "question": "We got a NullPointerException when bootstrapping the object store or accessing Site Preferences/Access Role on WorkplaceXT\n\n\n\nAfter logging into FileNet Workplace XT, a java.lang.NullPointerException error is logged when bootstrapping the object store or when accessing Site Preferences/Access Role.\n\nHere's the error stack,\n\nError Stack Trace extracted from the J2EE Application Server error log:\n\njava.lang.NullPointerException\n\nat org.apache.jasper.runtime.JspWriterImpl.write(JspWriterImpl.java:421)\n\nat com.filenet.wcm.apps.server.ui.info.prefs.PrefAccessRolesInfoPage.renderRoleMembers(PrefAccessRolesInfoPage.java:254)\n\nat com.filenet.wcm.apps.server.ui.info.prefs.PrefAccessRolesInfoPage.renderRole(PrefAccessRolesInfoPage.java:220)\n\nat com.filenet.wcm.apps.server.ui.info.prefs.PrefBootstrapInfoPage.renderAdminRole(PrefBootstrapInfoPage.java:131)\n\nat com.filenet.wcm.apps.server.ui.info.prefs.PrefBootstrapInfoPage.render(PrefBootstrapInfoPage.java:303)",
+      "status": "eligible",
+      "reference": "swg21495799.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21495799.txt",
+          "score": 323.9778023806439
+        },
+        {
+          "filename": "swg21600650.txt",
+          "score": 198.05118406297646
+        },
+        {
+          "filename": "swg21970741.txt",
+          "score": 115.86719410128204
+        },
+        {
+          "filename": "swg21568057.txt",
+          "score": 109.24716621597584
+        },
+        {
+          "filename": "swg21608612.txt",
+          "score": 109.03922133092964
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q052",
+      "question": "Why do I still get \"certificate expired\" error after adding new certificate?\n\n\n\nThe remote SSL vendor has provided us a new certificate to replace an expiring one. We have added the new certificate to the appropriate Datapower validation credential, however, connections are still failing with \"certificate expired\":\n\nmpgw(Inbound_MPG): tid(51005)[request][10.20xx.xx] gtid(51345): certificate validation failed for '/C=US/O=People Services/OU=IT/CN=test.site.com' against 'My_ValCred': certificate has expired",
+      "status": "eligible",
+      "reference": "swg21500046.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21509220.txt",
+          "score": 72.47092114540399
+        },
+        {
+          "filename": "swg22004773.txt",
+          "score": 70.10291390855441
+        },
+        {
+          "filename": "swg1IZ34554.txt",
+          "score": 66.32404602504762
+        },
+        {
+          "filename": "swg1IY93583.txt",
+          "score": 66.17947465175521
+        },
+        {
+          "filename": "swg21472839.txt",
+          "score": 65.16795394742459
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q053",
+      "question": "After uninstalling Portal 8.0 only from my WAS environment my subsequent attempts to install Portal 8.0 into that same existing WAS fails.\n\n\n\nI installed Portal 8.0.0.1 CF12 with an existing WAS 8.0.0.8 application server and everything was successful. I want to script my install so I uninstalled Portal 8.0.0.1 only and was left with an existing WAS 8.0.0.8...as before. However, when I attempt to reinstall Portal 8.0.0.1 into that same existing WAS 8.0.0.8 to test my scripting I get the following error immediately:\n\nERROR: The required version 8.0.0.5 or later of WebSphere Application Server has not been detected on this system. Select the WebSphere Application Server Package to install WebSphere Application Server and WebSphere Portal.\n\nIIM shows WAS as installed, so I am not sure what is causing this behavior when it installed fine just a few hours ago.\n",
+      "status": "eligible",
+      "reference": "swg21635341.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21635341.txt",
+          "score": 85.58127533523579
+        },
+        {
+          "filename": "swg1PM39589.txt",
+          "score": 66.27627626519997
+        },
+        {
+          "filename": "swg21416887.txt",
+          "score": 65.48125299010006
+        },
+        {
+          "filename": "swg21595829.txt",
+          "score": 63.068180542208744
+        },
+        {
+          "filename": "swg21677696.txt",
+          "score": 62.629972981099726
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q055",
+      "question": "Table \"\".\"\" could not be found\n\n\n\nWhen doing a table mapping with DB2 as source, selecting a table which contains special characters on column comments like:\n\nCOMMENT ON COLUMN .. IS 'Test comment ‘1’ complete';\n\nMapping fails with following error message: Table . could not be found in the database. ",
+      "status": "eligible",
+      "reference": "swg21412846.txt",
+      "reference_rank_in_top5": 5,
+      "top5": [
+        {
+          "filename": "swg21647171.txt",
+          "score": 87.35016240620018
+        },
+        {
+          "filename": "swg1PM34408.txt",
+          "score": 41.587585229157824
+        },
+        {
+          "filename": "swg1IT17426.txt",
+          "score": 40.89987353889196
+        },
+        {
+          "filename": "swg27015776.txt",
+          "score": 40.71127098686004
+        },
+        {
+          "filename": "swg21412846.txt",
+          "score": 40.342459245895164
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q063",
+      "question": "Hide a page in dotedit step\n\n I am working on datacap 8.1 version. I have 2 pages in a batch. Page 1 with status as 1, Page 2 with status as 20. Both are of same page type. In verification step (dotedit) I want to hide the page which is with status 20. I have given status 20 in ignored page status in web administrator for verify. But still when I navigate through pages in dotedit batch view the respective panel is loading. I am able to submit the batch even if I have one page in a batch with 20 as status.\n\nIs there any way to delete the page (we have multiple same type of pages in a batch) from dotedit based on the page status? ",
+      "status": "eligible",
+      "reference": "swg21509510.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg27044188.txt",
+          "score": 78.49590641775674
+        },
+        {
+          "filename": "swg21694159.txt",
+          "score": 65.71195933781368
+        },
+        {
+          "filename": "swg27045486.txt",
+          "score": 62.615392049204
+        },
+        {
+          "filename": "swg27047895.txt",
+          "score": 61.84678565711796
+        },
+        {
+          "filename": "swg27050766.txt",
+          "score": 61.835278303750044
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q064",
+      "question": "Is MQ or MQ Appliance impacted by Sweet32 Birthday Attack if we are running triple-DES cipher.?\n\nIs MQ or MQ Appliance impacted by Sweet32 Birthday Attack if we are running triple-DES cipher.?",
+      "status": "eligible",
+      "reference": "swg21995099.txt",
+      "reference_rank_in_top5": 5,
+      "top5": [
+        {
+          "filename": "swg1IT18095.txt",
+          "score": 50.722476608509375
+        },
+        {
+          "filename": "swg21994375.txt",
+          "score": 50.08856436912052
+        },
+        {
+          "filename": "swg22003558.txt",
+          "score": 47.451347534674234
+        },
+        {
+          "filename": "swg21991482.txt",
+          "score": 43.686743028768355
+        },
+        {
+          "filename": "swg21995099.txt",
+          "score": 42.920420167003755
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q066",
+      "question": "Help with Action required for IIIB V9 and WMB V8 Hypervisor Editions for security vulnerabilities in Red Hat Linux\n\nI need to understand details regarding Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux. Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg22000947.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21697721.txt",
+          "score": 89.49253529155968
+        },
+        {
+          "filename": "swg22011624.txt",
+          "score": 88.06966475404784
+        },
+        {
+          "filename": "swg22011696.txt",
+          "score": 88.06966475404784
+        },
+        {
+          "filename": "swg21994053.txt",
+          "score": 87.96650845677263
+        },
+        {
+          "filename": "swg22003256.txt",
+          "score": 87.8923836323685
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q067",
+      "question": "BPM AppTarget startup hangs during startup\n\n\n\nDuring startup of the apptarget, JVM hangs with the following messages\n\n[9/8/14 14:11:01:709 CDT] 0000001f wle W com.lombardisoftware.server.core.GroupCore getAllGroups() CWLND0004W - The system has been waiting for the group replication lock to be released for the last 10 minutes. [9/8/14 14:11:32:810 CDT] 00000022 ThreadMonitor W WSVR0605W: Thread \"server.startup : 0\" (0000001f) has been active for 654582 milliseconds and may be hung. There is/are 1 thread(s) in total in the server that may be hung. at java.lang.Thread.sleep(Native Method) at java.lang.Thread.sleep(Thread.java:896) at com.lombardisoftware.server.core.GroupCore.getAllGroups(GroupCore.java:545) at com.lombardisoftware.server.ejb.security.SecurityCore.listAllGroups(SecurityCore.java:566) at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:60) at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:37) at java.lang.reflect.Method.invoke(Method.java:611) ... [9/8/14 14:21:02:662 CDT] 0000001f wle W com.lombardisoftware.server.core.GroupCore getAllGroups() CWLND0004W - The system has been waiting for the group replication lock to be released for the last 20 minutes. [9/8/14 14:31:03:193 CDT] 0000001f wle W com.lombardisoftware.server.core.GroupCore getAllGroups() CWLND0004W -The system has been waiting for the group replication lock to be released for the last 30 minutes. [9/8/14 14:41:03:749 CDT] 0000001f wle W com.lombardisoftware.server.core.GroupCore getAllGroups() CWLND0004W -The system has been waiting for the group replication lock to be released for the last 40 minutes.",
+      "status": "eligible",
+      "reference": "swg21615427.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21682300.txt",
+          "score": 194.4889634447991
+        },
+        {
+          "filename": "swg1JR44560.txt",
+          "score": 167.3821228645332
+        },
+        {
+          "filename": "swg21688666.txt",
+          "score": 162.5677551165008
+        },
+        {
+          "filename": "swg21688021.txt",
+          "score": 135.3799126929222
+        },
+        {
+          "filename": "swg1JR53227.txt",
+          "score": 132.84825385332024
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q068",
+      "question": "Getting java.lang.StackOverflowError,  how to resolve it?\n\n\n\nGetting the following StackOverflowError when executing a dump namespace:\n\nTRACE START:\n\n        java.lang.StackOverflowError at java.util.regex.Pattern$Branch.match(Pattern.java:4513) at java.util.regex.Pattern$GroupTail.match(Pattern.java:4626) at java.util.regex.Pattern$Curly.match1(Pattern.java:4196) at java.util.regex.Pattern$Curly.match(Pattern.java:4145) at java.util.regex.Pattern$GroupHead.match(Pattern.java:4567) at java.util.regex.Pattern$Branch.match(Pattern.java:4511) at java.util.regex.Matcher.match(Matcher.java:1232) at java.util.regex.Matcher.matches(Matcher.java:570) at com.ibm.rmi.corba.IIOPAddrImpl.(IIOPAddrImpl.java:107) at com.ibm.rmi.corba.Corbaloc.parseObjAddr(Corbaloc.java:231) at com.ibm.rmi.corba.Corbaloc.parseObjAddrList(Corbaloc.java:181) at com.ibm.rmi.corba.Corbaloc.parseCorbaloc(Corbaloc.java:145) at com.ibm.rmi.corba.Corbaloc.(Corbaloc.java:120) at com.ibm.rmi.corba.ORB.createObjectURL(ORB.java:3731) at com.ibm.rmi.corba.ORB.createObjectURL(ORB.java:3698) at com.ibm.rmi.corba.ORB.string_to_object(ORB.java:3694)\n\n",
+      "status": "eligible",
+      "reference": "swg21162896.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1PI10352.txt",
+          "score": 100.63640192060537
+        },
+        {
+          "filename": "swg1IV68153.txt",
+          "score": 94.41774075461927
+        },
+        {
+          "filename": "swg21589867.txt",
+          "score": 88.53881688461132
+        },
+        {
+          "filename": "swg1IV36135.txt",
+          "score": 75.51543476562729
+        },
+        {
+          "filename": "swg21572495.txt",
+          "score": 73.22809498066215
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q071",
+      "question": "Why is Connection Refused on the ITCAM Managing Server?\n\nITCAM Data Collector connection to the Managing Server fails with Connection Refused. ",
+      "status": "eligible",
+      "reference": "swg21260969.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21260969.txt",
+          "score": 38.88707740052893
+        },
+        {
+          "filename": "swg21420638.txt",
+          "score": 35.453147189434624
+        },
+        {
+          "filename": "swg1PK81965.txt",
+          "score": 31.44127629110439
+        },
+        {
+          "filename": "swg1PM23396.txt",
+          "score": 29.750456411760094
+        },
+        {
+          "filename": "swg1PM69606.txt",
+          "score": 29.118986022860437
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q072",
+      "question": "Help with Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect WMB and IIB\n\nI need to understand details regarding Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect WebSphere Message Broker and IBM Integration Bus. Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg22005345.txt",
+      "reference_rank_in_top5": 4,
+      "top5": [
+        {
+          "filename": "swg21994213.txt",
+          "score": 59.08141660942576
+        },
+        {
+          "filename": "swg21682567.txt",
+          "score": 55.9352171517959
+        },
+        {
+          "filename": "swg22010090.txt",
+          "score": 54.93260491128763
+        },
+        {
+          "filename": "swg22005345.txt",
+          "score": 53.767602405420725
+        },
+        {
+          "filename": "swg21982646.txt",
+          "score": 53.75829569320333
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q074",
+      "question": "Help with Security Bulletin: Security Vulnerability in IBM WebSphere Application Server affects IBM SOA Policy Gateway Pattern for AIX Server 2.5 (CVE-2015-1920)\n\nI need to understand details regarding Security Bulletin: Security Vulnerability in IBM WebSphere Application Server affects IBM SOA Policy Gateway Pattern for AIX Server 2.5 (CVE-2015-1920). Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg21959169.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21959169.txt",
+          "score": 70.22680136116554
+        },
+        {
+          "filename": "swg21972135.txt",
+          "score": 67.71524856918836
+        },
+        {
+          "filename": "swg21959305.txt",
+          "score": 66.6638735478614
+        },
+        {
+          "filename": "swg21970106.txt",
+          "score": 64.17303864467783
+        },
+        {
+          "filename": "swg21882703.txt",
+          "score": 60.70952347325743
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q077",
+      "question": "I need to transfer my SPSS 24 licence to a new computer\n\nI need to transfer my SPSS 24 license to a new machine. I have only used my activation code on one computer so far, and that computer was found to be defective which has led me to get a new computer. I was able to download SPSS 24 Gradpack onto the new computer, but every time I put in the activation code, the program gives me an error message saying that I am not allowed to generate any new licenses.",
+      "status": "eligible",
+      "reference": "swg21592093.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21308308.txt",
+          "score": 77.28898257634015
+        },
+        {
+          "filename": "swg21985888.txt",
+          "score": 75.71243357623962
+        },
+        {
+          "filename": "swg21994470.txt",
+          "score": 68.58912558158035
+        },
+        {
+          "filename": "swg21486335.txt",
+          "score": 66.26774960285117
+        },
+        {
+          "filename": "swg21482957.txt",
+          "score": 66.0334710171105
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q080",
+      "question": "Why is the OUTPUT_TYPE specified in the properties file for the custom scripting feature ignored?\n\n\n\nWhy is the OUTPUT_TYPE specified in the properties file for the custom scripting feature ignored in ITM V6?\n\nSpecifying \"I\" for INTEGER, or \"F\" for FLOAT for the OUTPUT_TYPE doesn't work, but specifying OUTPUT_TYPE=S results in STRING type for the first token.",
+      "status": "eligible",
+      "reference": "swg21960062.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21960062.txt",
+          "score": 79.51486805646499
+        },
+        {
+          "filename": "swg1IV85660.txt",
+          "score": 42.95996965052193
+        },
+        {
+          "filename": "swg1IV85663.txt",
+          "score": 42.95996965052193
+        },
+        {
+          "filename": "swg1IV77559.txt",
+          "score": 41.03371176932927
+        },
+        {
+          "filename": "swg21279878.txt",
+          "score": 37.917700407646095
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q082",
+      "question": "Help with Security Bulletin: IIB is affected by Web UI security vulnerability (CVE-2017-1694)\n\nI need to understand details regarding Security Bulletin: IBM Integration Bus is affected by Web UI security vulnerability (CVE-2017-1694). Where can I find this information? ",
+      "status": "seen_in_train",
+      "reference": "swg22011695.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg22012039.txt",
+          "score": 58.81089970024646
+        },
+        {
+          "filename": "swg22011695.txt",
+          "score": 55.81864421519686
+        },
+        {
+          "filename": "swg22009250.txt",
+          "score": 48.07204392159985
+        },
+        {
+          "filename": "swg21985013.txt",
+          "score": 47.7743178378399
+        },
+        {
+          "filename": "swg22005335.txt",
+          "score": 46.42529657205094
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q088",
+      "question": "CQWEB  can\\'t retrieve repository dropdown list options in RedHat Linux, how to deal with it ?\n\nI setup a cq demo env in redhat linux with oracle database, CQ 7.1.2, LRKS 8.1.3,  Linux CQ client can login CQ as the following picture 1, but CQWEB login page can't retrieve the repository dropdown list options as the following picture 2.  I used cqreg to register CQ database:\n\ncqreg add_dbset -v ORACLE -s 192.168.0.84 -d ESBDB -u cqadmin -p cqadmin -dbset CQ_DEMO_ORACLE -co LOB_TYPE=CLOB -force\n\nWhat's matter for this happen? ",
+      "status": "eligible",
+      "reference": "swg21320206.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21320850.txt",
+          "score": 122.01776701868494
+        },
+        {
+          "filename": "swg21291149.txt",
+          "score": 100.33629778733477
+        },
+        {
+          "filename": "swg21145079.txt",
+          "score": 75.41448033979333
+        },
+        {
+          "filename": "swg21118690.txt",
+          "score": 69.82065712486732
+        },
+        {
+          "filename": "swg21146640.txt",
+          "score": 69.0645108510745
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q089",
+      "question": "Security Bulletin: Vulnerability identified in OpenSSL shipped with IBM API Connect (CVE-2016-8610)\n\nI need to understand details regarding Security Bulletin: Vulnerability identified in OpenSSL shipped with IBM API Connect (CVE-2016-8610). Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg22002063.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22002063.txt",
+          "score": 56.048213367971684
+        },
+        {
+          "filename": "swg22002387.txt",
+          "score": 42.46450765128698
+        },
+        {
+          "filename": "swg21996760.txt",
+          "score": 42.32138727541208
+        },
+        {
+          "filename": "swg21996795.txt",
+          "score": 42.116979643515855
+        },
+        {
+          "filename": "swg22006182.txt",
+          "score": 40.93248041435224
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q090",
+      "question": "RTW eclipse license error\n\n I get a RTW eclipse license error on IM stating server is available, but license is not available. License is imported fine on license key admin and RPT floating license and RIT floating license shows on the  pc end on license key admin 8.1.3, but not showing on IM. \n\nRTW 8.5\n\nWhat to do? ",
+      "status": "eligible",
+      "reference": "swg21608473.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21610274.txt",
+          "score": 53.79836337140822
+        },
+        {
+          "filename": "swg21621868.txt",
+          "score": 52.215667303945494
+        },
+        {
+          "filename": "swg21605379.txt",
+          "score": 49.61329948306368
+        },
+        {
+          "filename": "swg21670973.txt",
+          "score": 48.45076748374642
+        },
+        {
+          "filename": "swg21657050.txt",
+          "score": 48.33002902228402
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q093",
+      "question": "How do I run the prerequisite scan for jazzSM?\n\nHow do I run the prerequisite scan? ",
+      "status": "eligible",
+      "reference": "swg21696179.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21696179.txt",
+          "score": 25.526759702456957
+        },
+        {
+          "filename": "swg21883969.txt",
+          "score": 25.41745856406182
+        },
+        {
+          "filename": "swg21988650.txt",
+          "score": 24.6262149103613
+        },
+        {
+          "filename": "swg1IV69699.txt",
+          "score": 20.64786368015583
+        },
+        {
+          "filename": "swg21627701.txt",
+          "score": 20.532705204164124
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q094",
+      "question": "How do I upgrade my virtual DataPower Appliance from 5.0 firmware to 6.0+ firmware?\n\nWhen attempting to upgrade my Virtual DataPower Appliance from 5.0.0.0 firmware version to 6.0+ firmware versions, I receive a failure message. ",
+      "status": "seen_in_train",
+      "reference": "swg21638268.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21674513.txt",
+          "score": 42.59950199838837
+        },
+        {
+          "filename": "swg21984774.txt",
+          "score": 37.89527398978092
+        },
+        {
+          "filename": "swg1IC96174.txt",
+          "score": 37.10402039827384
+        },
+        {
+          "filename": "swg24039059.txt",
+          "score": 37.0120187035657
+        },
+        {
+          "filename": "swg24037830.txt",
+          "score": 36.34891196502561
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q098",
+      "question": "Help with Security Bulletin: Multiple Vulnerabilities identified in IBM Java SDK affect WSRR and WSRR Studio\n\n\n\nI need to understand details regarding Security Bulletin: Multiple Vulnerabilities identified in IBM® Java SDK affect WebSphere Service Registry and Repository and WebSphere Service Registry and Repository Studio.\n\nThis is related to CVEID:\nCVE-2018-2633\n\nWhere can I find this information?",
+      "status": "eligible",
+      "reference": "swg22013955.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22013955.txt",
+          "score": 85.5262972095317
+        },
+        {
+          "filename": "swg22016430.txt",
+          "score": 79.18425773215218
+        },
+        {
+          "filename": "swg21971058.txt",
+          "score": 72.88740290439762
+        },
+        {
+          "filename": "swg22011198.txt",
+          "score": 72.56851379640567
+        },
+        {
+          "filename": "swg21985335.txt",
+          "score": 67.91355140269008
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q099",
+      "question": "Is ITCAM Agent for WebSphere Applications 7.2.0.0.7 available?\n\nIs ITCAM Agent for WebSphere Applications 7.2.0.0.7 available? ",
+      "status": "eligible",
+      "reference": "swg21652265.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21639861.txt",
+          "score": 21.42181636870153
+        },
+        {
+          "filename": "swg21675899.txt",
+          "score": 21.284040783462004
+        },
+        {
+          "filename": "swg1PI35893.txt",
+          "score": 21.14512457810735
+        },
+        {
+          "filename": "swg21411194.txt",
+          "score": 20.615055143038212
+        },
+        {
+          "filename": "swg21412512.txt",
+          "score": 20.27666571339391
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q102",
+      "question": "Event Log Hashing - Performance?\n\nI'm curious how much performance is affected by hashing events and flows. I don't see that information in the admin guide for 7.3.1. Can someone list that out by algorithm?",
+      "status": "eligible",
+      "reference": "swg21965783.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21685322.txt",
+          "score": 40.98543376000571
+        },
+        {
+          "filename": "swg21965783.txt",
+          "score": 39.29938004593761
+        },
+        {
+          "filename": "isg3T1024860.txt",
+          "score": 33.46064387852697
+        },
+        {
+          "filename": "swg21968002.txt",
+          "score": 33.343721707603166
+        },
+        {
+          "filename": "swg21963963.txt",
+          "score": 33.171879130086644
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q106",
+      "question": "Why does WebSphere DataPower spike with a high CPU rate when a WebSphere MQ connection is unavailable?\n\nI have noticed when my MQ backends go down unexpectedly it can result in a high CPU rate on DataPower. And how can I resolve this? ",
+      "status": "eligible",
+      "reference": "swg21431301.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21431301.txt",
+          "score": 62.755111536019186
+        },
+        {
+          "filename": "swg21502873.txt",
+          "score": 43.33604123269105
+        },
+        {
+          "filename": "swg21429382.txt",
+          "score": 40.7782373765983
+        },
+        {
+          "filename": "swg27021649.txt",
+          "score": 38.534803645318206
+        },
+        {
+          "filename": "swg21971827.txt",
+          "score": 38.50630066224691
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q108",
+      "question": "Why do I get \"OSS version is not suitable for installation\" when attempting to install the MQ 5.3.1 base version on a HP Integrity NonStop Server BladeSystem?\n\nI am trying to install the MQ 5.3.1 base version on a HP Integrity NonStop Server BladeSystem, but it complains saying that the \"OSS version is not suitable for installation\". My OSS version is J06.14 and it looks to be a supported version according to the System Requirements site:\n\nhttp://www-01.ibm.com/support/docview.wss?uid=swg27006797\n\nWhy am I getting this error message?",
+      "status": "eligible",
+      "reference": "swg27048240.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg27006797.txt",
+          "score": 101.96941681944159
+        },
+        {
+          "filename": "swg1IC89128.txt",
+          "score": 63.976715721210475
+        },
+        {
+          "filename": "swg1IT12859.txt",
+          "score": 62.55969691029276
+        },
+        {
+          "filename": "swg24014780.txt",
+          "score": 60.979250087851426
+        },
+        {
+          "filename": "swg24017102.txt",
+          "score": 60.774778616227614
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q109",
+      "question": "Help with Security Bulletin: Authentication vulnerability affects IIB V10.0.0.4 onwards (CVE-2016-8918 )\n\nI need to understand details regarding Security Bulletin: Authentication vulnerability affects IBM Integration Bus V10.0.0.4 onwards (CVE-2016-8918 ). Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg21995079.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21995079.txt",
+          "score": 73.71471666381011
+        },
+        {
+          "filename": "swg21995532.txt",
+          "score": 50.30511796993925
+        },
+        {
+          "filename": "swg22008829.txt",
+          "score": 48.70531423184133
+        },
+        {
+          "filename": "swg21985013.txt",
+          "score": 48.48396431305157
+        },
+        {
+          "filename": "swg21975233.txt",
+          "score": 48.376118174900185
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q110",
+      "question": "Why does our Websphere application server hang when we apply Microsoft patch on our database server?\n\nWhy does our Websphere application server hang when we apply Microsoft patch on our database server?",
+      "status": "eligible",
+      "reference": "swg21220832.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21578610.txt",
+          "score": 26.31702615679948
+        },
+        {
+          "filename": "swg21506040.txt",
+          "score": 22.67583193543864
+        },
+        {
+          "filename": "swg1PM66476.txt",
+          "score": 22.541388903486588
+        },
+        {
+          "filename": "swg21487975.txt",
+          "score": 22.492323830466493
+        },
+        {
+          "filename": "swg21644184.txt",
+          "score": 22.49000646241913
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q112",
+      "question": "Why does nco_confpack -export fail with the message \"Tool in menu but not found\"?\n\nI tried to export OMNIbus configuration using nco_confpack command and I get the following message:\r\nTool in menu but not found, menu: AlertsMenu, tool: Close\r\nI've also tried using it with -list command and I get the same error. ",
+      "status": "eligible",
+      "reference": "swg21672071.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21672071.txt",
+          "score": 66.33382547273283
+        },
+        {
+          "filename": "swg21432060.txt",
+          "score": 54.64146097376648
+        },
+        {
+          "filename": "swg21683992.txt",
+          "score": 40.07373180318296
+        },
+        {
+          "filename": "swg1IV24963.txt",
+          "score": 39.338225587608115
+        },
+        {
+          "filename": "swg1IV45775.txt",
+          "score": 39.07864767195671
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q114",
+      "question": "Any difference between DB2 z/OS V9.1 + IBM Cobol and DB2 LUW V10.5 FP7 + MF Cobol?\n\nWe are planning below migration.\n\n[Current]\nDB2 z/OS V9.1 + IBM Cobol\n[New]\nDB2 AESE V10.5 FP7 / AIX V7.1 + Micro Focus Cobol (MF Cobol)\n\nAny known limitation or things what we need to concern?\n",
+      "status": "eligible",
+      "reference": "swg21989702.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21049516.txt",
+          "score": 61.117935482226336
+        },
+        {
+          "filename": "swg21964179.txt",
+          "score": 61.05946284585201
+        },
+        {
+          "filename": "swg21966062.txt",
+          "score": 54.46265253751864
+        },
+        {
+          "filename": "swg1IV00812.txt",
+          "score": 51.61570585110716
+        },
+        {
+          "filename": "swg1IZ76803.txt",
+          "score": 46.95178091425703
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q116",
+      "question": "Upgrading from ibm bpm 8.5 to ibm bpm 8.5.5\n\n\n\nHi there,\n\nI was wondering if it is possible to upgrade from ibm bpm 8.5 to 8.5.5 ? is this possible? please suggest. thanks \n",
+      "status": "eligible",
+      "reference": "swg27042065.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1PM32868.txt",
+          "score": 30.981150871470952
+        },
+        {
+          "filename": "swg1IY58050.txt",
+          "score": 30.562580021205687
+        },
+        {
+          "filename": "swg1PI84377.txt",
+          "score": 30.178486344591377
+        },
+        {
+          "filename": "swg1IR42812.txt",
+          "score": 25.129123735475147
+        },
+        {
+          "filename": "swg1IZ51252.txt",
+          "score": 24.83595321696388
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q119",
+      "question": "Why does the Dataserver service change from Healthy to Vulnerable after logging into StoredIQ Application Stack?\n\nWhy does the Dataserver service change from Healthy to Vulnerable after logging into StoredIQ Application Stack? ",
+      "status": "eligible",
+      "reference": "swg21997033.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21997033.txt",
+          "score": 51.87153223021069
+        },
+        {
+          "filename": "swg21693837.txt",
+          "score": 32.64855627361436
+        },
+        {
+          "filename": "swg21998410.txt",
+          "score": 32.06973294087413
+        },
+        {
+          "filename": "swg21998312.txt",
+          "score": 31.328743237592988
+        },
+        {
+          "filename": "swg22001558.txt",
+          "score": 30.60260713230538
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q120",
+      "question": "Why do we get server error message when running BIRT reports after upgrading to Atlas 6.0.3.3?\n\nWhy do we get server error message when running BIRT reports after upgrading to Atlas 6.0.3.3? ",
+      "status": "eligible",
+      "reference": "swg21982354.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21982354.txt",
+          "score": 57.33446522235367
+        },
+        {
+          "filename": "swg21699489.txt",
+          "score": 34.912533327356705
+        },
+        {
+          "filename": "swg21974431.txt",
+          "score": 34.891326916604115
+        },
+        {
+          "filename": "swg21625160.txt",
+          "score": 33.09961521436808
+        },
+        {
+          "filename": "swg21660209.txt",
+          "score": 32.285961982225416
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q121",
+      "question": "Job Execution Node for IIB V10\n\nI'm looking for a way in IIB V10 to execute/invoke scripts or jobs on different operating systems like windows or System i (AS400). After a little research i found out that there is a Job Execution Node for the IIB V9, which seems to cover the requirements. Is there a Job Execution Node for the IIB V10, or an other appropriate node for the requirements?\n",
+      "status": "eligible",
+      "reference": "swg24017225.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg24017225.txt",
+          "score": 61.62266158991159
+        },
+        {
+          "filename": "isg3T1022427.txt",
+          "score": 44.85380384355188
+        },
+        {
+          "filename": "swg21502587.txt",
+          "score": 41.13629801571033
+        },
+        {
+          "filename": "nas8N1016329.txt",
+          "score": 38.75981836611582
+        },
+        {
+          "filename": "swg27021192.txt",
+          "score": 38.4546407044498
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q122",
+      "question": "Importing Asset GL Errors\n\n When importing or syncing with assets, I receive the following error for the glaccount.\n\nInternal Server Error\nError 500: nested exception is: psdi.util.MXAccessException: BMXAA4198E - The GL attribute TLOAMNEWGLACCOUNT on object {1} requires an organization. Specify a value in the Organization field.\n  ",
+      "status": "eligible",
+      "reference": "swg21969653.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21969653.txt",
+          "score": 124.64338375097344
+        },
+        {
+          "filename": "swg21626666.txt",
+          "score": 100.81146597973083
+        },
+        {
+          "filename": "swg1IV83104.txt",
+          "score": 79.10044783729975
+        },
+        {
+          "filename": "swg1IZ73561.txt",
+          "score": 74.3625949922491
+        },
+        {
+          "filename": "swg1IV67500.txt",
+          "score": 69.97916941436213
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q123",
+      "question": "Resource registry with IIB\n\n\n\nHi Team, \n\nI do had a scenario to be accomplished in IIB, in which one input should be passed from MQ and the other should be passed from FILE(for this i have been using Resource Registry Concept) and in order to specify mrc file i have modified dtx.ini file which is located in Integration server Insatllation directory but when the flow has been deployed an exception is being raised with the error message stating \"Source not found\" .\n\nFYI - When i tried the RR from Design Studio it is working absolutely fine.\n\nIs there something i need to configure/modify so that the mrc file will be accessible to the map in IIB flow as well.",
+      "status": "eligible",
+      "reference": "swg21419540.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1PK84465.txt",
+          "score": 79.82197965406938
+        },
+        {
+          "filename": "swg22008624.txt",
+          "score": 71.19442714909087
+        },
+        {
+          "filename": "swg21694165.txt",
+          "score": 68.37124129083543
+        },
+        {
+          "filename": "swg21978618.txt",
+          "score": 65.74162186892927
+        },
+        {
+          "filename": "swg27045819.txt",
+          "score": 65.68966765023706
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q129",
+      "question": "Help with Security Bulletin: Multiple vulnerabilities in IBM Java SDK affect IBM OS Images for Red Hat Linux Systems and AIX (CVE-2015-0410 and CVE-2014-6593)\n\nI need to understand details regarding \"Security Bulletin: Multiple vulnerabilities in IBM Java SDK affect IBM OS Images for Red Hat Linux Systems and AIX (CVE-2015-0410 and CVE-2014-6593)\" Where can I find this information? ",
+      "status": "seen_in_train",
+      "reference": "swg21962588.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21962588.txt",
+          "score": 87.05626361757743
+        },
+        {
+          "filename": "swg21697229.txt",
+          "score": 69.3325970369602
+        },
+        {
+          "filename": "swg21704479.txt",
+          "score": 63.93278290067811
+        },
+        {
+          "filename": "swg21697480.txt",
+          "score": 62.85598147875461
+        },
+        {
+          "filename": "swg21983647.txt",
+          "score": 62.59571246267481
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q132",
+      "question": "What is the meaning of value \"unknown\" for ITCAM WAS Application Status attribute?\n\nWhat is the meaning of value \"unknown\" for ITCAM WAS Application Status attribute?",
+      "status": "eligible",
+      "reference": "swg21653905.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21400486.txt",
+          "score": 22.604832335219825
+        },
+        {
+          "filename": "swg1PI27310.txt",
+          "score": 21.300586253942285
+        },
+        {
+          "filename": "swg21348241.txt",
+          "score": 20.69616343067731
+        },
+        {
+          "filename": "swg1IZ68077.txt",
+          "score": 20.65461873940036
+        },
+        {
+          "filename": "swg1PM73277.txt",
+          "score": 20.476963198412136
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q134",
+      "question": "I am receiving AC power supply failures on my DataPower 9235 appliance. How can I resolve this?\n\n\n\nI am observing the following errors on my DataPower 9235 device:\n\n[failure] Power supply '1' has no AC input power, or is not present. [failure] Power supply '2' has no AC input power, or is not present.\nDo i need to replace the power supplies?",
+      "status": "eligible",
+      "reference": "swg21512291.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21512291.txt",
+          "score": 83.52238573246893
+        },
+        {
+          "filename": "swg1IC99305.txt",
+          "score": 75.67741571273164
+        },
+        {
+          "filename": "swg21289869.txt",
+          "score": 70.03058218058474
+        },
+        {
+          "filename": "ssg1S7000856.txt",
+          "score": 52.92769912993659
+        },
+        {
+          "filename": "swg21412060.txt",
+          "score": 49.30387565423187
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q140",
+      "question": "Why get SQL1227N when replay db2look output on DB2 V9.7 FP11?\n\nWhy get below SQL1227N when replay db2look output on DB2 V9.7 FP11?\n\n     -----\n     UPDATE SYSSTAT.COLUMNS SET COLCARD=4, NUMNULLS=1, SUB_COUNT=-1, SUB_DELIM_LENGTH=-1, \n     AVGCOLLENCHAR=7, HIGH2KEY='', LOW2KEY='        ', AVGCOLLEN=12 WHERE COLNAME = 'COL1' \n     AND TABNAME = 'TAB1' AND TABSCHEMA = 'DB2INST1'\n     DB21034E  The command was processed as an SQL statement because it was not a\n     valid Command Line Processor command.  During SQL processing it returned:\n     SQL1227N  The catalog statistic \"\" for column \"HIGH2KEY\" is out of range for\n     its target column, has an invalid format, or is inconsistent in relation to\n     some other statistic. Reason Code = \"3\".  SQLSTATE=23521\n     -----",
+      "status": "eligible",
+      "reference": "swg21979066.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21979066.txt",
+          "score": 330.70521797920065
+        },
+        {
+          "filename": "swg1IZ53824.txt",
+          "score": 244.41860639750416
+        },
+        {
+          "filename": "swg1IC65588.txt",
+          "score": 241.23342688021688
+        },
+        {
+          "filename": "swg1IC65725.txt",
+          "score": 224.58688365780864
+        },
+        {
+          "filename": "swg1IC87667.txt",
+          "score": 217.19788003891586
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q141",
+      "question": "Why is OCR is putting multiple lines on one line?\n\nI am running an APT application, and multiple detail lines are getting put on a single line within my .TXT file.  Is there something I can do about this? ",
+      "status": "eligible",
+      "reference": "swg21701910.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IV14580.txt",
+          "score": 40.083551579758634
+        },
+        {
+          "filename": "swg21002646.txt",
+          "score": 34.97226482053001
+        },
+        {
+          "filename": "swg22004314.txt",
+          "score": 34.78318456775915
+        },
+        {
+          "filename": "swg21579772.txt",
+          "score": 33.523013328436555
+        },
+        {
+          "filename": "swg22008456.txt",
+          "score": 33.12615323739614
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q145",
+      "question": "Why is the reload() not clearing the attribute cache so I can see my newly updated LDAP data in real time?\n\nWhy is the reload() not clearing the attribute cache so I can see my newly updated LDAP data in real time?",
+      "status": "eligible",
+      "reference": "swg1PI47826.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21413947.txt",
+          "score": 37.52792317111183
+        },
+        {
+          "filename": "swg1PM16430.txt",
+          "score": 34.227421708901716
+        },
+        {
+          "filename": "swg21507969.txt",
+          "score": 32.192078335866555
+        },
+        {
+          "filename": "swg1PI31876.txt",
+          "score": 30.53258550934822
+        },
+        {
+          "filename": "swg21324648.txt",
+          "score": 28.735858540711586
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q149",
+      "question": "Why SSH connections fail after upgrade to v7.5.2 and above?\n\nWhy SSH connections fail after upgrade to v7.5.2 and above? The same configuration works on v7.2. ",
+      "status": "eligible",
+      "reference": "swg21974106.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "ssg1S1002896.txt",
+          "score": 26.201149285733077
+        },
+        {
+          "filename": "nas8N1021014.txt",
+          "score": 25.860519383092367
+        },
+        {
+          "filename": "swg21571507.txt",
+          "score": 25.155492393348524
+        },
+        {
+          "filename": "swg21450729.txt",
+          "score": 24.95401754565425
+        },
+        {
+          "filename": "swg21715537.txt",
+          "score": 23.32447016772488
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q153",
+      "question": "Can we create Match design specification db in xmeta\n\nCould you please let me know if we can create schema for Match design\nspecification database in xmeta db.",
+      "status": "eligible",
+      "reference": "swg21409481.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21409481.txt",
+          "score": 42.6599908071471
+        },
+        {
+          "filename": "swg1HD66026.txt",
+          "score": 34.2805005235991
+        },
+        {
+          "filename": "swg21994341.txt",
+          "score": 33.32318715379609
+        },
+        {
+          "filename": "swg21632499.txt",
+          "score": 31.792698381847188
+        },
+        {
+          "filename": "swg21973116.txt",
+          "score": 30.025100361745555
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q154",
+      "question": "Why are some Datatypes corrupt after Impact cluster failover/failback ?\n\n\n\nRunning Impact 7.1.0.11. The symptom is whenever Impact does a failover, a couple DataTypes\nturn out empty.\n\nI've checked the type files before and after Impact failover and the difference happens in the property\n\n*.SQL.USERPARAMETERS\n\nThis property no longer exists for the corrupted datatypes\".\n",
+      "status": "eligible",
+      "reference": "swg21598417.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21588811.txt",
+          "score": 58.041362176175625
+        },
+        {
+          "filename": "swg21598417.txt",
+          "score": 48.38322236127732
+        },
+        {
+          "filename": "swg1IV11127.txt",
+          "score": 47.11780196915413
+        },
+        {
+          "filename": "swg21231850.txt",
+          "score": 39.885555272127505
+        },
+        {
+          "filename": "swg24039742.txt",
+          "score": 38.62867465516951
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q155",
+      "question": "What exactly is \"wpcollector\" in WebSphere Portal Server?\n\nI've been told to get wpcollector output? What exactly is this?",
+      "status": "seen_in_train",
+      "reference": "swg21445430.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21579527.txt",
+          "score": 23.109014253721256
+        },
+        {
+          "filename": "swg21449856.txt",
+          "score": 23.028849783890248
+        },
+        {
+          "filename": "swg21963147.txt",
+          "score": 22.901167233060246
+        },
+        {
+          "filename": "swg21997740.txt",
+          "score": 22.28710911030213
+        },
+        {
+          "filename": "swg21498003.txt",
+          "score": 22.238857351759485
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q156",
+      "question": "Help with Security Bulletin: Malicious File Download vulnerability in IBM Business Process Manager (BPM) and WebSphere Lombardi Edition (WLE) - CVE-2016-9693\n\nWhere can I find information for Security bulletin: Malicious File Download vulnerability in IBM Business Process Manager (BPM) and WebSphere Lombardi Edition (WLE) - CVE-2016-9693? ",
+      "status": "seen_in_train",
+      "reference": "swg21998655.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21998655.txt",
+          "score": 73.5112016705172
+        },
+        {
+          "filename": "swg1JR55110.txt",
+          "score": 55.563828498481165
+        },
+        {
+          "filename": "swg21994297.txt",
+          "score": 52.901218968575954
+        },
+        {
+          "filename": "swg21977021.txt",
+          "score": 51.72449789849724
+        },
+        {
+          "filename": "swg1JR53081.txt",
+          "score": 51.554859237403534
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q158",
+      "question": "Must the TOKEN_SEPARATOR value be enclosed in quotes for the custom scripting feature?\n\nMust the TOKEN_SEPARATOR value be enclosed in quotes for the custom scripting feature?",
+      "status": "eligible",
+      "reference": "swg21960062.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21960062.txt",
+          "score": 30.724642508023834
+        },
+        {
+          "filename": "swg1PK27613.txt",
+          "score": 27.546240967381337
+        },
+        {
+          "filename": "swg1PI89272.txt",
+          "score": 26.412656775627028
+        },
+        {
+          "filename": "swg1OA44764.txt",
+          "score": 26.29008678730191
+        },
+        {
+          "filename": "swg1PK67819.txt",
+          "score": 24.30139160258514
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q160",
+      "question": "How to increase the HTTP Session time-out value for Workplace application on WebSphere Application Server?\n\nWe would like to increase the HTTP Session time-out value for our Workplace application. Where are all the locations that this value is set and what are their precedence? ",
+      "status": "seen_in_train",
+      "reference": "swg21163875.txt",
+      "reference_rank_in_top5": 4,
+      "top5": [
+        {
+          "filename": "swg21415491.txt",
+          "score": 42.25782840677501
+        },
+        {
+          "filename": "swg21276751.txt",
+          "score": 41.532924713080696
+        },
+        {
+          "filename": "swg21408905.txt",
+          "score": 39.85518392545446
+        },
+        {
+          "filename": "swg21163875.txt",
+          "score": 38.415607124170506
+        },
+        {
+          "filename": "swg21278600.txt",
+          "score": 36.902692026716664
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q161",
+      "question": "Netcool/Impact 7.1.0: The StateChange value being used by the OMNIbusEventReader is too high\n\n The value being used is a date and time in the future and as such is preventing the EventReader from capturing the current events. ",
+      "status": "eligible",
+      "reference": "swg21610844.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21610844.txt",
+          "score": 78.0958987793525
+        },
+        {
+          "filename": "swg21674718.txt",
+          "score": 63.449779894471185
+        },
+        {
+          "filename": "swg21596162.txt",
+          "score": 61.40445287777757
+        },
+        {
+          "filename": "swg21459392.txt",
+          "score": 58.0677708585034
+        },
+        {
+          "filename": "swg21592376.txt",
+          "score": 55.7108983507135
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q162",
+      "question": "Is there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager?\n\nIs there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager?",
+      "status": "eligible",
+      "reference": "swg21972146.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "ibm10717319.txt",
+          "score": 34.42006912950597
+        },
+        {
+          "filename": "ibm10717329.txt",
+          "score": 34.199350199936774
+        },
+        {
+          "filename": "swg22013410.txt",
+          "score": 34.16228887768999
+        },
+        {
+          "filename": "swg22013407.txt",
+          "score": 34.07006140564895
+        },
+        {
+          "filename": "ibm10718799.txt",
+          "score": 33.954162183213484
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q164",
+      "question": "When should I use conversation sharing in DataPower MQ queue managers?\n\nMQ version 7.0 introduced a new feature, conversation sharing.  Are there any special values on DataPower when configuring conversation sharing?",
+      "status": "eligible",
+      "reference": "swg21647231.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21647231.txt",
+          "score": 52.023547935255834
+        },
+        {
+          "filename": "swg1PI19721.txt",
+          "score": 46.505243833664636
+        },
+        {
+          "filename": "swg1IC91594.txt",
+          "score": 46.48599086713652
+        },
+        {
+          "filename": "swg1PI64465.txt",
+          "score": 45.48051923908325
+        },
+        {
+          "filename": "swg1IC69197.txt",
+          "score": 42.89178518747715
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q167",
+      "question": "How do I recreate all the Oracle Text indexes for the Atlas database\n\nHow do I recreate all the Oracle Text indexes for the Atlas database ? ",
+      "status": "eligible",
+      "reference": "swg21580830.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21580830.txt",
+          "score": 40.03938028523541
+        },
+        {
+          "filename": "swg21585104.txt",
+          "score": 35.752004523752134
+        },
+        {
+          "filename": "swg21621554.txt",
+          "score": 29.948601159439686
+        },
+        {
+          "filename": "swg21152288.txt",
+          "score": 27.135334953518477
+        },
+        {
+          "filename": "swg27040473.txt",
+          "score": 26.488627697104757
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q171",
+      "question": "Error: \"MBEANSTARTER LOADEXTENSIONS FAILED TO LOAD EXTENSION\" occurs at portal startup\n\nWe are using Portal Server 8.5 and when starting the Portal server we see following error:\n\n0000005e MBeanStarter E com.ibm.wps.scripting.server.MBeanStarter loadExtensions failed to load extension: key: ServerExt.applications / value: com.ibm.wps.scripting.server.ApplicationServerExtensions\n\nHow can we resolve this error?",
+      "status": "eligible",
+      "reference": "swg1PI34677.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg1PI34677.txt",
+          "score": 118.83414153539216
+        },
+        {
+          "filename": "swg1PI38040.txt",
+          "score": 118.6255228099511
+        },
+        {
+          "filename": "swg21459952.txt",
+          "score": 43.8297866958327
+        },
+        {
+          "filename": "swg21599525.txt",
+          "score": 42.22636692574751
+        },
+        {
+          "filename": "swg21599350.txt",
+          "score": 39.284522529993794
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q174",
+      "question": "Datacap on Citrix\n\n Hi All,\n\nCan we operate Datacap thin clients on citrix?\n",
+      "status": "eligible",
+      "reference": "swg21658019.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21992029.txt",
+          "score": 43.08675784496164
+        },
+        {
+          "filename": "swg21658019.txt",
+          "score": 41.392789362666164
+        },
+        {
+          "filename": "swg1LO49321.txt",
+          "score": 24.964496070865643
+        },
+        {
+          "filename": "swg1LO82166.txt",
+          "score": 24.263354712172656
+        },
+        {
+          "filename": "swg1IV31462.txt",
+          "score": 24.096868020296398
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q175",
+      "question": "Would like to know if WebSphere Extreme Scale  is leap year and leap second compliant. Is there any documentation that talks about this?\n\nWould like to know if WebSphere Extreme Scale is leap year  compliant. Is there any documentation that talks about this? ",
+      "status": "eligible",
+      "reference": "swg21578744.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21976215.txt",
+          "score": 67.67274453345658
+        },
+        {
+          "filename": "swg21578744.txt",
+          "score": 42.13208618143348
+        },
+        {
+          "filename": "swg21994264.txt",
+          "score": 40.012831115405795
+        },
+        {
+          "filename": "isg3T1024480.txt",
+          "score": 34.62587213473364
+        },
+        {
+          "filename": "swg21960881.txt",
+          "score": 33.59076253904992
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q176",
+      "question": "Would like to know if WebSphere Extreme Scale  is leap year and leap second compliant. Is there any documentation that talks about this?\n\nWould like to know if WebSphere Extreme Scale is leap second compliant. Is there any documentation that talks about this? ",
+      "status": "eligible",
+      "reference": "swg21578744.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21976215.txt",
+          "score": 67.67274453345658
+        },
+        {
+          "filename": "swg21578744.txt",
+          "score": 42.13208618143348
+        },
+        {
+          "filename": "swg21994264.txt",
+          "score": 40.012831115405795
+        },
+        {
+          "filename": "isg3T1024480.txt",
+          "score": 34.62587213473364
+        },
+        {
+          "filename": "swg21960881.txt",
+          "score": 33.59076253904992
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q179",
+      "question": "Help with Security Bulletin: Vulnerabilities in OpenSSL affect WebSphere MQ 5.3 and MQ 8 for HPE NonStop Server (CVE-2017-3735)\n\nI need to understand details regarding Security Bulletin: Vulnerabilities in OpenSSL affect WebSphere MQ 5.3 and MQ 8 for HPE NonStop Server (CVE-2017-3735). Where can I find this information?",
+      "status": "seen_in_train",
+      "reference": "swg22014367.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22014367.txt",
+          "score": 79.9830157802536
+        },
+        {
+          "filename": "swg27050724.txt",
+          "score": 55.75193361166048
+        },
+        {
+          "filename": "swg22011851.txt",
+          "score": 52.37013260081177
+        },
+        {
+          "filename": "swg22009850.txt",
+          "score": 51.405426148645326
+        },
+        {
+          "filename": "swg21699052.txt",
+          "score": 50.16262768594492
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q180",
+      "question": "Help with Security Bulletin: Security Vulnerability in IBM PureApplication System. (CVE-2015-1920)\n\nI need to understand details regarding \"Security Bulletin: Security Vulnerability in IBM PureApplication System (CVE-2015-1920)\". Where can I find this information? ",
+      "status": "seen_in_train",
+      "reference": "swg21964873.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21964873.txt",
+          "score": 44.7991671245051
+        },
+        {
+          "filename": "swg21903743.txt",
+          "score": 40.33539475216576
+        },
+        {
+          "filename": "swg21963990.txt",
+          "score": 37.81605312901854
+        },
+        {
+          "filename": "swg21963792.txt",
+          "score": 37.72149617280149
+        },
+        {
+          "filename": "swg21968532.txt",
+          "score": 37.271527973846844
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q181",
+      "question": "Get all data that\\'s registred today\n\nVersion: \nMxLoader 4.7.4\n                        \n\nProblem:\nIs it possible to do something like this:\nreportdate >= TODAY()?\n\nI cant get it to work but i would like to get all the data that has been registred today today.  \n",
+      "status": "eligible",
+      "reference": "swg21569933.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IV76111.txt",
+          "score": 37.203502447933964
+        },
+        {
+          "filename": "swg1IV26315.txt",
+          "score": 35.00448586570452
+        },
+        {
+          "filename": "nas8N1011280.txt",
+          "score": 29.69343741995052
+        },
+        {
+          "filename": "swg21337516.txt",
+          "score": 29.014120110646715
+        },
+        {
+          "filename": "swg27024345.txt",
+          "score": 28.853013626732945
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q182",
+      "question": "Help with Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect IIB and WMB\n\n\n\nI need to understand details regarding \"Security Bulletin: Multiple vulnerabilities in IBM Java Runtime affect IBM Integration Bus and WebSphere Message Broker\" This is related to\nCVE-2017-10115\nCVE-2017-10116\nCVE-2017-10109\nCVE-2017-10108\n\nWhere can I find this information?",
+      "status": "eligible",
+      "reference": "swg22010090.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg22010659.txt",
+          "score": 97.75490508379252
+        },
+        {
+          "filename": "swg22010090.txt",
+          "score": 93.24257544632036
+        },
+        {
+          "filename": "swg22008360.txt",
+          "score": 74.16785371221985
+        },
+        {
+          "filename": "swg22009183.txt",
+          "score": 72.150040078522
+        },
+        {
+          "filename": "swg22007396.txt",
+          "score": 71.24686386578144
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q183",
+      "question": "Is there a support's guide to the MTTrapd probe ?\n\nWhere do you download the Support's guide to the MTTrapd [SNMP] probe ?",
+      "status": "eligible",
+      "reference": "swg21607690.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21607690.txt",
+          "score": 44.40342261824284
+        },
+        {
+          "filename": "swg24041112.txt",
+          "score": 35.04002114083213
+        },
+        {
+          "filename": "swg21622160.txt",
+          "score": 34.82737837897781
+        },
+        {
+          "filename": "swg21468340.txt",
+          "score": 34.81398680511782
+        },
+        {
+          "filename": "swg21626348.txt",
+          "score": 33.962624141624204
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q184",
+      "question": "Why am I seeing \"CWSXM0100E: Multiple replies have been produced for a single request flow in module\" ?\n\nWe are building a simple mediation module, consisting only of the request flow. The mediation module has one service invoke calling an external service through web service binding. Upon testing the process, we observe see that the service invoke is being called twice. There is no Fan-in or fan -out in the request flow. Below is the error: \"Caused by: com.ibm.wsspi.sibx.mediation.flow.MediationRuntimeException: CWSXM1023E: Exception when calling flow action: CWSXM0100E: Multiple replies have been produced for a single request flow in module\" ",
+      "status": "eligible",
+      "reference": "swg21584783.txt",
+      "reference_rank_in_top5": 4,
+      "top5": [
+        {
+          "filename": "swg21405864.txt",
+          "score": 96.15235546426878
+        },
+        {
+          "filename": "swg1IC64965.txt",
+          "score": 94.68084232384702
+        },
+        {
+          "filename": "swg1IC51160.txt",
+          "score": 89.48048737237869
+        },
+        {
+          "filename": "swg21584783.txt",
+          "score": 87.28050482848825
+        },
+        {
+          "filename": "swg1IC52511.txt",
+          "score": 86.53234346493893
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q186",
+      "question": "Silent uninstall of ITCAM for MQ agent fails\n\nRunning silent uninstall of the ITCAM for MQ agent with this command: start /wait setup /z\"/sfMQ_Silent_Uninstall.txt\" /s /f2\"C:\\temp\\silent_setup.log\" fails with this message in the Abort_*.trc file: SEVERE: You must agree to the License Agreement.\n\nThe MQ_Silent_Uninstall.txt does contain this line: License Agreement=I agree to use the software only in accordance with the installed license.",
+      "status": "eligible",
+      "reference": "swg21608744.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21507754.txt",
+          "score": 110.76334855612978
+        },
+        {
+          "filename": "swg21608744.txt",
+          "score": 84.73532759871551
+        },
+        {
+          "filename": "swg21223742.txt",
+          "score": 59.60693658889814
+        },
+        {
+          "filename": "swg1IZ34049.txt",
+          "score": 59.09555054076388
+        },
+        {
+          "filename": "swg21505981.txt",
+          "score": 57.363612445975285
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q187",
+      "question": "Help with Security Bulletin: Multiple Vulnerabilities identified in IBM Java SDK affect WSRR\n\nI need to understand details regarding Security Bulletin: Multiple Vulnerabilities identified in IBM® Java SDK affect WebSphere Service Registry and Repository, in particular CVE-2017-10115. Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg22007002.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg22011198.txt",
+          "score": 67.94016956430269
+        },
+        {
+          "filename": "swg22007669.txt",
+          "score": 66.82646459547368
+        },
+        {
+          "filename": "swg22004956.txt",
+          "score": 63.31419396309445
+        },
+        {
+          "filename": "swg22016430.txt",
+          "score": 62.85115850673173
+        },
+        {
+          "filename": "swg21971058.txt",
+          "score": 61.917366614114
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q188",
+      "question": "Is there a support's guide to the CORBA Probes?\n\nWhere can I download the support's guide to the IBM CORBA probes?",
+      "status": "eligible",
+      "reference": "swg21614208.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg1IZ74516.txt",
+          "score": 25.860971502257282
+        },
+        {
+          "filename": "swg21614208.txt",
+          "score": 25.83832819068039
+        },
+        {
+          "filename": "swg21635919.txt",
+          "score": 24.47767487681177
+        },
+        {
+          "filename": "swg1IZ07990.txt",
+          "score": 24.065134950640275
+        },
+        {
+          "filename": "swg21409769.txt",
+          "score": 23.137982158337245
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q192",
+      "question": "Cannot open module in exclusive edit - (no such file or directory)\n\n Hello.\n\nI have a module, that I can open normally, but when I try to open it in Exclusive Edit it tells me that \"no such file or directory\"\n\nIs this a known problem?",
+      "status": "eligible",
+      "reference": "swg21511831.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21511831.txt",
+          "score": 40.93435204684531
+        },
+        {
+          "filename": "swg1PM50525.txt",
+          "score": 36.29055087822584
+        },
+        {
+          "filename": "swg21480634.txt",
+          "score": 33.79539221344797
+        },
+        {
+          "filename": "swg1PI19699.txt",
+          "score": 33.534894904531235
+        },
+        {
+          "filename": "swg1PI84449.txt",
+          "score": 33.493737870467406
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q193",
+      "question": "Are there any probes that can connecto the Nokia NSP EPC v17.9 and Nokia NSP RAN v17.3 using JMS/HTTP?\n\nThe customer has asked if there are any probes that can connect to their Nokia servers, both of which use a HTTP/JMS interface:\n\n Nokia NSP EPC v17.9 \n Nokia NSP RAN v17.3 ",
+      "status": "eligible",
+      "reference": "swg22005197.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IV96981.txt",
+          "score": 41.43100440194394
+        },
+        {
+          "filename": "swg1IY96876.txt",
+          "score": 34.88800013437352
+        },
+        {
+          "filename": "swg1IZ52452.txt",
+          "score": 30.158612717188824
+        },
+        {
+          "filename": "swg21689969.txt",
+          "score": 30.074376717307146
+        },
+        {
+          "filename": "swg21622274.txt",
+          "score": 29.31883228676606
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q195",
+      "question": "TLS protocol with ITCAM for Datapower\n\nWe have a DataPower appliance with TLS security protocol enabled. Can we configure ITCAM for DataPower appliance v7.1 to specifically use the TLS protocol v1.2 (not v1.0)?\n",
+      "status": "seen_in_train",
+      "reference": "swg21959224.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21982765.txt",
+          "score": 35.354269182821575
+        },
+        {
+          "filename": "swg21578730.txt",
+          "score": 34.8429030095948
+        },
+        {
+          "filename": "swg21394718.txt",
+          "score": 33.39171512314541
+        },
+        {
+          "filename": "swg21960889.txt",
+          "score": 33.04180650172471
+        },
+        {
+          "filename": "swg21965659.txt",
+          "score": 32.81135674376104
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q196",
+      "question": "Error while installing SpSS modeler trial version\n\nI have downloaded the SPSS modeller trial version (18.1) (64 bit) and trying to install the same. I get the following error 1152: Error extracting modelerClient64.msi to the temporary location\n",
+      "status": "eligible",
+      "reference": "swg21577970.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21508148.txt",
+          "score": 56.03945342576474
+        },
+        {
+          "filename": "swg21577970.txt",
+          "score": 54.17107662214569
+        },
+        {
+          "filename": "swg21489344.txt",
+          "score": 49.45791733107446
+        },
+        {
+          "filename": "swg21966785.txt",
+          "score": 48.73236766018983
+        },
+        {
+          "filename": "swg24044066.txt",
+          "score": 47.36522967531396
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q201",
+      "question": "Why are HTML documents not rendering  and just shown as plain text after upgrading and installing ifixes to BPM?\n\nAfter upgrading BPM, my HTML documents that were once rendering are no longer being displayed correctly and are being shown as plain text. This is happening in multiple web browses. ",
+      "status": "eligible",
+      "reference": "swg21679979.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IO11664.txt",
+          "score": 34.62723985672461
+        },
+        {
+          "filename": "swg1IC43272.txt",
+          "score": 33.87415489643711
+        },
+        {
+          "filename": "swg21661244.txt",
+          "score": 33.25788099363157
+        },
+        {
+          "filename": "swg21329462.txt",
+          "score": 33.05445259052892
+        },
+        {
+          "filename": "swg21373330.txt",
+          "score": 31.956328584697875
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q202",
+      "question": "Why is installation manager cores when try to install netcool using GUI mode in AIX 7.1?\n\nIBM Installation Manager Cores when running in GUI mode on AIX 7.1 ",
+      "status": "eligible",
+      "reference": "swg21631478.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg24038054.txt",
+          "score": 29.422566689983032
+        },
+        {
+          "filename": "swg1IZ70296.txt",
+          "score": 28.90210429984626
+        },
+        {
+          "filename": "swg27043142.txt",
+          "score": 27.95792396136628
+        },
+        {
+          "filename": "swg21681385.txt",
+          "score": 27.72291047646207
+        },
+        {
+          "filename": "swg21446020.txt",
+          "score": 27.48001411026045
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q204",
+      "question": "Best WTX Version to Upgrade to\n\nWe're a longtime TSI / Mercator / Ascential / WTX user (1996) in the govt. sector and need to upgrade from v8.3.0.3 to remain under support.  The project is very stable, limited to translating 270/271 and similar proprietary formats with only about a dozen maps.  Our upgrade will be in April, 2016.  What stable WTX version would you folks recommend? ",
+      "status": "eligible",
+      "reference": "swg21903101.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21245727.txt",
+          "score": 48.64563270739622
+        },
+        {
+          "filename": "swg21630331.txt",
+          "score": 45.87567456764197
+        },
+        {
+          "filename": "swg21578708.txt",
+          "score": 42.77761978338118
+        },
+        {
+          "filename": "swg21429427.txt",
+          "score": 42.77608511839953
+        },
+        {
+          "filename": "swg21248760.txt",
+          "score": 40.87311631565957
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q206",
+      "question": "Why does nco_confpack -export fail with the message \"Tool in menu but not found\"?\n\n\n\nI tried to export OMNIbus configuration using nco_confpack command and I get the following message:\n\nTool in menu but not found, menu: AlertsMenu, tool: Close\n\nI've also tried using it with -list command and I get the same error.\n\nWhy is this happening?",
+      "status": "eligible",
+      "reference": "swg21672071.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21672071.txt",
+          "score": 66.59858558432255
+        },
+        {
+          "filename": "swg21432060.txt",
+          "score": 54.90535067898457
+        },
+        {
+          "filename": "swg21683992.txt",
+          "score": 40.35690369699016
+        },
+        {
+          "filename": "swg1IV24963.txt",
+          "score": 39.58832378174326
+        },
+        {
+          "filename": "swg1IV45775.txt",
+          "score": 39.36611139443106
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q208",
+      "question": "Error TASK001X while upgrading Portal 8.0.0.1 to 8.0.0.1 CF14 during import-nodes sub-task\n\nWhile attempting to upgrade Portal to CF14 the upgrade fails during the import-nodes sub-task.\n\nThe ConfigTrace.log shows the following...\n\nimport-nodes:\n\n--- Exception Thrown --- C:\\Portal8\\PortalServer\\jcr\\wp.content.repository.install\\config\\include s\\jcr.install_cfg.xml:826: com.ibm.icm.jcr.task.TaskException: TASK001X: Remote task execution failed with response code 404 due to exception : Not Found . Please check the server log for more information.\n",
+      "status": "eligible",
+      "reference": "swg21691034.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21691034.txt",
+          "score": 228.29963911483088
+        },
+        {
+          "filename": "swg21678209.txt",
+          "score": 162.11824887591615
+        },
+        {
+          "filename": "swg21687031.txt",
+          "score": 149.00827017857205
+        },
+        {
+          "filename": "swg21631337.txt",
+          "score": 114.02194515402535
+        },
+        {
+          "filename": "swg21628853.txt",
+          "score": 105.63471043092026
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q209",
+      "question": "How to change the maximum string length for properties in FileNet Administration Console for Content Engine (ACCE)\n\nI am trying to change the maximum string length in ACCE like we do in FileNet Enterprise Manager, but in the more Tab, I am not seeing the option. In this case, how can I change it? ",
+      "status": "eligible",
+      "reference": "swg21696083.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21685211.txt",
+          "score": 55.36344850546142
+        },
+        {
+          "filename": "swg21385716.txt",
+          "score": 52.886471899150365
+        },
+        {
+          "filename": "swg21696083.txt",
+          "score": 52.60758293363979
+        },
+        {
+          "filename": "swg22005901.txt",
+          "score": 52.23949900125208
+        },
+        {
+          "filename": "swg21680952.txt",
+          "score": 51.33933538676251
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q210",
+      "question": "startNode failed with ADML3000E after a deployment failure\n\nClient had a deployment failure due to \"Too many open files\" error.\n\nAfterwards, the startNode failed with ADML3000E:\n\nWhat could cause the \"Too many open files error?",
+      "status": "eligible",
+      "reference": "swg21067352.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21537317.txt",
+          "score": 30.2052790619813
+        },
+        {
+          "filename": "swg21992719.txt",
+          "score": 29.567021962827617
+        },
+        {
+          "filename": "swg21585665.txt",
+          "score": 29.20400353404741
+        },
+        {
+          "filename": "swg22013261.txt",
+          "score": 27.253979375289195
+        },
+        {
+          "filename": "swg24035184.txt",
+          "score": 26.918492281812828
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q211",
+      "question": "You want to know how to make persistent the events that indicate when a queue manager has started and stopped.\n\nYou want to know how to make persistent the events that indicate when a queue manager has started and stopped.",
+      "status": "eligible",
+      "reference": "swg27050154.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg27050154.txt",
+          "score": 41.061412625338704
+        },
+        {
+          "filename": "swg1PK53055.txt",
+          "score": 30.178278038621336
+        },
+        {
+          "filename": "swg21669244.txt",
+          "score": 29.319680316722188
+        },
+        {
+          "filename": "swg21333231.txt",
+          "score": 28.86753795389898
+        },
+        {
+          "filename": "swg21675742.txt",
+          "score": 27.888479124582844
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q213",
+      "question": "Can I migrate or convert Workplace XT created Search Templates to Content Navigator?\n\nWhen migrating from Workplace XT to Content Navigator, can I covert or migrate XT created search templates to the ICN version of managed search templates?",
+      "status": "eligible",
+      "reference": "swg21648471.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21648471.txt",
+          "score": 56.77037455642562
+        },
+        {
+          "filename": "swg1IO19783.txt",
+          "score": 50.728960141201156
+        },
+        {
+          "filename": "swg21631559.txt",
+          "score": 48.61267130884747
+        },
+        {
+          "filename": "swg1IO22899.txt",
+          "score": 47.7687419684191
+        },
+        {
+          "filename": "swg21974687.txt",
+          "score": 45.51726818946357
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q215",
+      "question": "When should I use conversation sharing in DataPower MQ queue managers?\n\nMQ version 7.0 introduced a new feature, conversation sharing. Are there any special values on DataPower when configuring conversation sharing?",
+      "status": "repeated_dev_question",
+      "reference": "swg21647231.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21647231.txt",
+          "score": 52.023547935255834
+        },
+        {
+          "filename": "swg1PI19721.txt",
+          "score": 46.505243833664636
+        },
+        {
+          "filename": "swg1IC91594.txt",
+          "score": 46.48599086713652
+        },
+        {
+          "filename": "swg1PI64465.txt",
+          "score": 45.48051923908325
+        },
+        {
+          "filename": "swg1IC69197.txt",
+          "score": 42.89178518747715
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q216",
+      "question": "Error message 1311 when attempting to install SPSS 23 on Windows 10.\n\n\n\nI have downloaded SPSS 23 onto a Windows 10 operating system. The computer previously had SPSS, however the computer crashed and SPSS needs be installed on the new operating system. When trying to install the program the following error message appears Error 1311. Source file not found.\n\nScreenshot attached.\nerror-messg.png (50.7 kB)",
+      "status": "eligible",
+      "reference": "swg21480262.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21477414.txt",
+          "score": 47.67820305305725
+        },
+        {
+          "filename": "swg21599413.txt",
+          "score": 45.493162253847125
+        },
+        {
+          "filename": "swg22014731.txt",
+          "score": 45.17386306591954
+        },
+        {
+          "filename": "swg21606447.txt",
+          "score": 45.10296027340584
+        },
+        {
+          "filename": "swg21479763.txt",
+          "score": 43.787476759266596
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q218",
+      "question": "Why is MQ pattern showing installed MQ version as 8.0.0.2, instead of 8.0.0.4 when client tries to deploy pattern at the MQ 8.0.0.4 version in PureApplication System?\n\nIn the pattern, it was clearly showing MQ version 8.0.0.4. After deployment, client checked the MQ version on the Virtual Machine and it shows 8.0.0.2 instead.\n",
+      "status": "eligible",
+      "reference": "swg21984588.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1IT10548.txt",
+          "score": 53.190002653238125
+        },
+        {
+          "filename": "swg1IT15066.txt",
+          "score": 47.24109651596958
+        },
+        {
+          "filename": "swg27048610.txt",
+          "score": 46.80473258934819
+        },
+        {
+          "filename": "swg1IT06605.txt",
+          "score": 44.85579305086534
+        },
+        {
+          "filename": "swg1IC96509.txt",
+          "score": 43.963195231058094
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q220",
+      "question": "Help with Security Bulletin: TLS padding vulnerability affects IBM PureApplication System (CVE-2014-8730)\n\nI need to understand details regarding \"Security Bulletin: TLS padding vulnerability affects IBM PureApplication System (CVE-2014-8730)\". Where can I find this information? ",
+      "status": "eligible",
+      "reference": "swg21960375.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21960375.txt",
+          "score": 61.602026930595514
+        },
+        {
+          "filename": "swg21693011.txt",
+          "score": 59.901562200224284
+        },
+        {
+          "filename": "swg21693254.txt",
+          "score": 58.794522627975546
+        },
+        {
+          "filename": "swg21693255.txt",
+          "score": 58.743000922684956
+        },
+        {
+          "filename": "swg21693589.txt",
+          "score": 58.58767331479093
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q221",
+      "question": "App Connect Professional (formerly Cast Iron) Studio not launching\n\nWhen trying to start App Connect Professional (formerly Cast Iron) Studio tool, the application appears but after few seconds it crashes with no error message or warning. ",
+      "status": "eligible",
+      "reference": "swg21452870.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1LI80031.txt",
+          "score": 51.28823230049839
+        },
+        {
+          "filename": "swg21454982.txt",
+          "score": 50.969223238632736
+        },
+        {
+          "filename": "swg21453140.txt",
+          "score": 43.897893984986105
+        },
+        {
+          "filename": "swg21661534.txt",
+          "score": 42.188962985239215
+        },
+        {
+          "filename": "swg22007790.txt",
+          "score": 40.45549724768477
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q224",
+      "question": "How do we set HttpOnly and secure flag in Oracle Weblogic 12c to secure IBM Atlas?\n\nHow do we set HttpOnly and secure flag in Oracle Weblogic 12c to secure IBM Atlas? ",
+      "status": "eligible",
+      "reference": "swg21696267.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21696267.txt",
+          "score": 65.75315837734229
+        },
+        {
+          "filename": "swg27042922.txt",
+          "score": 43.61622718879886
+        },
+        {
+          "filename": "swg1HE12127.txt",
+          "score": 36.01933832007508
+        },
+        {
+          "filename": "swg21422185.txt",
+          "score": 30.98541750462308
+        },
+        {
+          "filename": "swg1HE12624.txt",
+          "score": 30.38851465528419
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q225",
+      "question": "Non-admin users cannot access webDAV filestore. What is the likely reason?\n\n\n\nA non-admin user trying to access the webDAV filestore is unable to do so and they see the below exception in the portal logs:\n\nCaused by: com.ibm.icm.da.DBAccessException: User id can not be null at com.ibm.icm.da.portable.connection.Logon.logon(Logon.java:159) at com.ibm.icm.da.portable.connection.ConnectionManager.logon(ConnectionManager.java:45)",
+      "status": "seen_in_train",
+      "reference": "swg21664629.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg1PK74589.txt",
+          "score": 74.7494045632781
+        },
+        {
+          "filename": "swg21664629.txt",
+          "score": 72.59149784176694
+        },
+        {
+          "filename": "swg21698162.txt",
+          "score": 67.86558580234096
+        },
+        {
+          "filename": "swg1PK64844.txt",
+          "score": 61.98274035841134
+        },
+        {
+          "filename": "swg21672698.txt",
+          "score": 61.393442556985846
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q229",
+      "question": "Can I hide left menu pane for specific application?\n\nIs it possible to disable the left navigation pane menu for certain application? ",
+      "status": "eligible",
+      "reference": "swg21609958.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21609958.txt",
+          "score": 49.40409824551302
+        },
+        {
+          "filename": "swg1JR49197.txt",
+          "score": 40.989510278424504
+        },
+        {
+          "filename": "swg21975251.txt",
+          "score": 35.33632951071303
+        },
+        {
+          "filename": "swg21694662.txt",
+          "score": 35.20279364450599
+        },
+        {
+          "filename": "swg1JR48851.txt",
+          "score": 33.53958090714481
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q230",
+      "question": "Java.io.NotSerializableException in WAS\n\nWe are experiencing the Java.io.NotSerializableException exception. I see this error: WTRN0047E:java.io.NotSerializableException. Anyone experienced this before?",
+      "status": "eligible",
+      "reference": "swg21066791.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21066791.txt",
+          "score": 36.62228936660128
+        },
+        {
+          "filename": "swg1IC36553.txt",
+          "score": 30.466590266127934
+        },
+        {
+          "filename": "swg21304219.txt",
+          "score": 29.63857807011439
+        },
+        {
+          "filename": "swg1PK89149.txt",
+          "score": 29.114513320275037
+        },
+        {
+          "filename": "swg1JR59167.txt",
+          "score": 29.00798291811598
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q234",
+      "question": "TCR 2.1.1 Fixpack 2 installation failed\n\n\n\nI need to install Fixpack 2 on my TCR 2.1.1 environment, but the installation keeps failing with error:\n\n     ACUOSI0050E External command action failed with return code 1.\n\nI was not able to understand why it is failing. Can you please help providing suggestion to perform a correct troubleshooting ?\n\nThanks",
+      "status": "eligible",
+      "reference": "swg21666489.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21666489.txt",
+          "score": 71.24882198135876
+        },
+        {
+          "filename": "swg21666485.txt",
+          "score": 61.61367840558586
+        },
+        {
+          "filename": "swg21972775.txt",
+          "score": 60.46655715898755
+        },
+        {
+          "filename": "swg21496781.txt",
+          "score": 57.94884125747233
+        },
+        {
+          "filename": "swg21668523.txt",
+          "score": 54.93789931310908
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q235",
+      "question": "Security Bulletin: A vulnerability in IBM Java Runtime affects IBM WebSphere MQ (CVE-2016-3485)\n\nI need to understand details regarding Security Bulletin: A vulnerability in IBM Java Runtime affects IBM WebSphere MQ (CVE-2016-3485). Where can I find this information?\n",
+      "status": "eligible",
+      "reference": "swg22001630.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg22007571.txt",
+          "score": 48.46418477704724
+        },
+        {
+          "filename": "swg21988436.txt",
+          "score": 48.29106238840406
+        },
+        {
+          "filename": "swg22001630.txt",
+          "score": 46.50126619435553
+        },
+        {
+          "filename": "swg21989585.txt",
+          "score": 45.459293254399185
+        },
+        {
+          "filename": "swg21988005.txt",
+          "score": 43.2986399242435
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q239",
+      "question": "Cannot launch RFT 8.2\n\n\n\nHello.\n\nCould anyone can help to see why I cannot launch RFT 8.2? When I launch RFT. I get an error message--\"An error has occurred. See the log file...\" I check the log file. It shows\n\n!SESSION Mon Nov 04 12:46:16 CST 2013 ------------------------------------------\n!ENTRY org.eclipse.equinox.launcher 4 0 2013-11-04 12:46:16.359\n!MESSAGE Exception launching the Eclipse Platform:\n!STACK\njava.lang.ClassNotFoundException: org.eclipse.core.runtime.adaptor.EclipseStarter\n    at java.net.URLClassLoader.findClass(URLClassLoader.java:423)\n    at java.lang.ClassLoader.loadClass(ClassLoader.java:653)\n    at java.lang.ClassLoader.loadClass(ClassLoader.java:619)\n    at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:616)\n    at org.eclipse.equinox.launcher.Main.basicRun(Main.java:574)\n    at org.eclipse.equinox.launcher.Main.run(Main.java:1407)\n    at org.eclipse.equinox.launcher.Main.main(Main.java:1383)\n\nIf I launch RFT with -clean or -vm option, the same phenomenon occurs.",
+      "status": "eligible",
+      "reference": "swg21330011.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21461495.txt",
+          "score": 165.3333572039302
+        },
+        {
+          "filename": "swg21389763.txt",
+          "score": 159.19232698996626
+        },
+        {
+          "filename": "swg21330011.txt",
+          "score": 153.55136658745027
+        },
+        {
+          "filename": "swg21455178.txt",
+          "score": 146.9838835479362
+        },
+        {
+          "filename": "swg1IV25853.txt",
+          "score": 140.09942798990264
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q240",
+      "question": "Port number error starting 9.0 Launcher\n\n\n\nI'm attempting to start up v9.0 for the first time with one .msl file on a Windows server and get the following error.  I also have v8.4 on this server and it starts fine.  I do not have v8.4 running when I attempt to start v9.0.\n\nCannot recognize if the system RecordChangeSystem.msl; has started. Reason: Server is unable to get the status of the system on port number 6,002.\n\nI have the port range set to 7000/8000.  I've never seen this error before.\n\nAny help?  Thanks.",
+      "status": "seen_in_train",
+      "reference": "swg21986219.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1PK90066.txt",
+          "score": 86.29558139253805
+        },
+        {
+          "filename": "swg21976821.txt",
+          "score": 74.84901619446003
+        },
+        {
+          "filename": "swg1PK54863.txt",
+          "score": 64.7151790797853
+        },
+        {
+          "filename": "swg1PK88357.txt",
+          "score": 61.816792981602994
+        },
+        {
+          "filename": "swg21611476.txt",
+          "score": 56.43277016310458
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q242",
+      "question": "IBM Support Assistant data collector for BPM\n\nWhat can I use to obtain some standard information in order to debug my IBM Business Process Manager environment? ",
+      "status": "eligible",
+      "reference": "swg21641516.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21666135.txt",
+          "score": 38.58081415181212
+        },
+        {
+          "filename": "swg21329234.txt",
+          "score": 33.738523387716405
+        },
+        {
+          "filename": "swg21641516.txt",
+          "score": 32.26559539730559
+        },
+        {
+          "filename": "swg21569731.txt",
+          "score": 31.510639617507646
+        },
+        {
+          "filename": "swg22014409.txt",
+          "score": 30.78278329401062
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q243",
+      "question": "Using cobol copybooks\n\nSometimes, there will be errors/fields missing in typetree, while importing cobol copybooks. Is there any format for copybooks(specifically to be used in wtx), that we need to follow? ",
+      "status": "eligible",
+      "reference": "swg21684407.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21646672.txt",
+          "score": 45.157239614932244
+        },
+        {
+          "filename": "swg21689327.txt",
+          "score": 41.27178905691363
+        },
+        {
+          "filename": "swg21219838.txt",
+          "score": 38.60601533649341
+        },
+        {
+          "filename": "swg27018910.txt",
+          "score": 37.89979779167465
+        },
+        {
+          "filename": "swg21498516.txt",
+          "score": 37.86477625028527
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q244",
+      "question": "How to clear Errors Found in crm_mon\n\nHow to clear Errors Found in crm_mon ",
+      "status": "eligible",
+      "reference": "swg21694876.txt",
+      "reference_rank_in_top5": 5,
+      "top5": [
+        {
+          "filename": "swg21959867.txt",
+          "score": 26.815234499889645
+        },
+        {
+          "filename": "swg21989865.txt",
+          "score": 20.48014151629082
+        },
+        {
+          "filename": "swg21998417.txt",
+          "score": 19.978020869640375
+        },
+        {
+          "filename": "swg21578276.txt",
+          "score": 19.890228037133625
+        },
+        {
+          "filename": "swg21694876.txt",
+          "score": 19.596136974713655
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q245",
+      "question": "Problem with XMLLIB->VALIDATEEX during XML Validation\n\nI am using XMLLIB VALIDATEXX in WTX 8.3.0.5 for XML Validations and it is running fine on Windows.\nWhen deployed same code on zos map is executing in loop(output card having rule with xmllib method call is not completing) \nPlease suggest.Thanks",
+      "status": "eligible",
+      "reference": "swg21988389.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg1PK63779.txt",
+          "score": 55.51664292408281
+        },
+        {
+          "filename": "swg1PK90068.txt",
+          "score": 54.44608497775439
+        },
+        {
+          "filename": "swg27024860.txt",
+          "score": 52.691535533484604
+        },
+        {
+          "filename": "swg1PI33287.txt",
+          "score": 51.09751481279059
+        },
+        {
+          "filename": "swg1PM54381.txt",
+          "score": 50.440190615301404
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q249",
+      "question": "Help with Security Bulletin: IBM WebSphere MQ Administration command could cause denial of service (CVE-2016-8971)\n\nI need to understand details regarding Security Bulletin: IBM WebSphere MQ Administration command could cause denial of service (CVE-2016-8971). Where can I find this information?\n",
+      "status": "eligible",
+      "reference": "swg21998663.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21998663.txt",
+          "score": 55.72615264625427
+        },
+        {
+          "filename": "swg21999232.txt",
+          "score": 54.588839424399254
+        },
+        {
+          "filename": "swg22001520.txt",
+          "score": 40.65669818573512
+        },
+        {
+          "filename": "swg21984565.txt",
+          "score": 39.942720420100294
+        },
+        {
+          "filename": "swg21984564.txt",
+          "score": 38.942133683660785
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q253",
+      "question": "Want to find out if Microsoft Edge is supported with ICC?\n\nWant to find out Microsoft Edge is supported with ICC? ",
+      "status": "eligible",
+      "reference": "swg27042658.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg22016051.txt",
+          "score": 23.156135492654556
+        },
+        {
+          "filename": "swg21979435.txt",
+          "score": 20.80784938914392
+        },
+        {
+          "filename": "swg21976776.txt",
+          "score": 20.576712122817575
+        },
+        {
+          "filename": "swg1PI72138.txt",
+          "score": 20.06611407002221
+        },
+        {
+          "filename": "swg21178386.txt",
+          "score": 19.5111136167909
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q254",
+      "question": "Why do I receive the message, \"IKJ79154I INSTALLATION EXIT IKJEESX0 REQUESTED TERMINATION. \" for a TSO SEND command?\n\nIf you issue the TSO SEND command in a batch job and receive this message:\n\nIKJ79154I INSTALLATION EXIT IKJEESX0 REQUESTED TERMINATION.\nIKJ79154I REASON CODE X'00000004'.",
+      "status": "eligible",
+      "reference": "swg21980860.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21980860.txt",
+          "score": 106.00659550656039
+        },
+        {
+          "filename": "swg1PQ62210.txt",
+          "score": 43.65497933026956
+        },
+        {
+          "filename": "swg21293837.txt",
+          "score": 40.84653381447946
+        },
+        {
+          "filename": "swg21047577.txt",
+          "score": 40.38237726760806
+        },
+        {
+          "filename": "swg21396822.txt",
+          "score": 40.37126698210875
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q257",
+      "question": "How to control SDMS database size?\n\n\n\nHi,\n\nITCAM for SOA 7.1.1 was installed about 3 years ago. I already know that SDMS database size may increase with no limit. Has anyone found a way to keep under control this behavior?\n\nThanks",
+      "status": "eligible",
+      "reference": "swg21959281.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21959281.txt",
+          "score": 59.753700111233314
+        },
+        {
+          "filename": "swg21381100.txt",
+          "score": 45.0345676713713
+        },
+        {
+          "filename": "swg1PQ54130.txt",
+          "score": 39.7036504043957
+        },
+        {
+          "filename": "swg21681048.txt",
+          "score": 37.867130328512296
+        },
+        {
+          "filename": "swg1LO60232.txt",
+          "score": 37.86566549556301
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q258",
+      "question": "What is the meaning of value \"unknown\" for ITCAM WAS Application Status attribute?\n\nI am getting alerts from a situation containing the following statement in its formula\n\n*IF *VALUE Application_Health_Status.Application_Status *NE Running\n\nI've found out this happens because the application status for one application is \"Unknown\" in the Application Health workspace.\n\nWhy was the application status\"Unknown\", what does it mean? ",
+      "status": "eligible",
+      "reference": "swg21653905.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21976697.txt",
+          "score": 51.29922853668289
+        },
+        {
+          "filename": "swg1IZ97953.txt",
+          "score": 51.086217152905725
+        },
+        {
+          "filename": "swg21697642.txt",
+          "score": 49.017019697713636
+        },
+        {
+          "filename": "swg1PI25815.txt",
+          "score": 47.27145921670218
+        },
+        {
+          "filename": "swg21668764.txt",
+          "score": 44.07206542155846
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q260",
+      "question": "Crash happened due to \"PI50993:Apache HTTPComponents vulnerabilities in WebSphere Application Server (CVE-2012-6153, CVE-2014-3577)\"\n\nCrash happened due to \"PI50993:Apache HTTPComponents vulnerabilities in WebSphere Application Server (CVE-2012-6153, CVE-2014-3577)\"\n\nDetails of gpf crash events: A VerifyError was thrown due to \"Inaccessible class\" at offset 39(0x27) of the method executeInternal(Lorg/springframework/http/HttpHeaders;[B)Lorg/springfram ework/http/client/ClientHttpResponse of the above class org/springframework/http/client/HttpComponentsClientHttpRequest.\n\nLooking at method the bytecodes :\n\n31 invokespecial 15 org/apache/http/entity/ByteArrayEntity.([B)V 34 astore 4 36 aload3 37 aload 4 39 invokeinterface2 41 invokeinterface 16 org/apache/http/HttpEntityEnclosingRequest.setEntity(Lorg/apache/http/Ht tpEntity;)V\n\nThe above sequence of bytecodes indicates it created an instance of org/apache/http/entity/ByteArrayEntity, trying to cast it to type Lorg/apache/http/HttpEntity; which in turns led to the \"Inaccessible class\" VerifyError message.\n\nIt is clear that class org/apache/http/HttpEntity was not loaded at all:\n\n    allclasses | grep org/apache/http/HttpEntity\n",
+      "status": "eligible",
+      "reference": "swg24041394.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21977175.txt",
+          "score": 92.16565180349806
+        },
+        {
+          "filename": "swg21973254.txt",
+          "score": 81.86537200490473
+        },
+        {
+          "filename": "swg24041394.txt",
+          "score": 81.63345151010782
+        },
+        {
+          "filename": "swg1JR55455.txt",
+          "score": 80.28354893361085
+        },
+        {
+          "filename": "swg21969251.txt",
+          "score": 78.77386433573012
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q261",
+      "question": "Why is the reload() not clearing the attribute cache so I can see my newly updated LDAP data in real time?\n\nYou are leveraging the reload() functionality as described in the blog post:\n  https://www.ibm.com/developerworks/community/blogs/PortalL2Thoughts/entry/how_to_programatically_refresh_data_from_ldap64?lang=en\n\nto refresh the attribute cache after a change has been made to data within your LDAP. The purpose of this reload() is to update the data in real time on the Portal server. You discover that you are calling the reload(); however, the newly updated data is not immediately available to the application. Why is that?\n",
+      "status": "eligible",
+      "reference": "swg1PI47826.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21413947.txt",
+          "score": 104.25119765771039
+        },
+        {
+          "filename": "swg21377025.txt",
+          "score": 67.62808873159403
+        },
+        {
+          "filename": "swg24038525.txt",
+          "score": 57.07043875592613
+        },
+        {
+          "filename": "swg24039278.txt",
+          "score": 57.07043875592613
+        },
+        {
+          "filename": "swg24040199.txt",
+          "score": 57.07043875592613
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q262",
+      "question": "Table \"\".\"\" could not be found\n\n\n\nWhen doing a table mapping with DB2 as source, selecting a table which contains special characters on column comments like:\n\nCOMMENT ON COLUMN .. IS 'Test comment ‘1’ complete';\n\nMapping fails with following error message: Table . could not be found in the database.  What's the reason for the error?",
+      "status": "eligible",
+      "reference": "swg21412846.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21647171.txt",
+          "score": 87.35016240620018
+        },
+        {
+          "filename": "swg1PM34408.txt",
+          "score": 43.76487334820183
+        },
+        {
+          "filename": "swg1PI37924.txt",
+          "score": 42.15185026006498
+        },
+        {
+          "filename": "swg1IZ26176.txt",
+          "score": 42.129952961275684
+        },
+        {
+          "filename": "swg27015776.txt",
+          "score": 41.44114029098575
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q263",
+      "question": "How can I check the health of my IBM PureApplication System?\n\nHow can I check the health of my IBM PureApplication System?\nAre there steps to verify that my system is healthy? Is this something I can do, or does IBM have to verify the health of my system? ",
+      "status": "eligible",
+      "reference": "swg21675742.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21473076.txt",
+          "score": 34.279189668806815
+        },
+        {
+          "filename": "swg21646731.txt",
+          "score": 31.47160277478654
+        },
+        {
+          "filename": "swg1IT13786.txt",
+          "score": 31.166410086003907
+        },
+        {
+          "filename": "swg1IC89823.txt",
+          "score": 30.046549528395765
+        },
+        {
+          "filename": "swg21289897.txt",
+          "score": 29.61072857381841
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q266",
+      "question": "How to install Packaging utility?\n\nHow to install Packaging utility? ",
+      "status": "eligible",
+      "reference": "swg24037641.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21688209.txt",
+          "score": 22.21088964457607
+        },
+        {
+          "filename": "swg24037641.txt",
+          "score": 21.195929828301207
+        },
+        {
+          "filename": "swg24016094.txt",
+          "score": 21.14204561220873
+        },
+        {
+          "filename": "swg21621643.txt",
+          "score": 20.831267288835253
+        },
+        {
+          "filename": "swg24016648.txt",
+          "score": 20.810141618777006
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q267",
+      "question": "Can you enable the reporter feature with IBM Rational Rhapsody Architect Software Floating license?\n\nCan you enable the reporter feature with IBM Rational Rhapsody Architect Software Floating license? ",
+      "status": "eligible",
+      "reference": "swg21606028.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21404324.txt",
+          "score": 38.95491531308985
+        },
+        {
+          "filename": "swg1PI08174.txt",
+          "score": 38.42415924813018
+        },
+        {
+          "filename": "swg21446208.txt",
+          "score": 37.805111229048855
+        },
+        {
+          "filename": "swg21392533.txt",
+          "score": 37.741364935699764
+        },
+        {
+          "filename": "swg21451284.txt",
+          "score": 37.735986231674936
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q268",
+      "question": "ODR OOM issue\n\nI got ODR OOM after upgrading the WAS to v8553. No configuration or traffic load changing. Do I need a fix pack?",
+      "status": "eligible",
+      "reference": "swg1PI53566.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg24041964.txt",
+          "score": 32.82342143978155
+        },
+        {
+          "filename": "swg1PI53566.txt",
+          "score": 28.802518329705947
+        },
+        {
+          "filename": "swg24031420.txt",
+          "score": 27.337632871625107
+        },
+        {
+          "filename": "swg22004792.txt",
+          "score": 26.48688497609093
+        },
+        {
+          "filename": "swg1IC69795.txt",
+          "score": 26.478169648666317
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q271",
+      "question": "Problem with Postal database in Parascript\n\n Hi\n\ni am working with Parascript and i have installed successfully in my local system by folloing this guide [ Parascript FieldScript for Taskmaster Guide ]\n\nhere i can able to create vocabulary file, but storing multiple values into this the values are overridden and i do not understand how to create a postal database and access it\n\nis that postal database is separate component ,,?? do we need to get somewhere and install ,,? they just mention in Guide the use of actions only\n\nand does this parascript really helps to get better recognize.",
+      "status": "eligible",
+      "reference": "swg24031674.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg24031674.txt",
+          "score": 62.63200417524775
+        },
+        {
+          "filename": "swg1JR43608.txt",
+          "score": 59.32759176456992
+        },
+        {
+          "filename": "swg27024345.txt",
+          "score": 56.21254339931518
+        },
+        {
+          "filename": "swg27044439.txt",
+          "score": 53.77244357222854
+        },
+        {
+          "filename": "swg21477088.txt",
+          "score": 52.902038683778436
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q275",
+      "question": "Jobtask long description\n\nHow do I modify the JP sheet to include the JOBTASK Long description in the query.  I have tried JOBTASK.DESCRIPTION.DESCRIPTION_LONGDESCRITION and other combinations but they do not seem to work. ",
+      "status": "eligible",
+      "reference": "swg21417266.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21425997.txt",
+          "score": 44.711027829286714
+        },
+        {
+          "filename": "swg1PK78421.txt",
+          "score": 34.64159254352651
+        },
+        {
+          "filename": "swg1IZ85950.txt",
+          "score": 33.714298378136995
+        },
+        {
+          "filename": "swg1PK72391.txt",
+          "score": 31.173045054652803
+        },
+        {
+          "filename": "swg1IC44221.txt",
+          "score": 30.950309518977758
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q277",
+      "question": "Is transient user support available for SAML integration with WebSphere Portal 8.0?\n\nI am looking to leverage the SAML TAI provided by WebSphere Application Server for my WebSphere Portal 8.0 environment. Is transient user support available so that I do not have to maintain a local account in my Portal user registry for every external user which is verified and trusted by my identity provider? ",
+      "status": "eligible",
+      "reference": "swg21665086.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21665086.txt",
+          "score": 63.29149736970489
+        },
+        {
+          "filename": "swg1PM51996.txt",
+          "score": 52.24136742519594
+        },
+        {
+          "filename": "swg1PI34548.txt",
+          "score": 50.271064783551736
+        },
+        {
+          "filename": "swg24039823.txt",
+          "score": 50.117263984335054
+        },
+        {
+          "filename": "swg24040971.txt",
+          "score": 49.398874579072576
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q279",
+      "question": "Are there any known issue or limitation to LOAD data using ADMIN_CMD stored procedure?\n\nHello,\n\nWe have JDBC applications on WebShpere, LOAD data using ADMIN_CMD. Now, we are planning to use them under XA environment. Are there any known issue or limitation to LOAD data using ADMIN_CMD under XA environment?",
+      "status": "eligible",
+      "reference": "swg21988939.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21988939.txt",
+          "score": 52.69702725002239
+        },
+        {
+          "filename": "swg21411572.txt",
+          "score": 40.96954001596109
+        },
+        {
+          "filename": "swg21999700.txt",
+          "score": 38.848340130296286
+        },
+        {
+          "filename": "swg1PI59547.txt",
+          "score": 35.93972944280712
+        },
+        {
+          "filename": "swg21996128.txt",
+          "score": 35.82141844915212
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q281",
+      "question": "'Save and Close' and 'Save' buttons grayed out in desktop configuration\n\nIn IBM Content Navigator, when configuring a desktop, the 'Save and Close' and 'Save' buttons may be disabled. ",
+      "status": "eligible",
+      "reference": "swg21975568.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21975568.txt",
+          "score": 65.77842228762374
+        },
+        {
+          "filename": "swg1IO25819.txt",
+          "score": 37.72778158735244
+        },
+        {
+          "filename": "swg21651103.txt",
+          "score": 36.31180877748629
+        },
+        {
+          "filename": "swg27042940.txt",
+          "score": 34.30830787876437
+        },
+        {
+          "filename": "swg27044942.txt",
+          "score": 33.61290694066701
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q282",
+      "question": "Does the IBM Netcool Omnibus ServiceNow Gateway support Geneva Release ?\n\nUsers of this gateway are asking if we support the latest release of ServiceNow Geneva instance?",
+      "status": "eligible",
+      "reference": "swg21978428.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21978428.txt",
+          "score": 51.94705554861155
+        },
+        {
+          "filename": "swg1IV76882.txt",
+          "score": 30.99182155700389
+        },
+        {
+          "filename": "swg1PI04858.txt",
+          "score": 28.860463829940556
+        },
+        {
+          "filename": "swg1IV56633.txt",
+          "score": 28.14700712617825
+        },
+        {
+          "filename": "swg1IZ35500.txt",
+          "score": 27.960217057285096
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q283",
+      "question": "Hello - I recently installed SPSS 20, my temporary period for running spss has expired, I am in need of the actual license code to fully install. my Lock code is: 4-20C30\n\nHello - I recently installed SPSS 20, my temporary period for running spss has expired, I am in need of the actual license code to fully install. my Lock code is: 4-20C30 . please help! ",
+      "status": "eligible",
+      "reference": "swg21592093.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21486099.txt",
+          "score": 49.188740335476595
+        },
+        {
+          "filename": "swg21480534.txt",
+          "score": 47.998083624517925
+        },
+        {
+          "filename": "swg21486335.txt",
+          "score": 46.22812009674642
+        },
+        {
+          "filename": "swg21482957.txt",
+          "score": 44.02670170776605
+        },
+        {
+          "filename": "swg21482395.txt",
+          "score": 43.679001085139696
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q287",
+      "question": "Why I am not able to login to StoredIQ Dataserver and Getway using ssh?\n\nWhy I am not able to login to StoredIQ Dataserver and Getway using ssh? ",
+      "status": "eligible",
+      "reference": "swg22001558.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22001558.txt",
+          "score": 70.95899205658753
+        },
+        {
+          "filename": "swg21980108.txt",
+          "score": 40.310114004828364
+        },
+        {
+          "filename": "swg22001352.txt",
+          "score": 34.609863034863004
+        },
+        {
+          "filename": "swg22001607.txt",
+          "score": 33.45335306462023
+        },
+        {
+          "filename": "swg21998828.txt",
+          "score": 33.280252272203775
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q288",
+      "question": "Is Java 8 supported for BPM?\n\n\n\nI understand that support for Java 6 on WebSphere Application Server is ending April 2018, see: http://www-01.ibm.com/support/docview.wss?uid=swg21999583\n\nNow I can switch to Java 7. But what about Java 8? Does BPM 8.5.6 support Java 8?",
+      "status": "eligible",
+      "reference": "swg21639640.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21639640.txt",
+          "score": 57.84544497553077
+        },
+        {
+          "filename": "swg21999583.txt",
+          "score": 57.667637155969665
+        },
+        {
+          "filename": "swg22014415.txt",
+          "score": 46.444463555988115
+        },
+        {
+          "filename": "nas8N1022521.txt",
+          "score": 44.66771731268999
+        },
+        {
+          "filename": "nas8N1022418.txt",
+          "score": 44.49937606888722
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q290",
+      "question": "Is using a monitored JBoss server with ITCAM supported in a Windows Service?\n\nIs using a monitored JBoss server with ITCAM supported in a Windows Service? ",
+      "status": "seen_in_train",
+      "reference": "swg21967756.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21967756.txt",
+          "score": 37.29316314018379
+        },
+        {
+          "filename": "swg21418682.txt",
+          "score": 22.933814563912556
+        },
+        {
+          "filename": "swg27016351.txt",
+          "score": 21.038348909577625
+        },
+        {
+          "filename": "swg21423874.txt",
+          "score": 20.761054701266804
+        },
+        {
+          "filename": "swg21567588.txt",
+          "score": 20.744443134451988
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q291",
+      "question": "Is Java 8 supported for BPM?\n\n\n\nI understand that support for Java 6 on WebSphere Application Server is ending April 2018, see: http://www-01.ibm.com/support/docview.wss?uid=swg21999583\n\nNow I can switch to Java 7. But what about Java 8? Does BPM support Java 8?",
+      "status": "eligible",
+      "reference": "swg21639640.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21639640.txt",
+          "score": 56.39372171239768
+        },
+        {
+          "filename": "swg21999583.txt",
+          "score": 56.341955168407424
+        },
+        {
+          "filename": "swg22014415.txt",
+          "score": 45.124238296925704
+        },
+        {
+          "filename": "nas8N1022521.txt",
+          "score": 43.291567799932714
+        },
+        {
+          "filename": "nas8N1022418.txt",
+          "score": 43.08789054341486
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q292",
+      "question": "Content Engine System Health Page page doesn't reflect correctly, Fixed Content Advise and Storage Area showing unavailable.\n\nContent Engine System Health Page page doesn't reflect correctly, Fixed Content Advise and Storage Area showing unavailable. ",
+      "status": "eligible",
+      "reference": "swg21566663.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21566663.txt",
+          "score": 44.446876782643194
+        },
+        {
+          "filename": "swg21967984.txt",
+          "score": 43.515796373332336
+        },
+        {
+          "filename": "swg21672570.txt",
+          "score": 41.191595433449834
+        },
+        {
+          "filename": "swg21375359.txt",
+          "score": 36.05321700784168
+        },
+        {
+          "filename": "swg1PJ40526.txt",
+          "score": 33.698138046139874
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q296",
+      "question": "Does the BPM internal Document Store work with IBM DB2 pureScale?\n\nI use IBM DB2 pureScale with my BPM installation. During startup of the server and initialization of the internal document store I see hanging threads in the systemOut.log and the process will not finish. How can this be solved? ",
+      "status": "eligible",
+      "reference": "swg21663414.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21698762.txt",
+          "score": 43.27035909523793
+        },
+        {
+          "filename": "swg21314783.txt",
+          "score": 38.79607553847016
+        },
+        {
+          "filename": "swg27047361.txt",
+          "score": 36.92584192934532
+        },
+        {
+          "filename": "swg21591243.txt",
+          "score": 34.12919113333894
+        },
+        {
+          "filename": "swg21097835.txt",
+          "score": 34.110764034584314
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q298",
+      "question": "can Datacap support to Arabic language?\n\ncan Datacap support to Arabic language?",
+      "status": "seen_in_train",
+      "reference": "swg27035841.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg21667404.txt",
+          "score": 26.2810647529178
+        },
+        {
+          "filename": "swg22006198.txt",
+          "score": 24.310584467991127
+        },
+        {
+          "filename": "swg1IO24172.txt",
+          "score": 18.990509893121327
+        },
+        {
+          "filename": "swg24025874.txt",
+          "score": 18.57791412105754
+        },
+        {
+          "filename": "swg1JR34924.txt",
+          "score": 18.378215371361666
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q299",
+      "question": "Netcool/Impact 6.1.1: Policy Custom Function not getting variable value\n\n\nNetcool/Impact 6.1.1: Policy Custom Function not getting variable value\n\nCustom Function call:\n\n     ProcessFunction(GotNodes[0].AlertKey); \n\nof a result set acquired by GetByFilter:\n\n     GotNodes=GetByFilter(ObjServ_Alerts_DT, Node=\"'\"+@Node+\"'\", False); \n\nstill fails to use the acquired variable even when there is a value for both GotNodes and GotNodes[0].AlertKey",
+      "status": "eligible",
+      "reference": "swg21500040.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg1IZ67227.txt",
+          "score": 58.04586893821587
+        },
+        {
+          "filename": "swg21421783.txt",
+          "score": 55.596323723670835
+        },
+        {
+          "filename": "swg21500040.txt",
+          "score": 47.75862054708899
+        },
+        {
+          "filename": "swg1IY90278.txt",
+          "score": 46.91436427745886
+        },
+        {
+          "filename": "swg21515952.txt",
+          "score": 46.8251761299749
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q300",
+      "question": "DB2 Non Reclaimable Storage .\n\nWe have tablespaces defined under DB2 9.5 that apparently are not able\nto reclaim storage back to the OS, but does that mean DB2 cannot reuse\nthis space as well?\n",
+      "status": "seen_in_train",
+      "reference": "swg21438047.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21961090.txt",
+          "score": 57.61583650987223
+        },
+        {
+          "filename": "swg21993613.txt",
+          "score": 57.45678303254789
+        },
+        {
+          "filename": "swg21438047.txt",
+          "score": 55.788934193196546
+        },
+        {
+          "filename": "swg21442682.txt",
+          "score": 49.43785255667368
+        },
+        {
+          "filename": "swg21407883.txt",
+          "score": 49.020530679390774
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q302",
+      "question": "How can I export a private key from DataPower Gateway Appliance?\n\n\n\nIs it possible to export a private key from DataPower Gateway Appliance?",
+      "status": "eligible",
+      "reference": "swg21412061.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg21412060.txt",
+          "score": 39.30327463371176
+        },
+        {
+          "filename": "swg21412061.txt",
+          "score": 35.94941570872448
+        },
+        {
+          "filename": "swg1IT01034.txt",
+          "score": 35.044577614174514
+        },
+        {
+          "filename": "swg21446015.txt",
+          "score": 34.24618192850644
+        },
+        {
+          "filename": "swg21273347.txt",
+          "score": 30.33955877995174
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q303",
+      "question": "Why are the users unable to login to Web GUI 8.1 after I modify timeout to 2147483647 in security.xml file ?\n\n\n\nI followed the Web GUI 8.1 reference guide here to switching off the session timeout\n\nhttp://www-01.ibm.com/support/knowledgecenter/SSSHTQ_8.1.0/com.ibm.netcool_OMNIbus.doc_8.1.0/webtop/wip/task/web_adm_settimeout.html\n\nAfter I edited /config/cells/JazzSMNode01Cell/security.xml file, modified timeout setting to 2147483647, users are not able to login anymore.",
+      "status": "seen_in_train",
+      "reference": "swg21690658.txt",
+      "reference_rank_in_top5": null,
+      "top5": [
+        {
+          "filename": "swg22010131.txt",
+          "score": 95.67661202641867
+        },
+        {
+          "filename": "swg21976248.txt",
+          "score": 91.16825001453488
+        },
+        {
+          "filename": "swg21995485.txt",
+          "score": 87.57086429467107
+        },
+        {
+          "filename": "swg21986920.txt",
+          "score": 85.29630711867931
+        },
+        {
+          "filename": "swg21691230.txt",
+          "score": 83.07753263937244
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q304",
+      "question": "Does IBM DataPower Gateway Appliance support the HTTP CONNECT method?\n\nDoes IBM DataPower Gateway Appliance support the HTTP CONNECT method for SSL proxy requests? ",
+      "status": "eligible",
+      "reference": "swg21612222.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg21612222.txt",
+          "score": 46.077178924372504
+        },
+        {
+          "filename": "swg1IT16244.txt",
+          "score": 39.252988530295035
+        },
+        {
+          "filename": "swg1IC88020.txt",
+          "score": 36.640959057838465
+        },
+        {
+          "filename": "swg1IC82397.txt",
+          "score": 34.279327298261556
+        },
+        {
+          "filename": "swg1IC80143.txt",
+          "score": 33.943538537922684
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q305",
+      "question": "Cognos Analytics - Images not displayed in PDF/Excel, working in HTML\n\nI've just completed an upgrade to Cognos Analytics 11.0.3. When running existing reports in HTML, the images are displayed but when I try to run them in PDF/Excel they are not. ",
+      "status": "eligible",
+      "reference": "swg21656263.txt",
+      "reference_rank_in_top5": 2,
+      "top5": [
+        {
+          "filename": "swg22010233.txt",
+          "score": 50.75659097961967
+        },
+        {
+          "filename": "swg21656263.txt",
+          "score": 48.85181219874563
+        },
+        {
+          "filename": "swg22016849.txt",
+          "score": 45.059199036493105
+        },
+        {
+          "filename": "swg21340590.txt",
+          "score": 43.95006328089878
+        },
+        {
+          "filename": "swg1PM80571.txt",
+          "score": 43.27668676192761
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q306",
+      "question": "Unable to view batches in DotEdit\n\n\n\nHi all,\n\nIs there any limitation to view batches in Dot Edit client application, because I am unable to see batches with QID more than 1119.\n\nAlso unable to see batches with status as \"Pending\". \n",
+      "status": "eligible",
+      "reference": "swg21642839.txt",
+      "reference_rank_in_top5": 3,
+      "top5": [
+        {
+          "filename": "swg21694159.txt",
+          "score": 39.809398097705596
+        },
+        {
+          "filename": "swg21676844.txt",
+          "score": 34.462044047010096
+        },
+        {
+          "filename": "swg21642839.txt",
+          "score": 32.44180870291308
+        },
+        {
+          "filename": "swg21509512.txt",
+          "score": 31.872384561584415
+        },
+        {
+          "filename": "swg27044188.txt",
+          "score": 31.246594458521468
+        }
+      ]
+    },
+    {
+      "id": "DEV_Q307",
+      "question": "Help with Security Bulletin: Vulnerabilities in OpenSSL affect WebSphere MQ 5.3 for HP NonStop Server (CVE-2017-3735)\n\nI need to understand details regarding Security Bulletin: Vulnerabilities in OpenSSL affect WebSphere MQ 5.3 for HP NonStop Server (CVE-2017-3735). What  versions of the product are affected?",
+      "status": "eligible",
+      "reference": "swg22014367.txt",
+      "reference_rank_in_top5": 1,
+      "top5": [
+        {
+          "filename": "swg22014367.txt",
+          "score": 72.55922214162648
+        },
+        {
+          "filename": "swg21676496.txt",
+          "score": 56.304269948632886
+        },
+        {
+          "filename": "swg21986593.txt",
+          "score": 56.26680838727527
+        },
+        {
+          "filename": "swg21988864.txt",
+          "score": 56.058475167055185
+        },
+        {
+          "filename": "swg21902519.txt",
+          "score": 55.871135680040126
+        }
+      ]
+    }
+  ]
+}

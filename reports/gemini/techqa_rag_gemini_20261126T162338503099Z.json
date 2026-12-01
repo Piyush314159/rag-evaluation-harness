@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q141",
+      "question_id": "DEV_Q141",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21701910.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22008456.txt",
+        "swg1HD54454.txt",
+        "swg21623270.txt",
+        "swg1IV14580.txt",
+        "swg21002646.txt"
+      ],
+      "prompt_sha256": "f501c82a8d809e7d42c5f32300b18dfbc18ff1c451a9da79bf7931a2ca6876e3",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "The available evidence is insufficient to answer your question.",
+      "finish_reason": "STOP",
+      "input_tokens": 4679,
+      "output_tokens": 10,
+      "usage": {
+        "promptTokenCount": 4679,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 4689,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4679
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

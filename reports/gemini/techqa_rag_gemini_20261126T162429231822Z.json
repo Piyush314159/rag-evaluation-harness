@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q123",
+      "question_id": "DEV_Q123",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21419540.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg22008624.txt",
+        "swg21415603.txt",
+        "swg21672926.txt",
+        "swg1PK84465.txt",
+        "swg22015521.txt"
+      ],
+      "prompt_sha256": "03d47fc26912d45b55f5582e49ac079ef7cea8a3aafcae364ca6c0ca951e27bd",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, to configure WebSphere Transformation Extender for Message Broker to use the Resource Registry on IBM Integration Broker (IIB) execution groups, you should set the resource configuration (.mrc) file using the `mqsichangeproperties` command rather than modifying the `dtx.ini` file directly [swg21415603.txt]. \n\nTo configure and apply the Resource Registry file correctly for an execution group in IIB:\n\n1. Open a Command Console that has the WebSphere Message Broker environment configured for your current installation [swg21415603.txt].\n2. Use the `mqsichangeproperties` command to set the location of the resource configuration file for your execution group [swg21415603.txt]:\n   ```text\n   mqsichangeproperties brokername -e executiongroup -o ComIbmWTXManager -n resourceConfigFile -v locaton_of_your_resource_registry_configuration_file\n   ```\n   *(For example: `mqsichangeproperties WBRK61_DEFAULT_BROKER -e default -o ComIbmWTXManager -n resourceConfigFile -v C:\\myfile.mrc`)* [swg21415603.txt]\n3. **Important:** You must stop and restart the execution group for the changes to take effect [swg21415603.txt]. \n\nAdditionally, ensure that the MRC file does not contain any structural anomalies or corruption (such as using a Windows path in a Unix environment), which can cause exceptions like BIP2087E [swg22008624.txt]. You can check the validity of the MRC file using the official Resource Registry GUI included with the Design Studio installation [swg22008624.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 3436,
+      "output_tokens": 408,
+      "usage": {
+        "promptTokenCount": 3436,
+        "candidatesTokenCount": 408,
+        "totalTokenCount": 3844,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3436
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21415603.txt",
+        "swg22008624.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

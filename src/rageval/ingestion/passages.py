@@ -1,0 +1,16 @@
+"""Split documents into overlapping windows for lexical retrieval."""
+
+from collections.abc import Iterator
+
+from ..tokenization import TOKEN
+
+
+PASSAGE_TOKENS = 256
+OVERLAP_TOKENS = 64
+
+
+def document_passages(text: str) -> Iterator[str]:
+    tokens = TOKEN.findall(text.casefold())
+    stride = PASSAGE_TOKENS - OVERLAP_TOKENS
+    for start in range(0, max(1, len(tokens) - OVERLAP_TOKENS), stride):
+        yield " ".join(tokens[start:start + PASSAGE_TOKENS])

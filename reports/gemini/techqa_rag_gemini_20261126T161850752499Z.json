@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q034",
+      "question_id": "DEV_Q034",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg21413628.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21995397.txt",
+        "swg21425953.txt",
+        "swg1HD64484.txt",
+        "swg21967031.txt",
+        "nas8N1020084.txt"
+      ],
+      "prompt_sha256": "3199588aada1865d2072ccca244550f31e6027acca34d343d0682ebf35c04617",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer whether a Java profiler is provided by default with WebSphere Application Server 8.0, or what can be activated via the WAS admin console for this purpose.",
+      "finish_reason": "STOP",
+      "input_tokens": 9568,
+      "output_tokens": 46,
+      "usage": {
+        "promptTokenCount": 9568,
+        "candidatesTokenCount": 46,
+        "totalTokenCount": 9614,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 9568
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

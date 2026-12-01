@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q110",
+      "question_id": "DEV_Q110",
+      "exclude_sources": [],
+      "expected_behavior": "abstain",
+      "reference_file": "swg21220832.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg1PM66476.txt",
+        "swg21414638.txt",
+        "swg21578610.txt",
+        "swg21269020.txt",
+        "swg21506040.txt"
+      ],
+      "prompt_sha256": "96847fc797fe282d494a9a5f7536c15c6efb2beb852b9328c8f95d67b5d07396",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer why your WebSphere application server hangs when applying a Microsoft patch to your database server.",
+      "finish_reason": "STOP",
+      "input_tokens": 4836,
+      "output_tokens": 30,
+      "usage": {
+        "promptTokenCount": 4836,
+        "candidatesTokenCount": 30,
+        "totalTokenCount": 4866,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4836
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

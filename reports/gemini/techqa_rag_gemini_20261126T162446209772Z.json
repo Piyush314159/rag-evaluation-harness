@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "case_id": "dev_q047",
+      "question_id": "DEV_Q047",
+      "exclude_sources": [],
+      "expected_behavior": "answer",
+      "reference_file": "swg22013294.txt",
+      "reference_in_top5": false,
+      "provider": "gemini",
+      "manifest": "datasets/techqa/rag_eval_24_draft.json",
+      "requested_model": "gemini-3.5-flash-lite",
+      "settings": {
+        "maxOutputTokens": 1200
+      },
+      "source_files": [
+        "swg21480791.txt",
+        "swg21985888.txt",
+        "swg21994470.txt",
+        "swg21968434.txt",
+        "swg21480343.txt"
+      ],
+      "prompt_sha256": "5dabae45aa1c97e670f384a514681736135a3f7257fafa7c591c105ed252f1f0",
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Based on the provided sources, the available evidence is insufficient to answer your specific question about how to download or access the correct version of SPSS v24 if you cannot download the software through your support contract and only see a subscription version without an authorization wizard. \n\nHowever, regarding the licensing process in general, the sources state that:\n* It is not required to transfer a license from an existing product installation to a new one; a valid Authorized User product authorization code can be used to license up to two product installations used by the same individual [swg21985888.txt]. \n* To install and license the product on a new computer, you need to install the software on the new host machine and then license it using your authorization code [swg21985888.txt].",
+      "finish_reason": "STOP",
+      "input_tokens": 3018,
+      "output_tokens": 170,
+      "usage": {
+        "promptTokenCount": 3018,
+        "candidatesTokenCount": 170,
+        "totalTokenCount": 3188,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3018
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "attempts": 1,
+      "status": "generated",
+      "cited_files": [
+        "swg21985888.txt"
+      ],
+      "citations_outside_prompt": [],
+      "review": {
+        "expected_behavior_met": null,
+        "answer_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}

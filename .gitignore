@@ -1,0 +1,36 @@
+# Python environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+gemini_api_key
+.idea/
+.DS_Store
+._*
+.ipynb_checkpoints/
+
+# Downloaded TechQA inputs, model weights, and generated indexes
+/datasets/techqa/corpus/
+/datasets/techqa/corpus.zip
+/datasets/techqa/train.json
+/models/
+/indexes/
+
+# Generated provider traces (documented run snapshots are tracked)
+/reports/gemini/techqa_rag_gemini_*.json
+/reports/gemini/techqa_rag_gemini_*.jsonl
+/reports/ollama/techqa_rag_ollama_*.json
+/reports/ollama/techqa_rag_ollama_*.jsonl
