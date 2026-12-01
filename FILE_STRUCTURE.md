@@ -53,8 +53,8 @@ RAGEval/
 │   │   ├── build_dense_index.py # Build the BGE document index
 │   │   ├── build_qwen_index.py  # Build or reuse the Qwen document index
 │   │   ├── corpus.py           # Ordered corpus reads and fingerprints
-│   │   ├── streaming.py        # Bounded file batches in index order
-│   │   ├── cleaning.py         # Normalize line endings before dense embedding
+│   │   ├── streaming.py        # Yield bounded file batches on demand in index order
+│   │   ├── cleaning.py         # Normalize line endings and remove leading byte-order marks
 │   │   ├── passages.py         # Overlapping lexical token windows
 │   │   └── indexing.py         # Dense index builders and Qwen checkpointing
 │   ├── retrieval/

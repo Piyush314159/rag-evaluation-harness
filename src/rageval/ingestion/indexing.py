@@ -21,7 +21,7 @@ MAX_BATCH_TOKENS = 4096
 QWEN_MODEL = "Qwen/Qwen3-Embedding-0.6B"
 QWEN_REVISION = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
 QWEN_INDEX_NAME = "techqa_qwen3_embedding_06b.npz"
-QWEN_INGESTION_VERSION = 2
+QWEN_INGESTION_VERSION = 3
 
 
 def build_bge_index(model, paths, output):

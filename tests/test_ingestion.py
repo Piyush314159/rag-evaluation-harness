@@ -8,9 +8,11 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
+from rageval.ingestion.cleaning import clean_document
 from rageval.ingestion.corpus import document_paths, fingerprint_corpus, read_documents
 from rageval.ingestion.indexing import build_qwen_index
 from rageval.ingestion.passages import document_passages
+from rageval.ingestion.streaming import document_batches
 
 
 class CorpusTests(unittest.TestCase):
@@ -46,6 +48,31 @@ class CorpusTests(unittest.TestCase):
                 list(read_documents([path], expected_hashes=content_hashes))
 
 
+class StreamingTests(unittest.TestCase):
+    def test_batches_consume_paths_on_demand(self):
+        files = [Path(name) for name in ("a.txt", "b.txt", "c.txt")]
+        consumed = []
+
+        def paths():
+            for path in files:
+                consumed.append(path)
+                yield path
+
+        batches = document_batches(paths(), 2)
+        self.assertEqual(consumed, [])
+        self.assertEqual(next(batches), (0, tuple(files[:2])))
+        self.assertEqual(consumed, files[:2])
+        self.assertEqual(list(batches), [(2, (files[2],))])
+
+
+class CleaningTests(unittest.TestCase):
+    def test_cleaning_preserves_formatting_and_is_idempotent(self):
+        raw = "\ufeff\ufeff  PV:VALUE\r\n\r\tcommand\ufeff  \r"
+        cleaned = "  PV:VALUE\n\n\tcommand\ufeff  \n"
+        self.assertEqual(clean_document(raw), cleaned)
+        self.assertEqual(clean_document(cleaned), cleaned)
+
+
 class DenseIndexTests(unittest.TestCase):
     def test_qwen_resumes_cleaned_batches_in_source_order(self):
         def encode(texts, **kwargs):
@@ -58,7 +85,7 @@ class DenseIndexTests(unittest.TestCase):
         with TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
             root = Path(temporary)
             paths = [root / name for name in ("a.txt", "b.txt", "c.txt")]
-            for path, raw in zip(paths, (b"10\r\n  more words here\r", b"20", b"30\r tail")):
+            for path, raw in zip(paths, (b"\xef\xbb\xbf10\r\n  more words here\r", b"20", b"30\r tail")):
                 path.write_bytes(raw)
             output = root / "index.npz"
             config = {"dimensions": 1}
