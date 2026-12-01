@@ -11,12 +11,14 @@ SETTINGS = {
 }
 
 
-def generate(prompt, *, model=MODEL, think=None, options=None):
+def generate(prompt, *, model=MODEL, think=None, options=None, prevent_context_truncation=False):
     payload = {"model": model, "prompt": prompt} | SETTINGS
     if think is not None:
         payload["think"] = think
     if options is not None:
         payload["options"] = SETTINGS["options"] | options
+    if prevent_context_truncation:
+        payload.update(truncate=False, shift=False)
     result = post_json(URL, payload)
     answer = result.get("response", "").strip()
     if not answer:

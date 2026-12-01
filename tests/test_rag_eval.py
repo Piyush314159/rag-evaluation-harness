@@ -2,11 +2,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from rageval.evaluation.rag import evaluate_generation_case
 from rageval.evaluation.reports import save_results
-from rageval.generation.prompt import INSTRUCTIONS, render_prompt
+from rageval.generation.pipeline import GenerationPipeline
+from rageval.generation.prompt import INSTRUCTIONS, INSUFFICIENT_EVIDENCE, render_prompt
 
 
 class RagEvaluationTests(unittest.TestCase):
@@ -61,3 +62,44 @@ class RagEvaluationTests(unittest.TestCase):
             )
             lines = jsonl_path.read_text(encoding="utf-8").splitlines()
             self.assertEqual([json.loads(line) for line in lines], rows)
+
+
+class GenerationPipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.pipeline = GenerationPipeline("test-model", len, token_count_method="test")
+
+    def test_excluded_sources_cannot_be_cited(self):
+        prepared = self.pipeline.prepare(
+            "What changed?", [("first.txt", "Fix the timeout."), ("outside.txt", "x" * 4000)],
+        )
+        self.assertEqual(prepared.sources, (("first.txt", "Fix the timeout."),))
+        self.assertNotIn("outside.txt", prepared.prompt)
+        self.assertLessEqual(prepared.prompt_tokens, self.pipeline.max_prompt_tokens)
+        with patch("rageval.generation.pipeline.ollama.generate", return_value={
+            "answer": "Fix the timeout. [first.txt, outside.txt]", "model": "test-model",
+        }):
+            answer = self.pipeline.generate(prepared)
+        self.assertEqual(answer["answer"], INSUFFICIENT_EVIDENCE)
+        self.assertEqual(answer["citations"], [])
+        self.assertEqual(answer["draft_citations_outside_prompt"], ["outside.txt"])
+
+    def test_blank_evidence_skips_generation(self):
+        with patch("rageval.generation.pipeline.ollama.generate") as generate:
+            answer = self.pipeline.answer("What changed?", [("empty.txt", " \n")])
+        generate.assert_not_called()
+        self.assertEqual(answer["abstention_reason"], "no_usable_evidence")
+
+    def test_answer_requires_citations_and_a_complete_response(self):
+        prepared = self.pipeline.prepare("What changed?", [("guide.txt", "The timeout changed.")])
+        for draft, finish_reason, expected in (
+            ("The timeout changed. [guide.txt]", "stop", "answered"),
+            ("The timeout changed.", "stop", "insufficient_evidence"),
+            ("The timeout changed. [guide.txt]", "length", "insufficient_evidence"),
+            (f"The guide mentions a timeout. [guide.txt]\n\n{INSUFFICIENT_EVIDENCE}", "stop", "insufficient_evidence"),
+        ):
+            with self.subTest(draft=draft, finish_reason=finish_reason), patch(
+                "rageval.generation.pipeline.ollama.generate", return_value={
+                    "answer": draft, "model": "test-model", "finish_reason": finish_reason,
+                },
+            ):
+                self.assertEqual(self.pipeline.generate(prepared)["answer_status"], expected)

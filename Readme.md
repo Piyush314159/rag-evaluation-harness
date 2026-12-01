@@ -2,26 +2,36 @@
 
 RAGEval evaluates retrieval and cited answer generation for technical support questions. The current benchmark uses TechQA. The planned application is a cited assistant for SuperKEKB, Belle II, and EPICS documentation, followed by a simulation study of injection recovery after an interruption.
 
+## Ingestion and retrieval
+
+- **Offline ingestion** finds and cleans the TechQA source files, splits them into overlapping passages, and streams passage batches through Qwen or BGE. It writes the embeddings, passage text, and source metadata directly to a separate local ChromaDB collection for each model. [Ingestion implementation](src/rageval/ingestion/indexing.py)
+- **Request-time retrieval** formats and embeds the question for the selected dense model, searches its Chroma collection, and returns up to five distinct source files and excerpts. BM25 ranks passages by keyword match. Hybrid mode combines Qwen and BM25 rankings. The API uses the selected excerpts to build the answer prompt for Ollama. [Retrieval pipeline](src/rageval/retrieval/pipeline.py) · [API](src/rageval/serving/api.py)
+
+Both pipelines have been verified on a small passage corpus across all four retrieval modes. The published full-corpus collection contains 28,481 whole-document Qwen vectors. The full TechQA passage build and its retrieval benchmark are pending.
+
 ## TechQA results
 
 | Retrieval method        | Labeled source in top five | Recall@5 |
 | ----------------------- | -------------------------: | -------: |
 | BM25                    |                     91/141 |   64.54% |
 | BGE Small               |                     91/141 |   64.54% |
-| Qwen, CPU query replay  |                    102/141 |   72.34% |
+| Qwen, exact NumPy search |                   102/141 |   72.34% |
+| Qwen, ChromaDB search   |                    101/141 |   71.63% |
 | BM25 + Qwen rank fusion |                    102/141 |   72.34% |
 
 Recall@5 counts how often the labeled TechQA source file appears among the first five results. Qwen and BM25 + Qwen tied in the same run and found the labeled source for different questions.
+
+In a local comparison using the same whole-document Qwen vectors and questions, median retrieval took 2.66 ms with ChromaDB and 4.78 ms with exact NumPy. The timings cover search after query embedding. [Comparison script](scripts/evaluation/evaluate_chroma.py)
 
 In a separate manual review, Gemini met the expected answer or abstention behavior on **19 of 24 cases**. See the [retrieval experiments](docs/TechQA_Retrieval_Experiments.md) and [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md) for the protocols and individual results.
 
 ## Setup
 
-From the project root, create a Python 3.11 environment and install the package with its dense-model dependencies:
+From the project root, create a Python 3.11 environment and install the dense-model and Chroma dependencies.
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -e '.[dense]'
+.venv/bin/python -m pip install -e '.[dense,chroma]'
 ```
 
 For the EDA notebook, also run `.venv/bin/python -m pip install -r requirement.txt`.
@@ -63,15 +73,14 @@ The BGE and Qwen evaluators read the saved indexes and encode the benchmark ques
 
 ### Build passage indexes in local ChromaDB
 
-Install the dense and Chroma dependencies. Build the Qwen passage collection for the API. The BGE option builds a separate collection from the same passage boundaries.
+Build the Qwen passage collection for the API. The BGE command builds a separate collection using the same passage boundaries.
 
 ```bash
-.venv/bin/python -m pip install -e '.[dense,chroma]'
 .venv/bin/python -m rageval.ingestion.build_qwen_index
 .venv/bin/python -m rageval.ingestion.build_dense_index  # Optional BGE collection
 ```
 
-The builders read and clean the corpus, split it into overlapping passages of up to 1,200 characters, and write embeddings, passage text, and source metadata directly to Chroma. The active collection is recorded in the corresponding `indexes/chroma/techqa-*-passages-current.json` manifest after the build finishes. Rerunning a partial build with the same inputs reuses passage records already stored.
+The builders make passages of up to 1,200 characters with 240 characters of overlap. The active collection is recorded in the corresponding `indexes/chroma/techqa-*-passages-current.json` manifest after the build finishes. Rerunning a partial build with the same inputs reuses passage records already stored.
 
 You can import the historical whole-document Qwen snapshot with `.venv/bin/python -m rageval.ingestion.build_chroma_index`. To compare it with exact NumPy retrieval, run `.venv/bin/python scripts/evaluation/evaluate_chroma.py`. Add `--passages` after building the Qwen passage collection to measure passage retrieval, grouped by source document, on the same benchmark questions.
 
@@ -97,6 +106,29 @@ curl -sS http://127.0.0.1:8000/ask \
   -d '{"question":"Where can I download IBM Tivoli Network Manager IP Edition version 4.2.0.1?"}'
 ```
 
-Set `RAGEVAL_RETRIEVER=bge` to serve the BGE passage collection. `bm25` builds an in-memory keyword index over an available passage collection at startup. `hybrid` uses the Qwen passage collection and combines keyword ranks with Qwen similarity ranks. The API returns up to five distinct sources with cited passages and limits the answer to 160 tokens for local generation. `GET /health` reports the retrieval mode and configured generator.
+Set `RAGEVAL_RETRIEVER` before starting the API to choose the retrieval mode.
+
+| Mode | Collection and search |
+| --- | --- |
+| `qwen` (default) | Qwen passage collection, with the imported whole-document Qwen collection as a fallback. |
+| `bge` | BGE passage collection with dense search. |
+| `bm25` | Qwen or BGE passage text, used to build an in-memory keyword index at startup. |
+| `hybrid` | Qwen passage collection with dense search and BM25, combined using reciprocal rank fusion. |
+
+## Generation pipeline
+
+[`generation/pipeline.py`](src/rageval/generation/pipeline.py) takes the question and ranked excerpts from retrieval. It fits the prompt into Ollama's 4,096-token context by removing lower-ranked excerpts as needed. It reserves 160 tokens for the answer and 128 for the model's prompt template. `/ask` returns the excerpts included in the prompt. `GET /health` reports the retrieval mode and configured generator.
+
+For the default Ollama model, the pipeline uses the local [Qwen3.5-4B tokenizer](https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json) at `models/Qwen3.5-4B/tokenizer.json` when available. Set `RAGEVAL_OLLAMA_TOKENIZER` to a matching `tokenizer.json` for a custom model. The pipeline can also budget with a conservative UTF-8 byte estimate.
+
+The pipeline returns an insufficient-evidence response when the prompt contains no usable excerpts, the model abstains, or the draft is incomplete or lacks valid citations. Citation validation checks that every cited filename appears among the excerpts sent to Ollama. Claim support and answer correctness are reviewed separately.
+
+Replay the 24 TechQA cases with the same excerpt and generation code used by `/ask`.
+
+```bash
+.venv/bin/python scripts/evaluation/evaluate_ollama.py --live-context --manifest datasets/techqa/rag_eval_24_draft.json
+```
+
+The replay uses saved retrieval rankings. Its report includes the prompt hash, source filenames, token counts, answer status, and any citations rejected by the generation pipeline.
 
 See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the accelerator research milestones.

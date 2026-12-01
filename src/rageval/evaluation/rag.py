@@ -2,7 +2,7 @@
 
 import hashlib
 
-from ..generation.prompt import CITATION
+from ..generation.prompt import cited_filenames
 
 
 def evaluate_generation_case(case, prompt, sources, generate, *, metadata):
@@ -15,7 +15,7 @@ def evaluate_generation_case(case, prompt, sources, generate, *, metadata):
         generation = generate(prompt)
         row |= generation
         row["status"] = "generated"
-        citations = sorted(set(CITATION.findall(generation["answer"])))
+        citations = sorted(cited_filenames(generation["answer"]))
         row["cited_files"] = citations
         row["citations_outside_prompt"] = sorted(set(citations) - set(sources))
         row["review"] = {

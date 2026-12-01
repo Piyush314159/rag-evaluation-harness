@@ -12,13 +12,18 @@ CORPUS = ROOT / "datasets" / "techqa" / "corpus"
 
 
 
-def build_prompt(question, filenames, exclusions=()):
+def load_sources(filenames, exclusions=()):
     included = [filename for filename in filenames if filename not in exclusions]
     sources = []
     for filename in included:
         text = (CORPUS / filename).read_text(encoding="utf-8", errors="replace")
         sources.append((filename, text))
-    return render_prompt(question, sources), included
+    return sources
+
+
+def build_prompt(question, filenames, exclusions=()):
+    sources = load_sources(filenames, exclusions)
+    return render_prompt(question, sources), [filename for filename, _ in sources]
 
 
 def main():

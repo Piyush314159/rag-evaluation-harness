@@ -8,4 +8,4 @@ REPORT_DIR = REPORTS / "ollama"
 
 
 if __name__ == "__main__":
-    run_pilot("ollama", MODEL, generate, SETTINGS, report_dir=REPORT_DIR)
+    run_pilot("ollama", MODEL, generate, SETTINGS, report_dir=REPORT_DIR, allow_live_context=True)
