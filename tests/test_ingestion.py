@@ -11,7 +11,7 @@ import numpy as np
 from rageval.ingestion.cleaning import clean_document
 from rageval.ingestion.corpus import document_paths, fingerprint_corpus, read_documents
 from rageval.ingestion.indexing import build_qwen_index
-from rageval.ingestion.passages import document_passages
+from rageval.ingestion.passages import OVERLAP_CHARS, PASSAGE_CHARS, document_passages, text_passages
 from rageval.ingestion.streaming import document_batches
 
 
@@ -116,6 +116,19 @@ class DenseIndexTests(unittest.TestCase):
 
 
 class PassageTests(unittest.TestCase):
+    def test_shared_passages_preserve_text_and_offsets(self):
+        text = "  EPICS PV:EXAMPLE\n" * 100
+        passages = list(text_passages("controls/guide.txt", text))
+        self.assertGreater(len(passages), 1)
+        self.assertEqual(passages[0].text, text[:passages[0].end])
+        self.assertIn("  EPICS PV:EXAMPLE\n", passages[0].text)
+        self.assertEqual(passages[-1].end, len(text))
+        for previous, current in zip(passages, passages[1:]):
+            self.assertEqual(current.start, previous.end - OVERLAP_CHARS)
+            self.assertEqual(current.text, text[current.start:current.end])
+            self.assertLessEqual(len(current.text), PASSAGE_CHARS)
+            self.assertEqual(current.id, f"controls/guide.txt#{current.start}")
+
     def test_passages_keep_overlap_and_tail(self):
         words = [f"word{i}" for i in range(257)]
         first, second = list(document_passages(" ".join(words).upper()))

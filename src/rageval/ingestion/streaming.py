@@ -1,22 +1,21 @@
-"""Data streaming for dense TechQA ingestion.
-
-Yield bounded groups of file paths in index order with their starting rows.
-The index builders load the text for each group as needed.
-"""
+"""Stream bounded batches of file paths or prepared passage records."""
 
 from collections.abc import Iterable, Iterator
 from itertools import islice
-from pathlib import Path
+from typing import TypeVar
+
+
+T = TypeVar("T")
 
 
 def document_batches(
-    paths: Iterable[Path], batch_size: int,
-) -> Iterator[tuple[int, tuple[Path, ...]]]:
+    records: Iterable[T], batch_size: int,
+) -> Iterator[tuple[int, tuple[T, ...]]]:
     """Consume one batch at a time and yield its zero-based starting row."""
     if batch_size < 1:
         raise ValueError("Document batch size must be positive.")
 
-    remaining = iter(paths)
+    remaining = iter(records)
     start = 0
     while batch := tuple(islice(remaining, batch_size)):
         yield start, batch

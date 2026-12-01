@@ -52,18 +52,32 @@ Preview the prompt for the same question using the saved hybrid rankings:
 
 The BM25 command uses `datasets/techqa/train.json` and `datasets/techqa/corpus/`. The prompt command also reads the saved BM25 and hybrid reports. Dense benchmarks use model files in `models/` and document indexes in `indexes/`.
 
-To build or refresh a dense index, run the command for its embedding model.
+To regenerate the historical whole-document NumPy benchmarks, run the command for the embedding model.
 
 ```bash
-.venv/bin/python -m rageval.ingestion.build_dense_index  # BGE Small
-.venv/bin/python -m rageval.ingestion.build_qwen_index   # Qwen3 Embedding
+.venv/bin/python -m rageval.ingestion.build_dense_index --numpy  # BGE Small
+.venv/bin/python -m rageval.ingestion.build_qwen_index --numpy   # Qwen3 Embedding
 ```
 
 The BGE and Qwen evaluators read the saved indexes and encode the benchmark questions. Qwen indexing accepts `--device` and `--batch-size` for document encoding. The same flags on the Qwen evaluator control query encoding.
 
+### Build passage indexes in local ChromaDB
+
+Install the dense and Chroma dependencies. Build the Qwen passage collection for the API. The BGE option builds a separate collection from the same passage boundaries.
+
+```bash
+.venv/bin/python -m pip install -e '.[dense,chroma]'
+.venv/bin/python -m rageval.ingestion.build_qwen_index
+.venv/bin/python -m rageval.ingestion.build_dense_index  # Optional BGE collection
+```
+
+The builders read and clean the corpus, split it into overlapping passages of up to 1,200 characters, and write embeddings, passage text, and source metadata directly to Chroma. The active collection is recorded in the corresponding `indexes/chroma/techqa-*-passages-current.json` manifest after the build finishes. Rerunning a partial build with the same inputs reuses passage records already stored.
+
+You can import the historical whole-document Qwen snapshot with `.venv/bin/python -m rageval.ingestion.build_chroma_index`. To compare it with exact NumPy retrieval, run `.venv/bin/python scripts/evaluation/evaluate_chroma.py`. Add `--passages` after building the Qwen passage collection to measure passage retrieval, grouped by source document, on the same benchmark questions.
+
 ## Serve TechQA locally
 
-Install the serving and dense-model dependencies. The API uses the saved Qwen document index. Build it with the Qwen indexing command above if you need one.
+Install the serving, dense, and Chroma dependencies. By default the API opens the Qwen passage collection. If only the imported whole-document Chroma collection is available, the default retriever uses that collection.
 
 ```bash
 .venv/bin/python -m pip install -e '.[dense,serving]'
@@ -83,6 +97,6 @@ curl -sS http://127.0.0.1:8000/ask \
   -d '{"question":"Where can I download IBM Tivoli Network Manager IP Edition version 4.2.0.1?"}'
 ```
 
-The response includes the answer, matched citation filenames, and the excerpts supplied to the generator from the five highest-ranked documents. The API sends up to 1,600 characters per excerpt and limits the answer to 160 tokens for local generation. `GET /health` confirms the retriever loaded and shows the configured generator.
+Set `RAGEVAL_RETRIEVER=bge` to serve the BGE passage collection. `bm25` builds an in-memory keyword index over an available passage collection at startup. `hybrid` uses the Qwen passage collection and combines keyword ranks with Qwen similarity ranks. The API returns up to five distinct sources with cited passages and limits the answer to 160 tokens for local generation. `GET /health` reports the retrieval mode and configured generator.
 
 See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the accelerator research milestones.

@@ -40,6 +40,7 @@ RAGEval/
 │       ├── evaluate_bm25.py
 │       ├── evaluate_dense.py
 │       ├── evaluate_qwen.py
+│       ├── evaluate_chroma.py
 │       ├── evaluate_hybrid.py
 │       ├── evaluate_dense_hybrid.py
 │       ├── evaluate_passage_retrieval.py
@@ -50,15 +51,18 @@ RAGEval/
 │       └── run_rag_pilot.py     # Shared runner called by both provider scripts
 ├── src/rageval/
 │   ├── ingestion/
-│   │   ├── build_dense_index.py # Build the BGE document index
-│   │   ├── build_qwen_index.py  # Build or reuse the Qwen document index
+│   │   ├── build_chroma_index.py # Import saved Qwen vectors into local ChromaDB
+│   │   ├── build_dense_index.py # Build BGE passages or the NumPy benchmark
+│   │   ├── build_qwen_index.py  # Build Qwen passages or the NumPy benchmark
+│   │   ├── chroma_store.py     # Publish a verified Chroma collection
 │   │   ├── corpus.py           # Ordered corpus reads and fingerprints
 │   │   ├── streaming.py        # Yield bounded file batches on demand in index order
 │   │   ├── cleaning.py         # Normalize line endings and remove leading byte-order marks
-│   │   ├── passages.py         # Overlapping lexical token windows
-│   │   └── indexing.py         # Dense index builders and Qwen checkpointing
+│   │   ├── passages.py         # Shared text-preserving passages and legacy BM25 windows
+│   │   └── indexing.py         # Direct passage indexing and legacy dense snapshots
 │   ├── retrieval/
 │   │   ├── bm25.py             # Lexical ranking and grouping by source file
+│   │   ├── chroma.py           # Chroma retrieval grouped by source file
 │   │   ├── dense.py            # Rank document vectors against query vectors
 │   │   ├── fusion.py           # Reciprocal rank fusion (RRF)
 │   │   └── reranking.py        # Score candidate documents or their passages
@@ -81,7 +85,7 @@ RAGEval/
     └── test_rag_eval.py
 ```
 
-The [local serving API](Readme.md#serve-techqa-locally) answers TechQA questions with the saved Qwen index and Ollama. `configs/`, `datasets/epics/`, and `.github/workflows/` are empty placeholders. The accelerator benchmark and CI evaluation are tracked in the [project plan](PLAN.md).
+The [local serving API](Readme.md#serve-techqa-locally) answers TechQA questions with ChromaDB and Ollama. `configs/`, `datasets/epics/`, and `.github/workflows/` are empty placeholders. The accelerator benchmark and CI evaluation are tracked in the [project plan](PLAN.md).
 
 ## Retrieval benchmarks
 
@@ -92,8 +96,8 @@ Run these from the project root after [setup](Readme.md#setup). Use `python -m` 
 | Task | Module or script | Inputs and output |
 | --- | --- | --- |
 | Benchmark whole-document BM25 | `scripts/evaluation/evaluate_bm25.py` | Reads TechQA labels and corpus and writes [techqa_bm25.json](reports/techqa_bm25.json). |
-| Build the BGE index | `rageval.ingestion.build_dense_index` | Encodes the corpus with local BGE weights and writes `indexes/techqa_bge_small_512.npz`. |
-| Build the Qwen index | `rageval.ingestion.build_qwen_index` | Encodes the corpus with local Qwen weights and writes `indexes/techqa_qwen3_embedding_06b.npz`. Reuses a matching saved index and resumes matching checkpoints. |
+| Build Chroma passage indexes | `rageval.ingestion.build_qwen_index` or `rageval.ingestion.build_dense_index` | Writes passage text and embeddings into a separate Chroma collection for each model. |
+| Regenerate the NumPy benchmarks | Same builders with `--numpy` | Writes the historical whole-document NumPy snapshot for the selected model. |
 | Benchmark BGE | `scripts/evaluation/evaluate_dense.py` | Reads the BM25 report, local BGE weights and BGE index and writes [techqa_dense_bge_small.json](reports/techqa_dense_bge_small.json). |
 | Benchmark Qwen | `scripts/evaluation/evaluate_qwen.py` | Loads the saved Qwen index, replays the BGE rankings, and encodes Qwen queries. Writes [techqa_dense_qwen3_embedding_06b.json](reports/techqa_dense_qwen3_embedding_06b.json). |
 | Fuse BM25 and Qwen rankings | `scripts/evaluation/evaluate_hybrid.py` | Rebuilds BM25 and ranks queries with the saved Qwen index. Writes candidates and fused rankings to [techqa_hybrid_bm25_qwen.json](reports/techqa_hybrid_bm25_qwen.json). |

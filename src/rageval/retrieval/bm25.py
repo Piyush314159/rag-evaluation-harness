@@ -57,14 +57,23 @@ class BM25:
 
     def search_grouped(self, query: str, groups: Mapping[str, str], k: int = 5) -> list[Hit]:
         """Rank source files by their best matching passage score."""
+        return [Hit(source, hit.score) for source, hit in self._rank_groups(query, groups, k)]
+
+    def search_grouped_passages(self, query: str, groups: Mapping[str, str], k: int = 5) -> list[Hit]:
+        """Return the winning passage ID from each of the top source files."""
+        return [hit for _, hit in self._rank_groups(query, groups, k)]
+
+    def _rank_groups(self, query: str, groups: Mapping[str, str], k: int) -> list[tuple[str, Hit]]:
         if k < 1:
             raise ValueError("k must be positive")
-        best_by_group: dict[str, float] = defaultdict(float)
+        best_by_group: dict[str, Hit] = {}
         for index, score in self._scores(query).items():
-            group = groups[self.filenames[index]]
-            best_by_group[group] = max(best_by_group[group], score)
-        best = nsmallest(k, best_by_group, key=lambda filename: (-best_by_group[filename], filename))
-        return [Hit(filename, best_by_group[filename]) for filename in best]
+            passage = self.filenames[index]
+            group = groups[passage]
+            previous = best_by_group.get(group)
+            if previous is None or (-score, passage) < (-previous.score, previous.filename):
+                best_by_group[group] = Hit(passage, score)
+        return nsmallest(k, best_by_group.items(), key=lambda pair: (-pair[1].score, pair[0]))
 
     def _scores(self, query: str) -> dict[int, float]:
         scores: dict[int, float] = defaultdict(float)

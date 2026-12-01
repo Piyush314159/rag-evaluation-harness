@@ -18,7 +18,9 @@ dense = [
 serving = [
     "fastapi==0.165.0",
     "uvicorn==0.55.0",
+    "rageval[chroma]",
 ]
+chroma = ["chromadb==1.5.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
