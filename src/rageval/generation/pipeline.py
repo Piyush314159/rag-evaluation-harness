@@ -24,6 +24,7 @@ class PreparedPrompt:
 class GenerationPipeline:
     def __init__(
         self, model: str, count_tokens: Callable[[str], int], *, token_count_method: str, provider: str = "ollama",
+        ollama_output_tokens: int = GENERATION_OPTIONS["num_predict"],
     ):
         if provider not in {"ollama", "gemini"}:
             raise ValueError("RAGEVAL_GENERATOR must be ollama or gemini.")
@@ -32,10 +33,16 @@ class GenerationPipeline:
         self.count_tokens = count_tokens
         self.token_count_method = token_count_method
         if provider == "gemini":
+            self.max_output_tokens = gemini.SETTINGS["maxOutputTokens"]
             self.max_input_tokens = gemini.INPUT_TOKEN_LIMIT
             self.max_prompt_tokens = self.max_input_tokens
         else:
-            self.max_input_tokens = GENERATION_OPTIONS["num_ctx"] - GENERATION_OPTIONS["num_predict"]
+            max_output_tokens = GENERATION_OPTIONS["num_ctx"] - TEMPLATE_RESERVE - 1
+            if not 1 <= ollama_output_tokens <= max_output_tokens:
+                raise ValueError(f"RAGEVAL_OLLAMA_OUTPUT_TOKENS must be between 1 and {max_output_tokens}.")
+            self.ollama_options = GENERATION_OPTIONS | {"num_predict": ollama_output_tokens}
+            self.max_output_tokens = ollama_output_tokens
+            self.max_input_tokens = self.ollama_options["num_ctx"] - self.max_output_tokens
             self.max_prompt_tokens = self.max_input_tokens - TEMPLATE_RESERVE
 
     def prepare(self, question: str, sources: Iterable[tuple[str, str]]) -> PreparedPrompt:
@@ -54,7 +61,7 @@ class GenerationPipeline:
             generation = gemini.generate(prepared.prompt)
         else:
             generation = ollama.generate(
-                prepared.prompt, model=self.model, think=False, options=GENERATION_OPTIONS,
+                prepared.prompt, model=self.model, think=False, options=self.ollama_options,
                 prevent_context_truncation=True,
             )
         return self.validate_answer(prepared, generation)
@@ -107,6 +114,11 @@ def load_generation_pipeline(root: Path, *, provider: str | None = None) -> Gene
         raise ValueError("RAGEVAL_GENERATOR must be ollama or gemini.")
 
     model = os.environ.get("RAGEVAL_OLLAMA_MODEL", "").strip() or DEFAULT_OLLAMA_MODEL
+    output_tokens = os.environ.get("RAGEVAL_OLLAMA_OUTPUT_TOKENS", "").strip()
+    try:
+        output_tokens = int(output_tokens) if output_tokens else GENERATION_OPTIONS["num_predict"]
+    except ValueError:
+        raise ValueError("RAGEVAL_OLLAMA_OUTPUT_TOKENS must be an integer.") from None
     tokenizer_path = os.environ.get("RAGEVAL_OLLAMA_TOKENIZER", "").strip()
     if not tokenizer_path and model == DEFAULT_OLLAMA_MODEL:
         default_tokenizer = root / "models" / "Qwen3.5-4B" / "tokenizer.json"
@@ -118,8 +130,9 @@ def load_generation_pipeline(root: Path, *, provider: str | None = None) -> Gene
         tokenizer = Tokenizer.from_file(str(Path(tokenizer_path).expanduser()))
         return GenerationPipeline(
             model, lambda text: len(tokenizer.encode(text, add_special_tokens=False).ids),
-            token_count_method="model_tokenizer",
+            token_count_method="model_tokenizer", ollama_output_tokens=output_tokens,
         )
     return GenerationPipeline(
         model, lambda text: len(text.encode("utf-8")), token_count_method="utf8_byte_estimate",
+        ollama_output_tokens=output_tokens,
     )

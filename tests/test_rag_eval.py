@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
+from rageval.evaluation.evidence import evaluate_evidence_arm, prepare_evidence_replay
 from rageval.evaluation.rag import evaluate_generation_case
 from rageval.evaluation.reports import save_results
 from rageval.generation.pipeline import GenerationPipeline, load_generation_pipeline
@@ -68,6 +69,25 @@ class GenerationPipelineTests(unittest.TestCase):
     def setUp(self):
         self.pipeline = GenerationPipeline("test-model", len, token_count_method="test")
 
+    def test_ollama_output_budget_controls_prompt_space_and_generation(self):
+        with TemporaryDirectory() as directory, patch.dict("os.environ", {
+            "RAGEVAL_OLLAMA_OUTPUT_TOKENS": "320", "RAGEVAL_OLLAMA_TOKENIZER": "",
+        }):
+            pipeline = load_generation_pipeline(Path(directory), provider="ollama")
+        self.assertEqual(pipeline.max_prompt_tokens, self.pipeline.max_prompt_tokens - 160)
+        with patch("rageval.generation.pipeline.ollama.generate", return_value={
+            "answer": "The timeout changed. [guide.txt]", "model": pipeline.model,
+        }) as generate:
+            pipeline.answer("What changed?", [("guide.txt", "The timeout changed.")])
+        self.assertEqual(generate.call_args.kwargs["options"]["num_predict"], 320)
+
+    def test_invalid_ollama_output_budgets_are_rejected(self):
+        for limit in ("0", "4096", "three hundred"):
+            with self.subTest(limit=limit), patch.dict("os.environ", {
+                "RAGEVAL_OLLAMA_OUTPUT_TOKENS": limit, "RAGEVAL_OLLAMA_TOKENIZER": "",
+            }), self.assertRaisesRegex(ValueError, "RAGEVAL_OLLAMA_OUTPUT_TOKENS"):
+                load_generation_pipeline(Path("/tmp"), provider="ollama")
+
     def test_gemini_routes_the_prompt_and_preserves_citation_checks(self):
         with patch.dict("os.environ", {"RAGEVAL_GENERATOR": "gemini"}):
             pipeline = load_generation_pipeline(Path.cwd())
@@ -121,3 +141,52 @@ class GenerationPipelineTests(unittest.TestCase):
                 },
             ):
                 self.assertEqual(self.pipeline.generate(prepared)["answer_status"], expected)
+
+
+class EvidenceReplayTests(unittest.TestCase):
+    def setUp(self):
+        self.pipeline = GenerationPipeline("test-model", len, token_count_method="test")
+        self.question = "What changed?"
+        self.ranked = [("first.txt", "First excerpt."), ("second.txt", "Second excerpt.")]
+        self.reference = ("reference.txt", "The timeout changed.")
+
+    def test_reference_replaces_only_the_last_budgeted_source(self):
+        self.pipeline.max_prompt_tokens = self.pipeline.prepare(
+            self.question, [self.ranked[0], self.reference],
+        ).prompt_tokens
+        documents = [*self.ranked, self.reference]
+        replay = prepare_evidence_replay(self.pipeline, self.question, documents, self.reference)
+        self.assertEqual(replay.retrieved.sources, tuple(self.ranked))
+        self.assertIsNotNone(replay.with_reference)
+        self.assertEqual(replay.with_reference.sources, (self.ranked[0], self.reference))
+        self.assertIsNone(replay.skip_reason)
+
+    def test_replay_skips_unchanged_or_unmatched_prompts(self):
+        self.pipeline.max_prompt_tokens = 500
+        for reference, reason in (
+            (None, "reference_excluded"),
+            (self.ranked[0], "reference_already_in_prompt"),
+            (("blank.txt", " "), "empty_reference_excerpt"),
+            (("large.txt", "x" * 500), "reference_exceeds_prompt_budget"),
+        ):
+            with self.subTest(reason=reason):
+                replay = prepare_evidence_replay(self.pipeline, self.question, self.ranked, reference)
+                self.assertIsNone(replay.with_reference)
+                self.assertEqual(replay.skip_reason, reason)
+
+    def test_prepare_only_skips_generation_and_live_replay_validates_citations(self):
+        replay = prepare_evidence_replay(self.pipeline, self.question, self.ranked, self.reference)
+        with patch("rageval.generation.pipeline.ollama.generate", return_value={
+            "answer": "The timeout changed. [reference.txt]", "model": "test-model",
+        }) as generate:
+            draft = evaluate_evidence_arm(self.pipeline, replay.with_reference, prepare_only=True)
+            generate.assert_not_called()
+            baseline = evaluate_evidence_arm(self.pipeline, replay.retrieved, prepare_only=False)
+            comparison = evaluate_evidence_arm(self.pipeline, replay.with_reference, prepare_only=False)
+
+        self.assertEqual(draft["status"], "prepared")
+        self.assertEqual(draft["prompt_sha256"], comparison["prompt_sha256"])
+        self.assertEqual(draft["source_files"], ["first.txt", "reference.txt"])
+        self.assertEqual(baseline["abstention_reason"], "unknown_citation")
+        self.assertEqual(comparison["answer_status"], "answered")
+        self.assertGreaterEqual(comparison["generation_latency_ms"], 0)

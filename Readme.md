@@ -162,7 +162,7 @@ Set `RAGEVAL_RETRIEVER` before starting the API to choose the retrieval mode.
 
 ## Generation pipeline
 
-[`generation/pipeline.py`](src/rageval/generation/pipeline.py) takes the question and ranked excerpts from retrieval and builds the prompt for the selected generator. For Ollama, it fits the prompt into a 4,096-token context by removing lower-ranked excerpts as needed. It reserves 160 tokens for the answer and 128 for the model's prompt template. `/ask` returns the excerpts included in the prompt. `GET /health` reports the retrieval mode, generation provider, and model.
+[`generation/pipeline.py`](src/rageval/generation/pipeline.py) takes the question and ranked excerpts from retrieval and builds the prompt for the selected generator. For Ollama, it fits the prompt into a 4,096-token context by removing lower-ranked excerpts as needed. It reserves 160 tokens for the answer by default and 128 for the model's prompt template. Set `RAGEVAL_OLLAMA_OUTPUT_TOKENS` to change the answer budget. A larger answer budget leaves fewer tokens for excerpts. `/ask` returns the excerpts included in the prompt. `GET /health` reports the retrieval mode, generation provider, and model.
 
 For the default Ollama model, the pipeline uses the local [Qwen3.5-4B tokenizer](https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json) at `models/Qwen3.5-4B/tokenizer.json` when available. Set `RAGEVAL_OLLAMA_TOKENIZER` to a matching `tokenizer.json` for a custom model. The pipeline can also budget with a conservative UTF-8 byte estimate.
 
@@ -175,5 +175,19 @@ Replay the 24 TechQA cases with the same excerpt and generation code used by `/a
 ```
 
 The replay uses saved retrieval rankings. Its report includes the prompt hash, source filenames, token counts, answer status, and any citations rejected by the generation pipeline.
+
+## Diagnose missed evidence
+
+Run a paired evaluation on the 24 reviewed TechQA cases. The first prompt uses the saved BM25 + Qwen rankings. When the labeled file is missing from the budgeted prompt, the second prompt replaces the lowest-ranked excerpt with an excerpt from that file. The question, model, prompt instructions, and other excerpts are held fixed. With an empty baseline, the reference supplies the first excerpt.
+
+```bash
+.venv/bin/python scripts/evaluation/evaluate_evidence.py --prepare-only
+.venv/bin/python scripts/evaluation/evaluate_evidence.py --case dev_q021
+RAGEVAL_OLLAMA_OUTPUT_TOKENS=320 .venv/bin/python scripts/evaluation/evaluate_evidence.py --case dev_q021
+```
+
+The default provider is local Ollama. Use `--provider gemini` to use Gemini or repeat `--case` to select several cases. The report saves both prompts' hashes and source lists, token counts, generation latency, answer status, and citation checks. It also distinguishes a reference missed in the saved ranking from a reference absent after prompt preparation.
+
+An `answered` status means the reply passed the pipeline's citation and completion checks. Review each arm for correctness and whether its excerpts support the answer. The manifest's expected behaviors were assigned using whole documents, so excerpt-based prompts can have different expected behaviors.
 
 See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the accelerator research milestones.

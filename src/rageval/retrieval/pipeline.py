@@ -14,13 +14,12 @@ from ..ingestion.indexing import (
 )
 from ..tokenization import TOKEN
 from .chroma import ChromaIndex
+from .excerpts import select_excerpt
 from .fusion import reciprocal_rank_fusion
 
 
 TOP_K = 5
 CANDIDATE_DEPTH = 20
-MAX_EXCERPT_CHARS = 1600
-EXCERPT_OVERLAP = 320
 
 
 def encode_queries(
@@ -40,15 +39,6 @@ def encode_queries(
     if not np.isfinite(vectors).all():
         raise ValueError("The query encoder returned a non-finite embedding.")
     return vectors
-
-
-def select_excerpt(text: str, query_terms: set[str]) -> str:
-    if len(text) <= MAX_EXCERPT_CHARS:
-        return text.strip()
-    last_start = len(text) - MAX_EXCERPT_CHARS
-    starts = [*range(0, last_start, MAX_EXCERPT_CHARS - EXCERPT_OVERLAP), last_start]
-    excerpts = (text[start:start + MAX_EXCERPT_CHARS] for start in starts)
-    return max(excerpts, key=lambda excerpt: len(query_terms.intersection(TOKEN.findall(excerpt.casefold())))).strip()
 
 
 class TechQASearch:

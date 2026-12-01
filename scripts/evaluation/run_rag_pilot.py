@@ -9,7 +9,7 @@ from pathlib import Path
 from build_rag_prompt import REPORTS, ROOT, build_prompt, load_sources
 from rageval.evaluation.reports import save_results
 from rageval.evaluation.techqa import load_saved_retrieval
-from rageval.evaluation.rag import evaluate_generation_case
+from rageval.evaluation.rag import evaluate_generation_case, generate_prepared
 
 
 MANIFEST = ROOT / "datasets" / "techqa" / "rag_pilot.json"
@@ -28,14 +28,14 @@ def run_pilot(provider, model, generate, settings, *, report_dir, allow_live_con
 
     live_pipeline = None
     if allow_live_context and args.live_context:
-        from rageval.generation.pipeline import GENERATION_OPTIONS, load_generation_pipeline
-        from rageval.retrieval.pipeline import select_excerpt
+        from rageval.generation.pipeline import load_generation_pipeline
+        from rageval.retrieval.excerpts import select_excerpt
         from rageval.tokenization import TOKEN
 
         live_pipeline = load_generation_pipeline(ROOT, provider=provider)
         model = live_pipeline.model
         settings = {
-            **settings, "options": settings["options"] | GENERATION_OPTIONS,
+            **settings, "options": settings["options"] | live_pipeline.ollama_options,
             "think": False, "truncate": False, "shift": False,
         }
 
@@ -98,9 +98,3 @@ def run_pilot(provider, model, generate, settings, *, report_dir, allow_live_con
             raise SystemExit(f"{case_id}: {row['error']}. Details saved in {output}.")
         print(row["answer"], flush=True)
     print(f"Saved {len(prepared)} responses for review in {output}")
-
-
-def generate_prepared(pipeline, prepared, _prompt):
-    generation = pipeline.generate(prepared)
-    del generation["sources"]
-    return generation
