@@ -1,5 +1,11 @@
 """Format a question and its retrieved sources for the generator."""
 
+import re
+
+
+CITATION = re.compile(r"\[([\w.-]+\.txt)\]")
+
+
 INSTRUCTIONS = (
     "Answer using only the sources below. Match the exact product and version "
     "asked about. Cite each key claim using [filename]. If the sources do not "

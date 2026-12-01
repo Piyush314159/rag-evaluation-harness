@@ -11,13 +11,18 @@ SETTINGS = {
 }
 
 
-def generate(prompt):
-    result = post_json(URL, {"model": MODEL, "prompt": prompt} | SETTINGS)
+def generate(prompt, *, model=MODEL, think=None, options=None):
+    payload = {"model": model, "prompt": prompt} | SETTINGS
+    if think is not None:
+        payload["think"] = think
+    if options is not None:
+        payload["options"] = SETTINGS["options"] | options
+    result = post_json(URL, payload)
     answer = result.get("response", "").strip()
     if not answer:
         raise RuntimeError("Ollama returned no answer text")
     return {
-        "model": result.get("model", MODEL),
+        "model": result.get("model", model),
         "answer": answer,
         "finish_reason": result.get("done_reason"),
         "input_tokens": result.get("prompt_eval_count"),

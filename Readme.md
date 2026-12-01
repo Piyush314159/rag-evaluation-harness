@@ -61,4 +61,28 @@ To build or refresh a dense index, run the command for its embedding model.
 
 The BGE and Qwen evaluators read the saved indexes and encode the benchmark questions. Qwen indexing accepts `--device` and `--batch-size` for document encoding. The same flags on the Qwen evaluator control query encoding.
 
+## Serve TechQA locally
+
+Install the serving and dense-model dependencies. The API uses the saved Qwen document index. Build it with the Qwen indexing command above if you need one.
+
+```bash
+.venv/bin/python -m pip install -e '.[dense,serving]'
+```
+
+Start Ollama with the `qwen3.5:4b-q4_K_M` model available locally. Set `RAGEVAL_OLLAMA_MODEL` to use a different installed model. From the project root, start the API.
+
+```bash
+.venv/bin/python -m uvicorn rageval.serving.api:app --host 127.0.0.1 --port 8000
+```
+
+Try `POST /ask` in the [interactive API docs](http://127.0.0.1:8000/docs) or send a request from the terminal.
+
+```bash
+curl -sS http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Where can I download IBM Tivoli Network Manager IP Edition version 4.2.0.1?"}'
+```
+
+The response includes the answer, matched citation filenames, and the excerpts supplied to the generator from the five highest-ranked documents. The API sends up to 1,600 characters per excerpt and limits the answer to 160 tokens for local generation. `GET /health` confirms the retriever loaded and shows the configured generator.
+
 See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the accelerator research milestones.

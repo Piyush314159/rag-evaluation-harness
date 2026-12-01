@@ -1,9 +1,8 @@
 """Evaluate one RAG generation case."""
 
 import hashlib
-import re
 
-CITATION = re.compile(r"\[([\w.-]+\.txt)\]")
+from ..generation.prompt import CITATION
 
 
 def evaluate_generation_case(case, prompt, sources, generate, *, metadata):

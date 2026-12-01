@@ -69,6 +69,8 @@ RAGEval/
 │   │   ├── techqa.py           # Split and duplicate audit, saved rankings
 │   │   ├── rag.py              # Per-case metadata, errors and citation checks
 │   │   └── reports.py          # JSON and JSONL generation reports
+│   ├── serving/
+│   │   └── api.py              # FastAPI endpoints for cited TechQA answers
 │   ├── files.py                # Atomic file writes
 │   └── tokenization.py         # Shared lexical word pattern
 └── tests/
@@ -77,7 +79,7 @@ RAGEval/
     └── test_rag_eval.py
 ```
 
-`configs/`, `datasets/epics/`, `src/rageval/serving/`, and `.github/workflows/` are empty placeholders. The accelerator benchmark, FastAPI demo, and CI evaluation are tracked in the [project plan](PLAN.md).
+The [local serving API](Readme.md#serve-techqa-locally) answers TechQA questions with the saved Qwen index and Ollama. `configs/`, `datasets/epics/`, and `.github/workflows/` are empty placeholders. The accelerator benchmark and CI evaluation are tracked in the [project plan](PLAN.md).
 
 ## Retrieval benchmarks
 
