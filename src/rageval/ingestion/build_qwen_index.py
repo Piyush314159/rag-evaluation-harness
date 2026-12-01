@@ -1,4 +1,8 @@
-"""Build the Qwen3 Embedding document index for TechQA."""
+"""Offline ingestion entry point for the Qwen index used by the TechQA API.
+
+Load the corpus, embed each document with Qwen3 Embedding, and save or reuse
+indexes/techqa_qwen3_embedding_06b.npz. The API selects excerpts after retrieval.
+"""
 
 import argparse
 import hashlib

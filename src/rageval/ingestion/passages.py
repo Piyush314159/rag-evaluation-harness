@@ -1,4 +1,8 @@
-"""Split documents into overlapping windows for lexical retrieval."""
+"""Chunker for the TechQA BM25 passage experiment.
+
+Split documents into windows of up to 256 tokens with 64 tokens of overlap.
+The BGE and Qwen dense indexes use one vector per source document.
+"""
 
 from collections.abc import Iterator
 

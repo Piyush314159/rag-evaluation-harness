@@ -1,4 +1,8 @@
-"""Discover and read the text files used by the retrieval indexes."""
+"""Data loader for the TechQA ingestion pipeline.
+
+Find corpus .txt files in a stable order and yield each filename with its
+UTF-8 text. The file order associates each dense index row with its source.
+"""
 
 from collections.abc import Iterable, Iterator
 import hashlib

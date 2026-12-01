@@ -1,4 +1,8 @@
-"""Build the BGE document index for TechQA."""
+"""Offline ingestion entry point for the TechQA BGE benchmark.
+
+Find the corpus files and use BGE Small to embed them at document level.
+Write the vectors and filenames to indexes/techqa_bge_small_512.npz.
+"""
 
 from pathlib import Path
 

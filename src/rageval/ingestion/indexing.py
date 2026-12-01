@@ -1,4 +1,9 @@
-"""Build dense document indexes from sorted corpus files."""
+"""Embedder and vector store for dense TechQA ingestion.
+
+Encode each document as one normalized BGE or Qwen vector, subject to the
+model's input limit. Save vectors and matching filenames in NumPy .npz
+indexes under indexes/. The source text stays in the corpus.
+"""
 
 import hashlib
 import json
