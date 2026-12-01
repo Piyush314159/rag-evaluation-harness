@@ -1,6 +1,6 @@
 """Offline ingestion entry point for the TechQA BGE benchmark.
 
-Find the corpus files and use BGE Small to embed them at document level.
+Stream and clean corpus batches, then embed each document with BGE Small.
 Write the vectors and filenames to indexes/techqa_bge_small_512.npz.
 """
 

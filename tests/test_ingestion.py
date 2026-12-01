@@ -1,9 +1,15 @@
+from contextlib import redirect_stdout
 import hashlib
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock, patch
 
-from rageval.ingestion.corpus import document_paths, read_documents
+import numpy as np
+
+from rageval.ingestion.corpus import document_paths, fingerprint_corpus, read_documents
+from rageval.ingestion.indexing import build_qwen_index
 from rageval.ingestion.passages import document_passages
 
 
@@ -32,6 +38,54 @@ class CorpusTests(unittest.TestCase):
             )
             expected = hashlib.sha256(b"source.txt\x00" + hashlib.sha256(raw).digest())
             self.assertEqual(digest.hexdigest(), expected.hexdigest())
+
+            fingerprint, content_hashes = fingerprint_corpus([path])
+            self.assertEqual(fingerprint, expected.hexdigest())
+            path.write_bytes(b"different content")
+            with self.assertRaisesRegex(ValueError, "Corpus file changed during indexing"):
+                list(read_documents([path], expected_hashes=content_hashes))
+
+
+class DenseIndexTests(unittest.TestCase):
+    def test_qwen_resumes_cleaned_batches_in_source_order(self):
+        def encode(texts, **kwargs):
+            return [[float(text.split()[0])] for text in texts]
+
+        model = Mock(max_seq_length=3)
+        model.tokenizer.side_effect = lambda texts, **kwargs: {"input_ids": [text.split() for text in texts]}
+        model.encode.side_effect = [[[20], [10]], RuntimeError("interrupted")]
+
+        with TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            root = Path(temporary)
+            paths = [root / name for name in ("a.txt", "b.txt", "c.txt")]
+            for path, raw in zip(paths, (b"10\r\n  more words here\r", b"20", b"30\r tail")):
+                path.write_bytes(raw)
+            output = root / "index.npz"
+            config = {"dimensions": 1}
+
+            with patch("rageval.ingestion.indexing.CHECKPOINT_SIZE", 2):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    build_qwen_index(model, paths, config, 2, output)
+                self.assertFalse(output.exists())
+                self.assertEqual(model.encode.call_args_list[0].args[0], ["20", "10\n  more words here\n"])
+
+                model.reset_mock()
+                model.encode.side_effect = encode
+                vectors, truncated = build_qwen_index(model, paths, config, 2, output)
+                self.assertEqual(model.tokenizer.call_count, 1)
+                self.assertEqual(model.encode.call_count, 1)
+                self.assertEqual(model.encode.call_args.args[0], ["30\n tail"])
+                np.testing.assert_array_equal(vectors, [[10], [20], [30]])
+                self.assertEqual(truncated, 1)
+                with np.load(output) as saved:
+                    np.testing.assert_array_equal(saved["filenames"], [path.name for path in paths])
+
+                model.reset_mock()
+                cached, cached_truncated = build_qwen_index(model, paths, config, 2, output)
+                model.encode.assert_not_called()
+                model.tokenizer.assert_not_called()
+                np.testing.assert_array_equal(cached, vectors)
+                self.assertEqual(cached_truncated, truncated)
 
 
 class PassageTests(unittest.TestCase):
