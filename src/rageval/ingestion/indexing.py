@@ -17,6 +17,10 @@ from .corpus import document_paths, fingerprint_corpus, read_documents
 from .passages import OVERLAP_CHARS, PASSAGE_CHARS, text_passages
 from .streaming import document_batches
 
+from .chroma_store import PASSAGE_MANIFESTS, collection_identity, create_collection, open_store, write_manifest
+from sentence_transformers import SentenceTransformer
+import torch
+
 
 CHECKPOINT_SIZE = 128
 MAX_BATCH_TOKENS = 4096
@@ -50,9 +54,6 @@ def build_bge_index(model, paths, output):
 
 
 def load_qwen(models_dir, device):
-    from sentence_transformers import SentenceTransformer
-    import torch
-
     model_path = models_dir / "Qwen3-Embedding-0.6B"
     revision_path = model_path / ".cache/huggingface/download/model.safetensors.metadata"
     revision = revision_path.read_text().splitlines()[0] if revision_path.is_file() else None
@@ -70,8 +71,6 @@ def load_qwen(models_dir, device):
 
 
 def load_bge(models_dir, device=None):
-    from sentence_transformers import SentenceTransformer
-
     return SentenceTransformer(
         str(models_dir / "bge-small-en-v1.5"), device=device, local_files_only=True,
     )
@@ -178,8 +177,6 @@ def build_qwen_index(model, paths, configuration, batch_size, output):
 
 def build_chroma_passages(model, model_key, configuration, corpus_dir, store_dir, batch_size):
     """Embed passage batches directly into a versioned Chroma collection."""
-    from .chroma_store import PASSAGE_MANIFESTS, collection_identity, create_collection, open_store, write_manifest
-
     if batch_size < 1:
         raise ValueError("Embedding batch size must be positive.")
     paths = document_paths(corpus_dir)
