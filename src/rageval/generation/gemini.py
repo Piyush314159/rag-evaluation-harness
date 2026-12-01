@@ -8,6 +8,7 @@ from time import sleep
 from .http import RequestError, post_json
 
 MODEL = "gemini-3.5-flash-lite"
+INPUT_TOKEN_LIMIT = 1_048_576
 
 KEY_FILE = Path.home() / ".config" / "rageval" / "gemini_api_key"
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"

@@ -2,12 +2,49 @@
 
 RAGEval evaluates retrieval and cited answer generation for technical support questions. The current benchmark uses TechQA. The planned application is a cited assistant for SuperKEKB, Belle II, and EPICS documentation, followed by a simulation study of injection recovery after an interruption.
 
-## Ingestion and retrieval
+## RAG pipeline
+
+```mermaid
+flowchart TD
+    subgraph I["1. Offline ingestion"]
+        Files["datasets/techqa/corpus/<br/>Source documents"] --> Load["corpus.py + cleaning.py<br/>Read and normalize text"]
+        Load --> Split["passages.py + streaming.py<br/>Create overlapping passages and batch them"]
+        Split --> Encode["indexing.py<br/>Embed passages with Qwen or BGE"]
+        Models["models/<br/>Local embedding models"] -.-> Encode
+        Encode --> Store[("indexes/chroma/<br/>Embeddings, passage text, and source metadata")]
+        Load -.->|Embed whole documents| NumPy[("indexes/*.npz<br/>Exact-search benchmark")]
+    end
+
+    subgraph R["2. Retrieval"]
+        Question["User question · POST /ask"] --> Route["retrieval/pipeline.py<br/>Choose retrieval mode"]
+        Route --> Dense["Embed question with Qwen or BGE<br/>Search with chroma.py"]
+        Route --> Lexical["bm25.py<br/>Rank passages by keyword match"]
+        Store --> Dense
+        Store -->|Stored passage text| Lexical
+        Dense -->|Dense mode| Sources["Up to five distinct source files<br/>with supporting excerpts"]
+        Lexical -->|BM25 mode| Sources
+        Dense -->|Qwen in hybrid mode| Fusion["fusion.py<br/>Combine dense and keyword rankings"]
+        Lexical -->|Hybrid mode| Fusion
+        Fusion --> Sources
+    end
+
+    subgraph G["3. Generation"]
+        Sources --> Budget["generation/pipeline.py<br/>Fit evidence into the token budget"]
+        Budget -->|Usable evidence| Prompt["prompt.py<br/>Combine question, excerpts, and citation instructions"]
+        Prompt -->|Ollama| Ollama["ollama.py → local Ollama<br/>Qwen generates a draft"]
+        Prompt -->|Gemini| Gemini["gemini.py → Google Gemini<br/>Gemini generates a draft"]
+        Ollama --> Check{"Complete draft with valid citations?"}
+        Gemini --> Check
+        Check -->|Yes| Answer["Return answer, citations, and source excerpts"]
+        Check -->|No| Abstain["Return insufficient evidence"]
+        Budget -->|No usable evidence| Abstain
+    end
+```
 
 - **Offline ingestion** finds and cleans the TechQA source files, splits them into overlapping passages, and streams passage batches through Qwen or BGE. It writes the embeddings, passage text, and source metadata directly to a separate local ChromaDB collection for each model. [Ingestion implementation](src/rageval/ingestion/indexing.py)
-- **Request-time retrieval** formats and embeds the question for the selected dense model, searches its Chroma collection, and returns up to five distinct source files and excerpts. BM25 ranks passages by keyword match. Hybrid mode combines Qwen and BM25 rankings. The API uses the selected excerpts to build the answer prompt for Ollama. [Retrieval pipeline](src/rageval/retrieval/pipeline.py) · [API](src/rageval/serving/api.py)
+- **Request-time retrieval** formats and embeds the question for the selected dense model, searches its Chroma collection, and returns up to five distinct source files and excerpts. BM25 ranks passages by keyword match. Hybrid mode combines Qwen and BM25 rankings. The API uses the selected excerpts to build the answer prompt for Ollama or Gemini. [Retrieval pipeline](src/rageval/retrieval/pipeline.py) · [API](src/rageval/serving/api.py)
 
-Both pipelines have been verified on a small passage corpus across all four retrieval modes. The published full-corpus collection contains 28,481 whole-document Qwen vectors. The full TechQA passage build and its retrieval benchmark are pending.
+Ingestion and retrieval have been verified on a small passage corpus across all four retrieval modes. The default `/ask` route currently uses the published collection of 28,481 whole-document Qwen vectors and selects excerpts after retrieval. The passage route shown above takes over once the Qwen passage build is published. The full TechQA passage benchmark is pending.
 
 ## TechQA results
 
@@ -92,7 +129,7 @@ Install the serving, dense, and Chroma dependencies. By default the API opens th
 .venv/bin/python -m pip install -e '.[dense,serving]'
 ```
 
-Start Ollama with the `qwen3.5:4b-q4_K_M` model available locally. Set `RAGEVAL_OLLAMA_MODEL` to use a different installed model. From the project root, start the API.
+The default generator is Ollama. Start it with the `qwen3.5:4b-q4_K_M` model available locally. Set `RAGEVAL_OLLAMA_MODEL` to use a different installed model. From the project root, start the API.
 
 ```bash
 .venv/bin/python -m uvicorn rageval.serving.api:app --host 127.0.0.1 --port 8000
@@ -106,6 +143,14 @@ curl -sS http://127.0.0.1:8000/ask \
   -d '{"question":"Where can I download IBM Tivoli Network Manager IP Edition version 4.2.0.1?"}'
 ```
 
+To generate answers with Gemini, start the API with `RAGEVAL_GENERATOR=gemini` and use the same `/ask` request. The server loads the API key from `GEMINI_API_KEY` or `~/.config/rageval/gemini_api_key`.
+
+```bash
+RAGEVAL_GENERATOR=gemini .venv/bin/python -m uvicorn rageval.serving.api:app --host 127.0.0.1 --port 8000
+```
+
+In Gemini mode, retrieval runs locally and the question and selected excerpts are sent to Google for generation.
+
 Set `RAGEVAL_RETRIEVER` before starting the API to choose the retrieval mode.
 
 | Mode | Collection and search |
@@ -117,11 +162,11 @@ Set `RAGEVAL_RETRIEVER` before starting the API to choose the retrieval mode.
 
 ## Generation pipeline
 
-[`generation/pipeline.py`](src/rageval/generation/pipeline.py) takes the question and ranked excerpts from retrieval. It fits the prompt into Ollama's 4,096-token context by removing lower-ranked excerpts as needed. It reserves 160 tokens for the answer and 128 for the model's prompt template. `/ask` returns the excerpts included in the prompt. `GET /health` reports the retrieval mode and configured generator.
+[`generation/pipeline.py`](src/rageval/generation/pipeline.py) takes the question and ranked excerpts from retrieval and builds the prompt for the selected generator. For Ollama, it fits the prompt into a 4,096-token context by removing lower-ranked excerpts as needed. It reserves 160 tokens for the answer and 128 for the model's prompt template. `/ask` returns the excerpts included in the prompt. `GET /health` reports the retrieval mode, generation provider, and model.
 
 For the default Ollama model, the pipeline uses the local [Qwen3.5-4B tokenizer](https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json) at `models/Qwen3.5-4B/tokenizer.json` when available. Set `RAGEVAL_OLLAMA_TOKENIZER` to a matching `tokenizer.json` for a custom model. The pipeline can also budget with a conservative UTF-8 byte estimate.
 
-The pipeline returns an insufficient-evidence response when the prompt contains no usable excerpts, the model abstains, or the draft is incomplete or lacks valid citations. Citation validation checks that every cited filename appears among the excerpts sent to Ollama. Claim support and answer correctness are reviewed separately.
+The pipeline returns an insufficient-evidence response when the prompt contains no usable excerpts, the model abstains, or the draft is incomplete or lacks valid citations. Citation validation checks that every cited filename appears among the excerpts sent to the generator. Claim support and answer correctness are reviewed separately.
 
 Replay the 24 TechQA cases with the same excerpt and generation code used by `/ask`.
 

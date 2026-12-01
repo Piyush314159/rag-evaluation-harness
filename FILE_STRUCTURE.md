@@ -72,7 +72,7 @@ RAGEval/
 │   │   ├── pipeline.py         # Format and embed queries, search, and select source excerpts
 │   │   └── reranking.py        # MiniLM candidate scoring for benchmark runs
 │   ├── generation/
-│   │   ├── pipeline.py         # Budget excerpts and validate cited answers from Ollama
+│   │   ├── pipeline.py         # Budget excerpts and validate cited answers from Ollama or Gemini
 │   │   ├── prompt.py           # Format questions and sources for cited answers
 │   │   ├── gemini.py           # Gemini API client
 │   │   ├── ollama.py           # Local Ollama client
@@ -123,7 +123,7 @@ The downloaded corpus and model weights, generated indexes and checkpoints, and 
 
 ## Cited answer generation
 
-`serving/api.py` passes the question and excerpts from `retrieval/pipeline.py` to `generation/pipeline.py`. The generation pipeline selects evidence within the model's budget, builds the prompt through `prompt.py`, calls `ollama.py`, and checks draft citations against the selected sources. Ollama and Gemini share the JSON transport in `http.py`.
+`serving/api.py` passes the question and excerpts from `retrieval/pipeline.py` to `generation/pipeline.py`. The generation pipeline selects evidence within the model's budget, builds the prompt through `prompt.py`, and calls `ollama.py` or `gemini.py` according to `RAGEVAL_GENERATOR`. It checks draft citations against the selected sources. Ollama and Gemini share the JSON transport in `http.py`.
 
 The generation scripts read question text from `reports/techqa_bm25.json` and replay the saved top-five file rankings in `reports/techqa_hybrid_bm25_qwen.json`. They load those files from the corpus and format them in rank order with filename-based citation instructions. The case manifest can exclude a source for a controlled comparison.
 

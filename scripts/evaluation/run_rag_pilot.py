@@ -32,7 +32,7 @@ def run_pilot(provider, model, generate, settings, *, report_dir, allow_live_con
         from rageval.retrieval.pipeline import select_excerpt
         from rageval.tokenization import TOKEN
 
-        live_pipeline = load_generation_pipeline(ROOT)
+        live_pipeline = load_generation_pipeline(ROOT, provider=provider)
         model = live_pipeline.model
         settings = {
             **settings, "options": settings["options"] | GENERATION_OPTIONS,

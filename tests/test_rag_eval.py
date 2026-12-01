@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 from rageval.evaluation.rag import evaluate_generation_case
 from rageval.evaluation.reports import save_results
-from rageval.generation.pipeline import GenerationPipeline
+from rageval.generation.pipeline import GenerationPipeline, load_generation_pipeline
 from rageval.generation.prompt import INSTRUCTIONS, INSUFFICIENT_EVIDENCE, render_prompt
 
 
@@ -67,6 +67,24 @@ class RagEvaluationTests(unittest.TestCase):
 class GenerationPipelineTests(unittest.TestCase):
     def setUp(self):
         self.pipeline = GenerationPipeline("test-model", len, token_count_method="test")
+
+    def test_gemini_routes_the_prompt_and_preserves_citation_checks(self):
+        with patch.dict("os.environ", {"RAGEVAL_GENERATOR": "gemini"}):
+            pipeline = load_generation_pipeline(Path.cwd())
+        self.assertEqual(pipeline.provider, "gemini")
+        prepared = pipeline.prepare("What changed?", [("guide.txt", "The timeout changed.")])
+        with patch("rageval.generation.pipeline.gemini.generate", return_value={
+            "answer": "The timeout changed. [guide.txt]", "model": pipeline.model,
+            "finish_reason": "STOP", "input_tokens": 4500,
+        }) as generate, patch("rageval.generation.pipeline.ollama.generate") as ollama_generate:
+            answer = pipeline.generate(prepared)
+        generate.assert_called_once_with(prepared.prompt)
+        ollama_generate.assert_not_called()
+        self.assertEqual(answer["citations"], ["guide.txt"])
+        self.assertEqual(answer["answer_status"], "answered")
+
+        truncated = pipeline.validate_answer(prepared, {**answer, "finish_reason": "MAX_TOKENS"})
+        self.assertEqual(truncated["abstention_reason"], "incomplete_answer")
 
     def test_excluded_sources_cannot_be_cited(self):
         prepared = self.pipeline.prepare(

@@ -1,11 +1,11 @@
-"""Prepare budgeted evidence and validate a cited answer from local Ollama."""
+"""Prepare evidence and validate cited answers from Ollama or Gemini."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 import os
 from pathlib import Path
 
-from . import ollama
+from . import gemini, ollama
 from .prompt import INSUFFICIENT_EVIDENCE, LIVE_INSTRUCTIONS, cited_filenames, render_prompt
 
 
@@ -22,11 +22,21 @@ class PreparedPrompt:
 
 
 class GenerationPipeline:
-    def __init__(self, model: str, count_tokens: Callable[[str], int], *, token_count_method: str):
+    def __init__(
+        self, model: str, count_tokens: Callable[[str], int], *, token_count_method: str, provider: str = "ollama",
+    ):
+        if provider not in {"ollama", "gemini"}:
+            raise ValueError("RAGEVAL_GENERATOR must be ollama or gemini.")
+        self.provider = provider
         self.model = model
         self.count_tokens = count_tokens
         self.token_count_method = token_count_method
-        self.max_prompt_tokens = GENERATION_OPTIONS["num_ctx"] - GENERATION_OPTIONS["num_predict"] - TEMPLATE_RESERVE
+        if provider == "gemini":
+            self.max_input_tokens = gemini.INPUT_TOKEN_LIMIT
+            self.max_prompt_tokens = self.max_input_tokens
+        else:
+            self.max_input_tokens = GENERATION_OPTIONS["num_ctx"] - GENERATION_OPTIONS["num_predict"]
+            self.max_prompt_tokens = self.max_input_tokens - TEMPLATE_RESERVE
 
     def prepare(self, question: str, sources: Iterable[tuple[str, str]]) -> PreparedPrompt:
         selected = [(name, text) for name, text in sources if text.strip()]
@@ -38,8 +48,11 @@ class GenerationPipeline:
             selected.pop()
 
     def generate(self, prepared: PreparedPrompt) -> dict:
-        generation = {"answer": INSUFFICIENT_EVIDENCE, "model": self.model}
-        if prepared.sources:
+        if not prepared.sources:
+            generation = {"answer": INSUFFICIENT_EVIDENCE, "model": self.model}
+        elif self.provider == "gemini":
+            generation = gemini.generate(prepared.prompt)
+        else:
             generation = ollama.generate(
                 prepared.prompt, model=self.model, think=False, options=GENERATION_OPTIONS,
                 prevent_context_truncation=True,
@@ -56,9 +69,9 @@ class GenerationPipeline:
         reason = None
         if not prepared.sources:
             reason = "no_usable_evidence"
-        elif input_tokens + GENERATION_OPTIONS["num_predict"] > GENERATION_OPTIONS["num_ctx"]:
+        elif input_tokens > self.max_input_tokens:
             reason = "context_budget_exceeded"
-        elif generation.get("finish_reason") == "length":
+        elif generation.get("finish_reason") in {"length", "MAX_TOKENS", "CONTINUATION"}:
             reason = "incomplete_answer"
         elif INSUFFICIENT_EVIDENCE.casefold().rstrip(".") in draft.casefold():
             reason = "model_abstained"
@@ -82,7 +95,17 @@ class GenerationPipeline:
         return self.generate(self.prepare(question, sources))
 
 
-def load_generation_pipeline(root: Path) -> GenerationPipeline:
+def load_generation_pipeline(root: Path, *, provider: str | None = None) -> GenerationPipeline:
+    if provider is None:
+        provider = os.environ.get("RAGEVAL_GENERATOR", "").strip().lower() or "ollama"
+    if provider == "gemini":
+        return GenerationPipeline(
+            gemini.MODEL, lambda text: len(text.encode("utf-8")),
+            token_count_method="utf8_byte_estimate", provider=provider,
+        )
+    if provider != "ollama":
+        raise ValueError("RAGEVAL_GENERATOR must be ollama or gemini.")
+
     model = os.environ.get("RAGEVAL_OLLAMA_MODEL", "").strip() or DEFAULT_OLLAMA_MODEL
     tokenizer_path = os.environ.get("RAGEVAL_OLLAMA_TOKENIZER", "").strip()
     if not tokenizer_path and model == DEFAULT_OLLAMA_MODEL:

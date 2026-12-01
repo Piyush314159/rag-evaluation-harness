@@ -36,8 +36,8 @@ class Answer(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.retriever = TechQASearch(ROOT, os.environ.get("RAGEVAL_RETRIEVER", "").strip() or "qwen")
     app.state.generator = load_generation_pipeline(ROOT)
+    app.state.retriever = TechQASearch(ROOT, os.environ.get("RAGEVAL_RETRIEVER", "").strip() or "qwen")
     try:
         yield
     finally:
@@ -50,7 +50,8 @@ app = FastAPI(title="RAGEval TechQA", lifespan=lifespan)
 @app.get("/health")
 def health(request: Request):
     return {"status": "ok", "retriever": request.app.state.retriever.model_name,
-            "retrieval_mode": request.app.state.retriever.mode, "generator": request.app.state.generator.model}
+            "retrieval_mode": request.app.state.retriever.mode, "generator": request.app.state.generator.model,
+            "generation_provider": request.app.state.generator.provider}
 
 
 @app.post("/ask")
@@ -61,11 +62,16 @@ def ask(body: AskRequest, request: Request) -> Answer:
         LOGGER.exception("TechQA retrieval failed")
         raise HTTPException(status_code=503, detail="Document retrieval failed.") from None
 
+    generator = request.app.state.generator
     try:
-        generation = request.app.state.generator.answer(body.question, sources)
+        generation = generator.answer(body.question, sources)
     except (RuntimeError, ValueError):
-        LOGGER.exception("Ollama generation failed")
-        raise HTTPException(status_code=502, detail="Ollama generation failed. Check the server and configured model.") from None
+        LOGGER.exception("%s generation failed", generator.provider)
+        if generator.provider == "gemini":
+            detail = "Gemini generation failed. Check the API key and model availability."
+        else:
+            detail = "Ollama generation failed. Check the server and configured model."
+        raise HTTPException(status_code=502, detail=detail) from None
 
     return Answer(
         answer=generation["answer"],
