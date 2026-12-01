@@ -65,6 +65,7 @@ RAGEval/
 │   │   ├── chroma.py           # Chroma retrieval grouped by source file
 │   │   ├── dense.py            # Rank document vectors against query vectors
 │   │   ├── fusion.py           # Reciprocal rank fusion (RRF)
+│   │   ├── pipeline.py         # Turn a question into ranked source excerpts
 │   │   └── reranking.py        # Score candidate documents or their passages
 │   ├── generation/
 │   │   ├── prompt.py           # Format questions and sources for cited answers

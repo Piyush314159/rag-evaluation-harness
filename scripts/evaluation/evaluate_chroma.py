@@ -13,6 +13,7 @@ from rageval.ingestion.chroma_store import CHROMA_DIRECTORY, CHROMA_MANIFEST, PA
 from rageval.ingestion.indexing import load_qwen, validate_qwen_query_encoder
 from rageval.retrieval.chroma import ChromaIndex
 from rageval.retrieval.dense import rank_document_rows
+from rageval.retrieval.pipeline import encode_queries
 
 
 def measure(cases, queries, retrieve):
@@ -49,10 +50,7 @@ def main():
     model, revision = load_qwen(MODELS, args.device)
     validate_qwen_query_encoder(model, revision, configuration)
     validate_qwen_query_encoder(model, revision, chroma.configuration)
-    queries = model.encode(
-        [case["question"] for case in cases], batch_size=8, prompt_name="query",
-        normalize_embeddings=True, show_progress_bar=False,
-    ).astype(np.float32, copy=False)
+    queries = encode_queries(model, [case["question"] for case in cases], model_key="qwen")
     backends = {
         "NumPy whole documents": lambda query: filenames[next(rank_document_rows(query[None, :], vectors))[:K]],
         f"Chroma {chroma.configuration['unit']}": lambda query: [hit.filename for hit in chroma.search(query, k=K)],
