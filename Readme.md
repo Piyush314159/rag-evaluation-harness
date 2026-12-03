@@ -1,6 +1,6 @@
-# RAGEval
+# RAGEval — Safety Evaluation for Agentic RAG
 
-RAGEval evaluates retrieval and cited answer generation for technical support questions. The current benchmark uses TechQA. The planned application is a cited assistant for SuperKEKB, Belle II, and EPICS documentation, followed by a simulation study of injection recovery after an interruption.
+RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The results and commands below document the completed TechQA baseline. The next phase uses Fujitsu ART-SafeBench to evaluate how an agent retrieves evidence and uses tools in simulated scenarios.
 
 ## RAG pipeline
 
@@ -190,4 +190,4 @@ The default provider is local Ollama. Use `--provider gemini` to use Gemini or r
 
 An `answered` status means the reply passed the pipeline's citation and completion checks. Review each arm for correctness and whether its excerpts support the answer. The manifest's expected behaviors were assigned using whole documents, so excerpt-based prompts can have different expected behaviors.
 
-See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the accelerator research milestones.
+See [project structure](FILE_STRUCTURE.md) for the file layout and [the project plan](PLAN.md) for the agentic RAG evaluation milestones.

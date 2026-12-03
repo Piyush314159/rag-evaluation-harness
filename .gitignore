@@ -23,7 +23,7 @@ gemini_api_key
 .ipynb_checkpoints/
 
 # Downloaded TechQA inputs, model weights, and generated indexes
-/datasets/techqa/corpus/
+/datasets
 /datasets/techqa/corpus.zip
 /datasets/techqa/train.json
 /models/

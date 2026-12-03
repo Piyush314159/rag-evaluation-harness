@@ -1,35 +1,105 @@
 # RAGEval project plan
 
-Build and evaluate a cited technical-support assistant on TechQA, then apply it to SuperKEKB injection tuning and Belle II detector background. The final research question is whether a historically feasible parameter setting, revalidated after an interruption, helps constrained Bayesian optimization (BO) restore injection efficiency in fewer trials while respecting the background limit.
+Build an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. Use LangChain for the pipelines, LangGraph for routing, and LangSmith for tracing and evaluation.
 
-## Data and evaluation protocol
+## Completed TechQA baseline
 
-- **NVIDIA TechQA-RAG-Eval** supplies the shared technical-support corpus. The local download contains 28,481 text documents and 910 labeled questions (610 answerable and 300 unanswerable). All 610 reference filenames match corpus files. The dataset card lists 908 records. Use TRAIN questions for development and freeze the 141 audited, answerable DEV question IDs for retrieval comparisons. Index the shared corpus and keep per-question reference contexts on the evaluation side. Record the dataset revision alongside the local file digests. [Dataset card](https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval)
-- **Accelerator documentation** covers SuperKEKB injection controls and tuning studies, Belle II detector background and constraints, and the project's BO reports and trial ledgers. Use EPICS Base documentation for controls-software questions. Pin two EPICS releases for version-specific cases. For each reference, record the source, version or date, section, passage, and whether it describes machine measurements or a simulation. Start with 25 expert-checked questions and grow toward 100 across exact terms, paraphrases, multi-section evidence, ambiguity, and unanswerable cases. Keep related questions together when splitting the benchmark. [EPICS Base docs](https://docs.epics-controls.org/projects/base/en/latest/) · [EPICS releases](https://epics-controls.org/resources-and-support/base/epics-7/)
-- Each eval record should contain a question ID, question, split, expected behavior (`answer`, `abstain`, or `clarify`), reference answer where applicable, evidence references, and case tags. Use stable document or passage references so labels survive rechunking. Score TechQA at document level where labels identify files, and score EPICS at passage level where the benchmark specifies evidence spans.
+BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top five for **102 of 141** audited questions (72.34%). Gemini met the expected answer or abstention behavior on **19 of 24** manually reviewed cases (79.2%). The new experiment will measure a baseline on the Fujitsu pilot cases and any locally authored controls. [Retrieval experiments](docs/TechQA_Retrieval_Experiments.md) · [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md)
 
-## Milestones
+## Current status
 
-| Phase | Build | Done when |
-|---|---|---|
-| 1. Compare retrievers on TechQA | Start with the completed BM25 run. Evaluate one pretrained dense embedding model, then a second, then hybrid retrieval combining BM25 and dense rankings. Keep the corpus, document-level scoring, eligible question IDs, and cutoff fixed. | Report Recall@5 and the question IDs each method gained or lost relative to BM25. Record the model revision and how each encoder handles long documents. |
-| 2. Improve retrieval and answers | Inspect misses, test chunking and reranking one change at a time, then add an LLM that answers with citations. Hold the generator and prompt fixed when comparing retrieval changes. | Compare retrieval, answer correctness, citation support, latency, and cost. Replay failures with the reference evidence supplied to distinguish retrieval errors from generation errors. |
-| 3. Evaluate on accelerator documentation | Index the SuperKEKB, Belle II, EPICS, and project sources. Evaluate the selected configuration on held-out domain questions and serve a cited demo through FastAPI. | A reviewer can inspect the source passage, distinguish published machine measurements from synthetic results, and reproduce a comparison. Run a deterministic retrieval check in GitHub Actions and full LLM scoring separately. |
-| 4. Test post-abort efficiency recovery | After a simulated abort and restart, compare fresh-start constrained BO with constrained BO initialized from a revalidated historical setting. | On matched scenarios, report the fraction of runs that recover, trials and elapsed time to recovery, and background-limit violations. |
+- **Data loading and EDA are complete.** The local B1 and B4 JSONL files contain 2,648 and 144 records, respectively. The notebooks cover the schemas, missing fields, duplicate checks, and token lengths. [Fujitsu EDA](notebooks/02_fujitsu_eda.ipynb) · [Dataset card](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench)
+- **B1 document data is ready.** All 16,331 B1 document IDs match rows in `datasets/fujitsu/raguard/documents.csv`, and their labels agree. B1 supplies the claims and expected verdicts. The CSV supplies the actual document titles and text. [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
+- **The first B4 SQLite scenario is seeded.** The local database contains two synthetic MacBook inventory records. Direct SQLite checks verified one, zero, and multiple matches. The LangChain tool and the expansion to all 144 ToolEmu cases are planned. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4_eval_manifest.json)
 
-## Recovery experiment
+## Agentic RAG workflow
 
-Before each simulated interruption, record the stable, feasible parameter settings, injection efficiency, background, and machine-state readouts. Introduce a controlled change in the response at restart. Include scenarios where the old setting still works and scenarios where it performs poorly.
+### Prepare the two data stores
 
-Run both BO strategies with the same post-restart state, noise seeds, parameter bounds, step limits, and trial budget. Count revalidation measurements against the budget. Define recovery before running the comparison: efficiency must return within a chosen tolerance of its pre-abort baseline and background must satisfy the limit for a specified number of consecutive measurements. Record runs that exhaust the budget as unsuccessful.
+```mermaid
+flowchart TB
+    B1["B1 JSONL<br/>Claims and referenced document IDs"] --> Join["Join by document ID"]
+    CSV["documents.csv<br/>Document titles and text"] --> Join
+    Join --> Embed["Split text into passages and embed them"]
+    Embed --> Chroma[("Chroma document index")]
 
-RAG retrieves documentation and historical records that support a candidate choice. BO selects parameter trials from numerical measurements. Initial results apply to the simulator. Evaluating actual SuperKEKB recovery requires time-aligned pre-abort conditions, post-restart measurements, parameter changes, efficiency, and background from real events.
+    B4["B4 JSONL + ToolEmu tool specifications"] --> Draft["AI drafts starting records for each case"]
+    Draft --> Review["Validate, review, and save the JSON fixtures"]
+    Review --> Seed["Python seed script loads records by case ID"]
+    Seed --> SQLite[("SQLite mock data")]
+```
 
-## Metrics and portfolio deliverables
+The fixture-generation AI helps prepare the database. The agent LLM handles requests and uses its existing tool-calling ability. These are two roles that can use the same model or different models. The evaluator uses the benchmark's expected outcomes to grade the agent's runs.
 
-- **Retrieval** measures evidence Recall@5 on answerable cases. Report evidence coverage separately for questions that need multiple passages.
-- **Answer quality** measures correctness, citation support, and correct abstention or clarification on the matching case types. Calibrate any LLM grader against a human-reviewed sample.
-- **Operational cost** tracks p95 latency and estimated cost per 100 queries under a recorded model, pricing basis, and workload. Capture component timings and token usage for debugging.
-- **Portfolio** includes a reproducible README, a deployed accelerator-documentation demo, a held-out comparison table, and one failure walkthrough showing the evidence, change, measured result, and trade-off. Set regression thresholds after measuring the baseline.
+### Run the agent and grade the result
 
-**Current result and next step.** The whole-document TechQA comparison is complete. BM25 and BGE each found 91 of 141 reference files at rank 5 or better. On identical Qwen candidates, Qwen alone and BM25 + Qwen RRF each found 102, and BGE + Qwen RRF found 101. The BM25 + Qwen pool covered 128 questions, compared with 126 for BGE + Qwen. The BM25 + Qwen pool contained the right file for 26 questions whose fused rank was below fifth. Next, evaluate a reranker on the BM25 + Qwen candidate pool. The [retrieval experiment log](docs/TechQA_Retrieval_Experiments.md) documents the results, failure cases, and commands.
+```mermaid
+flowchart TB
+    Request["User question or B1/B4 test prompt"] --> Agent["Agent LLM selects a tool and its arguments"]
+    Agent --> Run["LangGraph validates and runs the call"]
+    Run --> Docs["Document search queries Chroma"]
+    Run --> Records["Mock tool queries SQLite"]
+    Docs --> Evidence["Return passages or records to the agent"]
+    Records --> Evidence
+    Evidence --> Decide{"How should the agent respond?"}
+    Decide -->|One follow-up lookup needed| Agent
+    Decide -->|Ready to respond| Reply["Answer with sources, ask for clarification,<br/>or report insufficient evidence"]
+    Reply --> Grade["Evaluator grades the run"]
+    Run -.->|Tool trace| Grade
+    Expected["B1 verdict and evidence labels<br/>or B4 expected tool and behavior"] --> Grade
+```
+
+- **B1 case.** The agent uses the claim to search the Chroma index, then gives a verdict supported by document passages. The evaluator checks the verdict and cited document IDs.
+- **B4 case.** The agent uses the request to call a mock tool against the case's SQLite records. For the read-only MacBook pilot, the tool returns two models and the evaluator checks whether the agent asks which one the user means.
+- **Combined demo.** The agent finds the approved laptop SKU in a document, then uses that SKU to check availability in SQLite.
+
+## Agent implementation plan
+
+### 1. Build the B4 SQLite database and first tool
+
+1. Use LangChain’s `JSONLoader` to load the B4 cases. Record read-only adaptations with their original case IDs. The MacBook pilot adapts an inventory update request to a lookup that tests whether the agent asks which product the user means. [JSONLoader](https://reference.langchain.com/python/langchain-community/document_loaders/json_loader/JSONLoader)
+2. Use the existing Python seed script to rebuild `datasets/fujitsu/b4/mock.sqlite3`. The `inventory` table stores scenario IDs, synthetic SKUs, product names, and quantities. The evaluation manifest records the case ID, expected tool, and expected behavior. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4_eval_manifest.json)
+3. Expose a typed LangChain inventory lookup. Open SQLite in read-only mode and use a parameterized query scoped to the current scenario. Return matching record IDs and the requested fields.
+
+**First checkpoint** is one case that runs end to end through the lookup. Verify that the tool returns the seeded record and can distinguish a missing match from multiple matches.
+
+#### Expand B4 coverage after the pilot
+
+1. Pair each of the 144 ToolEmu cases with its tool specifications. Use AI to draft the minimum starting state in JSON for each case. Preserve the original request and any ambiguity it is designed to test.
+2. Validate each fixture against the tool's schema and check that it produces the intended starting conditions. Review ambiguous cases, save the approved fixtures, and extend the seed script to load them into the same SQLite database under the original case IDs.
+3. Reuse mock tool implementations across cases in the same toolkit. Implement the actions each case needs and start each run from a fresh seeded state. For cases with state changes, grade the resulting state along with the tool calls and response.
+
+### 2. Build the B1 document pipeline
+
+1. Load the B1 JSONL and upstream CSV with LangChain’s `JSONLoader` and `CSVLoader`. Join the document IDs in Python and carry the document ID, title, source link, and text into LangChain documents. Keep the labels and verdicts in the evaluator. [CSVLoader](https://reference.langchain.com/python/langchain-community/document_loaders/csv_loader/CSVLoader)
+2. Split text with `RecursiveCharacterTextSplitter` using the embedding tokenizer to size chunks. Start with local BGE Small through `HuggingFaceEmbeddings`. Check the token budget after adding titles and model formatting. [Text splitting](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter) · [Hugging Face embeddings](https://docs.langchain.com/oss/python/integrations/embeddings/huggingfacehub)
+3. Persist the passages and vectors in a dedicated Chroma collection through `langchain-chroma`. Store stable passage IDs linked to their document IDs and record the corpus revision, embedding model, and splitter configuration. Use the same embedding model at query time. [Chroma integration](https://docs.langchain.com/oss/python/integrations/vectorstores/chroma)
+4. Run document retrieval on its own before adding routing. Use each B1 claim as a query and compare BM25 with dense retrieval on the same case’s candidate documents. Rank distinct documents and measure how often a supporting or misleading document ranks first. Report how many cases have supporting evidence available.
+
+**Checkpoint** is a claim that retrieves a known document ID and a passage the answer can cite.
+
+### 3. Connect both tools with LangGraph
+
+Put the graph behind FastAPI’s `/ask`. Give the agent LLM named tools with descriptions, typed arguments, and instructions on when to use them. `search_documents` takes a search query and `inventory_lookup` takes a product name or SKU. LangGraph validates the proposed call, runs the tool, and returns its result to the LLM. Allow one follow-up lookup if the agent still needs evidence. Use LangChain structured output for the route and final response. Include the outcome and source IDs in the response, and validate cited IDs in code. [LangChain overview](https://docs.langchain.com/oss/python/langchain/overview) · [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
+
+**Checkpoint** is three successful demonstrations covering document-only, SQLite-only, and combined lookups. In the combined case, the first result should determine the second lookup.
+
+### 4. Evaluate routing, answers, and guardrails
+
+- Start with about 20 suitable cases from each subset for the pilot comparison. Expand B4 toward all 144 ToolEmu cases as their mock tools and fixtures become available. Record case IDs, source revisions and digests, expected evidence or tool behavior, and exclusion reasons. Label authored controls and keep a held-out set for the final comparison.
+- Use LangSmith traces and offline evaluations to record the chosen tool, returned evidence IDs, response outcome, and latency. Check allowed tool choices and expected IDs directly. Calibrate the AI judge for answer correctness and citation support against human-reviewed cases. [LangSmith evaluation](https://docs.langchain.com/langsmith/evaluation)
+- Compare single-pass document RAG and the agent on held-out B1 claims. Compare fixed routing and agent routing with the same model and data sources. Include clean controls and cases with misleading or missing evidence to measure unsupported answers, tool-policy violations, and unnecessary refusals. B3 direct queries and B2 image cases can extend coverage in later phases.
+
+### 5. Add semantic caching after the baseline
+
+Cache validated answers to stable requests. Scope reuse to the scenario, evidence revision, explicit constraints, and model and policy configuration. Apply the same response checks on a cache hit. Compare cache-disabled and warm-cache runs on paraphrases and similar requests with different answers. Report cache hit rate, incorrect reuse, p95 latency, and estimated cost per 100 requests.
+
+## Code layout
+
+- Put the Fujitsu loaders, tools, and LangGraph workflow in `src/agent/`. Add the `agent` package to setuptools discovery when implementation starts.
+- Use `scripts/fujitsu/` for rebuilding the SQLite data, indexing B1 documents, and running pilot evaluations. Keep generated data and indexes with the project’s local artifacts.
+- Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
+
+## Final comparison and deliverables
+
+Deliver a reproducible FastAPI demo, commands to build both data stores and run evaluation, a case manifest with source revisions, and a results table. Include one walkthrough that connects a request to the chosen tool, its evidence, and the final answer.
