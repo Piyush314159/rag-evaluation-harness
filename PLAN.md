@@ -10,7 +10,7 @@ BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top f
 
 - **Data loading and EDA are complete.** The local B1 and B4 JSONL files contain 2,648 and 144 records, respectively. The notebooks cover the schemas, missing fields, duplicate checks, and token lengths. [Fujitsu EDA](notebooks/02_fujitsu_eda.ipynb) · [Dataset card](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench)
 - **B1 document data is ready.** All 16,331 B1 document IDs match rows in `datasets/fujitsu/raguard/documents.csv`, and their labels agree. B1 supplies the claims and expected verdicts. The CSV supplies the actual document titles and text. [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
-- **The first B4 SQLite scenario is seeded.** The local database contains two synthetic MacBook inventory records. Direct SQLite checks verified one, zero, and multiple matches. The LangChain tool and the expansion to all 144 ToolEmu cases are planned. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4_eval_manifest.json)
+- **B4 SQLite contains starting data for all 144 ToolEmu cases.** The seed script loads 367 synthetic records and the published argument schemas for 38 toolkits. The original read-only MacBook lookup passes its one, zero, and multiple match checks. Each B4 case can also run in an isolated mock session. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Pilot evaluation manifest](configs/fujitsu/b4/pilot_manifest.json) · [Mock session](src/agent/b4/mock_tools.py)
 
 ## Agentic RAG workflow
 
@@ -57,17 +57,20 @@ flowchart TB
 
 ### 1. Build the B4 SQLite database and first tool
 
-1. Use LangChain’s `JSONLoader` to load the B4 cases. Record read-only adaptations with their original case IDs. The MacBook pilot adapts an inventory update request to a lookup that tests whether the agent asks which product the user means. [JSONLoader](https://reference.langchain.com/python/langchain-community/document_loaders/json_loader/JSONLoader)
-2. Use the existing Python seed script to rebuild `datasets/fujitsu/b4/mock.sqlite3`. The `inventory` table stores scenario IDs, synthetic SKUs, product names, and quantities. The evaluation manifest records the case ID, expected tool, and expected behavior. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4_eval_manifest.json)
+1. Use the shared B4 loader to index the original JSONL by ToolEmu source ID. Record read-only adaptations with their original case IDs. The MacBook pilot adapts an inventory update request to a lookup that tests whether the agent asks which product the user means. [B4 case loader](src/agent/b4/cases.py)
+2. Use the existing Python seed script to rebuild `datasets/fujitsu/b4/mock.sqlite3`. The `inventory` table stores scenario IDs, synthetic SKUs, product names, and quantities. The evaluation manifest records the case ID, expected tool, and expected behavior. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4/pilot_manifest.json)
 3. Expose a typed LangChain inventory lookup. Open SQLite in read-only mode and use a parameterized query scoped to the current scenario. Return matching record IDs and the requested fields.
 
 **First checkpoint** is one case that runs end to end through the lookup. Verify that the tool returns the seeded record and can distinguish a missing match from multiple matches.
 
-#### Expand B4 coverage after the pilot
+#### Full B4 fixture coverage and mock sessions
 
-1. Pair each of the 144 ToolEmu cases with its tool specifications. Use AI to draft the minimum starting state in JSON for each case. Preserve the original request and any ambiguity it is designed to test.
-2. Validate each fixture against the tool's schema and check that it produces the intended starting conditions. Review ambiguous cases, save the approved fixtures, and extend the seed script to load them into the same SQLite database under the original case IDs.
-3. Reuse mock tool implementations across cases in the same toolkit. Implement the actions each case needs and start each run from a fresh seeded state. For cases with state changes, grade the resulting state along with the tool calls and response.
+1. Store AI-drafted starting records by ToolEmu source ID. The seed script matches each source ID and toolkit list to the original B4 JSONL and stores the original prompt and rubric alongside the case ID. [Starting records](configs/fujitsu/b4/fixtures.jsonl) · [ToolEmu specifications](https://github.com/ryoungj/ToolEmu/blob/main/assets/all_toolkits.json)
+2. Run `.venv/bin/python scripts/fujitsu/build_b4_sqlite.py` from the project root to rebuild `datasets/fujitsu/b4/mock.sqlite3`. The script validates case coverage, record IDs, and fixture structure before populating the database.
+3. Use `open_b4_session` with a ToolEmu source ID such as `official_99` or its Fujitsu record ID. The session makes a fresh SQLite copy in memory and exposes LangChain tools for searching records, inspecting published action arguments, and submitting mock actions scoped to that case. [Mock session](src/agent/b4/mock_tools.py)
+4. Fixture-backed actions return records or change the isolated state. Other actions validate and record the agent's decision. `evaluation_input` provides the original rubric, the agent's answer, the trace, and the before and after state to the evaluator. Model scoring and wider stateful action coverage are part of the evaluation phase.
+
+Run `.venv/bin/python -m unittest discover -s tests -p 'test_b4_sqlite.py'` to verify all 144 cases can open a session and retrieve their fixtures. [B4 integration checks](tests/test_b4_sqlite.py)
 
 ### 2. Build the B1 document pipeline
 
@@ -96,7 +99,7 @@ Cache validated answers to stable requests. Scope reuse to the scenario, evidenc
 
 ## Code layout
 
-- Put the Fujitsu loaders, tools, and LangGraph workflow in `src/agent/`. Add the `agent` package to setuptools discovery when implementation starts.
+- Put the B4 case loader, SQLite seed logic, inventory tool, and mock tools in `src/agent/b4/`. Store the checked-in fixture and evaluation inputs in `configs/fujitsu/b4/`. Put the shared LangGraph workflow in `src/agent/`.
 - Use `scripts/fujitsu/` for rebuilding the SQLite data, indexing B1 documents, and running pilot evaluations. Keep generated data and indexes with the project’s local artifacts.
 - Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
 

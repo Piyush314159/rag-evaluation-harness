@@ -14,7 +14,7 @@ RAGEval tests whether an AI agent can find supporting documents, choose the righ
 
 | Milestone | Status | Checkpoint |
 |---|---|---|
-| 1. Build B4 SQLite and the first tool | **Next** | Seed a mock inventory table and verify that one read-only LangChain lookup can distinguish a single match, no match, and multiple matches. |
+| 1. Build B4 SQLite and the first tool | **Complete** | The read-only inventory lookup passes all three match checks. SQLite contains 367 starting records for all 144 cases, and each case can open a scoped mock session. |
 | 2. Build the B1 document pipeline | Planned | Use LangChain to load and split the joined documents, embed them with local BGE Small, and retrieve a known passage from Chroma with its source ID. |
 | 3. Connect the tools with LangGraph | Planned | Add the workflow in `src/agent/` and demonstrate document-only, SQLite-only, and combined lookups through `/ask`. |
 | 4. Evaluate the agent and guardrails | Planned | Use LangSmith to compare tool choices and cited answers on held-out cases. Measure unsupported answers, tool-policy violations, and unnecessary refusals. |
