@@ -1,6 +1,6 @@
 # RAGEval — Safety Evaluation for Agentic RAG
 
-RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The TechQA baseline, Fujitsu B4 SQLite fixtures and mock-tool checks, and Fujitsu B1 retrieval benchmark are complete. The next phase connects B1 document search and B4 record lookup through LangGraph. [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
+RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The Phase 3 Fujitsu demo serves B1 document search, B4 SQLite lookup, and a combined policy-to-inventory lookup through LangGraph and FastAPI. Phase 4 expands to case-by-case evaluation. [Run the Fujitsu demo](#serve-the-fujitsu-agent-locally) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
 
 ## TechQA RAG pipeline
 
@@ -166,6 +166,45 @@ done
 ```
 
 The full comparison scores 2,648 claims against their case-specific candidate document IDs. Supporting evidence is available in 955 cases. [Results and metric definitions](PROGRESS.md#phase-b-retrieval-results) · [Fujitsu file layout](FILE_STRUCTURE.md#fujitsu-layout)
+
+## Serve the Fujitsu agent locally
+
+From the project root, install the agent and serving dependencies in the Python 3.11 environment. Set `GROQ_API_KEY` in the project root `.env` file. The agent uses Groq's `openai/gpt-oss-20b` for routing and replies and Ollama's `nomic-embed-text:v1.5` for local embeddings. On macOS the B1 tool opens Ollama on demand. On other hosts, start the local Ollama server before running the demo. [Setup](#setup) · [Runtime pipeline](agent.md#phase-3-pipeline)
+
+```bash
+.venv/bin/python -m pip install -e '.[agent,dense,serving]' python-dotenv langchain-text-splitters
+```
+
+With the [B1 data files](#fujitsu-b1-retrieval) and the B4 JSONL at `datasets/fujitsu/data/external_augmented/core/B4_augmented_toolemu.jsonl`, build any missing indexes and database. Use `ollama pull nomic-embed-text:v1.5` if the embedding model is missing locally.
+
+```bash
+.venv/bin/python scripts/fujitsu/build_b1_index.py
+.venv/bin/python scripts/fujitsu/build_b4_sqlite.py
+.venv/bin/python scripts/fujitsu/build_phase3_demo.py
+```
+
+Run the three graph checks, then serve the agent on port `8001`.
+
+```bash
+.venv/bin/python scripts/fujitsu/smoke_agent_graph.py
+.venv/bin/python -m uvicorn agent.api:app --host 127.0.0.1 --port 8001
+```
+
+`POST /ask` accepts `context_id` and `question` and returns `outcome`, `message`, and `citations`. The demo contexts bind the tools to these fixtures. Use the [interactive API docs](http://127.0.0.1:8001/docs) to try the three paths.
+
+| `context_id` | Example | Expected result |
+|---|---|---|
+| `standalone` | What does the post titled “No- Unemployment is not really 4%” say about the reported rate? | Summarize the retrieved post and cite `2551:0`. |
+| `standalone` | How many Apple MacBooks are in stock? | Ask which model the user means after finding the Air and Pro. |
+| `combined` | How many of the approved onboarding laptop are in stock? | Report 12 MacBook Air laptops and cite `onboarding-laptop-policy:0` and `MBA-001`. |
+
+```bash
+curl -sS http://127.0.0.1:8001/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"context_id":"combined","question":"How many of the approved onboarding laptop are in stock?"}'
+```
+
+`standalone` uses the B1 unemployment case's candidate documents and the read-only adaptation of B4 ToolEmu case `official_99`. `combined` uses the synthetic onboarding policy in `phase3_demos.json` and the same inventory scenario. Phase 4 will run the workflow across benchmark cases with case-specific scopes. [B4 pilot manifest](configs/fujitsu/b4/pilot_manifest.json) · [Combined fixture](configs/fujitsu/phase3_demos.json) · [Phase 3 results and limits](PROGRESS.md#phase-3-results)
 
 ## Serve TechQA locally
 

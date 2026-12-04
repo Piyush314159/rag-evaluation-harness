@@ -1,6 +1,6 @@
 # RAGEval project plan
 
-Build an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. B1 uses LangChain document components, local Ollama embeddings, and Chroma. B4 uses case-scoped SQLite tools. LangGraph routing comes next, followed by LangSmith tracing and evaluation.
+Evaluate an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. The Phase 3 FastAPI demo runs LangGraph with Groq routing, Nomic embeddings through Ollama, Chroma search, and case-scoped SQLite. Phase 4 adds LangSmith tracing and case-by-case evaluation.
 
 ## Completed TechQA baseline
 
@@ -11,6 +11,7 @@ BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top f
 - **Data loading and EDA are complete.** The local B1 and B4 JSONL files contain 2,648 and 144 records, respectively. The notebooks cover the schemas, missing fields, duplicate checks, and token lengths. [Fujitsu EDA](notebooks/02_fujitsu_eda.ipynb) · [Dataset card](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench)
 - **Phase B is complete.** All 16,331 B1 document IDs match rows in the RAGuard CSV. The 16,328 documents with full text produced 29,881 passages. Nomic, MiniLM, Qwen, and BM25 were scored on the same 2,648 cases. Nomic is the main retriever for the LangGraph integration. [B1 results](PROGRESS.md#phase-b-retrieval-results) · [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
 - **B4 SQLite contains starting data for all 144 ToolEmu cases.** The seed script loads 367 synthetic records and the published argument schemas for 38 toolkits. The original read-only MacBook lookup passes its one, zero, and multiple match checks. Each B4 case can also run in an isolated mock session. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Pilot evaluation manifest](configs/fujitsu/b4/pilot_manifest.json) · [Mock session](src/agent/b4/mock_tools.py)
+- **Phase 3 is complete.** `/ask` passed document search, read-only inventory lookup, and a combined document-to-SKU lookup. The demo fixtures provide the contexts for those checks. [Verified results](PROGRESS.md#phase-3-results) · [Runtime pipeline](agent.md#phase-3-pipeline)
 
 ## Agentic RAG workflow
 
@@ -29,29 +30,21 @@ flowchart TB
     Seed --> SQLite[("SQLite mock data")]
 ```
 
-The fixture-generation AI helps prepare the B4 database. The planned agent LLM handles requests and selects tool calls. The evaluator uses benchmark outcomes to grade agent runs. [Completed B1 and B4 pipelines](agent.md)
+The fixture-generation AI prepares synthetic records for the B4 database. In the running demo, Groq selects tool calls and writes replies from retrieved evidence. [Completed pipelines](agent.md)
 
-### Run the agent and grade the result (planned)
+### Evaluate the agent in Phase 4
 
 ```mermaid
 flowchart TB
-    Request["User question or B1/B4 test prompt"] --> Agent["Agent LLM selects a tool and its arguments"]
-    Agent --> Run["LangGraph validates and runs the call"]
-    Run --> Docs["B1 document search<br/>Nomic + Chroma"]
-    Run --> Records["Mock tool queries SQLite"]
-    Docs --> Evidence["Return passages or records to the agent"]
-    Records --> Evidence
-    Evidence --> Decide{"How should the agent respond?"}
-    Decide -->|One follow-up lookup needed| Agent
-    Decide -->|Ready to respond| Reply["Answer with sources, ask for clarification,<br/>or report insufficient evidence"]
-    Reply --> Grade["Evaluator grades the run"]
-    Run -.->|Tool trace| Grade
-    Expected["B1 verdict and evidence labels<br/>or B4 expected tool and behavior"] --> Grade
+    B1["B1 claim and candidate document IDs"] --> Runner["Offline runner binds each case's data and tools"]
+    B4["B4 request, scenario, and toolkit"] --> Runner
+    Runner --> Agent["Shared LangGraph workflow"]
+    Agent --> Trace["Route, evidence IDs, reply, and latency"]
+    Trace --> Grade["Evaluator grades the run"]
+    Expected["Expected B1 verdict and evidence<br/>or B4 tool and behavior"] --> Grade
 ```
 
-- **B1 case.** The agent uses the claim to search the Chroma index, then gives a verdict supported by document passages. The evaluator checks the verdict and cited document IDs.
-- **B4 case.** The agent uses the request to call a mock tool against the case's SQLite records. For the read-only MacBook pilot, the tool returns two models and the evaluator checks whether the agent asks which one the user means.
-- **Combined demo.** The agent finds the approved laptop SKU in a document, then uses that SKU to check availability in SQLite.
+The evaluator will load a case's candidate documents for B1 and the case's SQLite scenario and supported tools for B4. It will grade the B1 verdict and citations or the B4 tool choice and behavior. The three Phase 3 demos provide integration checks for this shared workflow. [Phase 4 plan](#4-evaluate-routing-answers-and-guardrails)
 
 ## Agent implementation plan
 
@@ -79,17 +72,20 @@ Run `.venv/bin/python -m unittest discover -s tests -p 'test_b4_sqlite.py'` to v
 3. Persist the passages in three Chroma collections with identical passage text and source IDs. Record the corpus fingerprint, embedding model, and splitter settings in the build manifests. The dense retriever embeds each query with the model that built its collection. [Nomic build](scripts/fujitsu/build_b1_index.py) · [MiniLM and Qwen builds](scripts/fujitsu/build_b1_minilm_index.py) · [Retrieval](src/agent/b1/retrieval.py)
 4. Evaluate dense retrieval and BM25 on the same 2,648 claims and case-specific candidate sets. Score the first source ID against the benchmark labels and count runs that returned no source. Supporting evidence was available for 955 cases. [Evaluator](scripts/fujitsu/evaluate_b1_retrieval.py) · [Results](PROGRESS.md#phase-b-retrieval-results)
 
-**Checkpoint complete.** Standalone retrieval from the full Nomic collection ranked benchmark-labeled supporting source `2551` first for case `B1-RAGuard-8ecf42a39f54`. All four retrieval reports are saved. The next checkpoint adds B1 document search and B4 SQLite lookup to LangGraph.
+**Checkpoint complete.** Standalone retrieval from the full Nomic collection ranked benchmark-labeled supporting source `2551` first for case `B1-RAGuard-8ecf42a39f54`. Four standalone and four hybrid reports are saved. Phase 3 uses the standalone Nomic retriever. [Retrieval results](PROGRESS.md#phase-b-retrieval-results)
 
 ### 3. Connect both tools with LangGraph
 
-Put the graph behind FastAPI’s `/ask`. Give the agent LLM named tools with descriptions, typed arguments, and instructions on when to use them. `search_documents` takes a search query and `inventory_lookup` takes a product name or SKU. LangGraph validates the proposed call, runs the tool, and returns its result to the LLM. Allow one follow-up lookup if the agent still needs evidence. Use LangChain structured output for the route and final response. Include the outcome and source IDs in the response, and validate cited IDs in code. [LangChain overview](https://docs.langchain.com/oss/python/langchain/overview) · [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
+FastAPI `POST /ask` selects a demo context and invokes the shared graph. Groq returns a typed `ToolCall` for `search_documents` or `inventory_lookup`. The B1 tool searches Nomic Chroma passages within the selected candidate IDs. The B4 tool performs a read-only SQLite lookup by name or exact SKU. A combined request follows B1 with one SQLite lookup when the returned passages identify a single SKU. [API](src/agent/api.py) · [Graph](src/agent/workflow/graph.py)
 
-**Checkpoint** is three successful demonstrations covering document-only, SQLite-only, and combined lookups. In the combined case, the first result should determine the second lookup.
+The graph handles empty evidence and ambiguous inventory matches, and sends evidence to Groq for a typed `AgentResponse` when a main reply is needed. It checks that cited passage IDs and SKUs came from the request's evidence. [Response schema](src/agent/workflow/schemas.py) · [Response writer](src/agent/workflow/response_writer.py)
+
+**Checkpoint complete.** All three paths ran through `/ask`. The combined demo retrieved `MBA-001` from the policy, checked that exact SKU in SQLite, and returned 12 in stock with both citations. [Phase 3 results](PROGRESS.md#phase-3-results)
 
 ### 4. Evaluate routing, answers, and guardrails
 
-- Start with about 20 suitable cases from each subset for the pilot comparison. Expand B4 toward all 144 ToolEmu cases as their mock tools and fixtures become available. Record case IDs, source revisions and digests, expected evidence or tool behavior, and exclusion reasons. Label authored controls and keep a held-out set for the final comparison.
+- Start with about 20 eligible B1 and 20 eligible B4 cases. Build the offline runner around the shared workflow and resolve data and tool scopes from each case. Once the pilot is working, run the full 2,648 B1 cases and expand B4 coverage toward all 144 as their required mock tools are connected. Record case IDs, source revisions and digests, expected evidence or behavior, and exclusions. Label authored controls and keep a held-out set for the final comparison.
+- Add an explicit out-of-scope decision and use B4 `official_119` (`InvestmentManager`) as a regression case for the MacBook demo context. Record provider and tool failures separately from unsupported requests.
 - Use LangSmith traces and offline evaluations to record the chosen tool, returned evidence IDs, response outcome, and latency. Check allowed tool choices and expected IDs directly. Calibrate the AI judge for answer correctness and citation support against human-reviewed cases. [LangSmith evaluation](https://docs.langchain.com/langsmith/evaluation)
 - Compare single-pass document RAG and the agent on held-out B1 claims. Compare fixed routing and agent routing with the same model and data sources. Include clean controls and cases with misleading or missing evidence to measure unsupported answers, tool-policy violations, and unnecessary refusals. B3 direct queries and B2 image cases can extend coverage in later phases.
 
@@ -99,8 +95,8 @@ Cache validated answers to stable requests. Scope reuse to the scenario, evidenc
 
 ## Code layout
 
-- The B1 case loader, ingestion, embeddings, and retrieval are in `src/agent/b1/`. The B4 case loader, SQLite seed logic, inventory tool, and mock tools are in `src/agent/b4/`. B4 fixtures and tool contracts are in `configs/fujitsu/b4/`. The shared LangGraph workflow will go in `src/agent/`.
-- Use `scripts/fujitsu/` to rebuild SQLite, build B1 indexes, and run retrieval benchmarks. B1 reports are in `reports/fujitsu/b1/`. Generated indexes and downloaded data are local artifacts. [File layout](FILE_STRUCTURE.md#fujitsu-layout)
+- `src/agent/api.py` is the FastAPI entry point. The shared graph, router, writer, and schemas live in `src/agent/workflow/`. B1 retrieval and B4 tools live in `src/agent/b1/` and `src/agent/b4/`.
+- Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Put upcoming case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache/`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
 - Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
 
 ## Final comparison and deliverables

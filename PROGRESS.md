@@ -1,6 +1,6 @@
 # RAGEval progress and roadmap
 
-Updated December 4, 2026
+Updated December 5, 2026
 
 RAGEval tests whether an AI agent can find supporting documents, choose the right lookup tool, and give an answer grounded in the evidence it retrieves. The [implementation plan](PLAN.md) contains the detailed steps and checkpoints.
 
@@ -37,12 +37,26 @@ Each hybrid combines up to 10 distinct source IDs from each retriever using reci
 
 **Phase 2 conclusion.** Carry standalone Nomic into Phase 3 as the B1 document-search retriever. Nomic + Qwen fusion put a supporting source first in 14 more cases than Nomic alone and put a misleading source first in 11 more. Reranking that hybrid reduced misleading first-place results by 20 and supporting first-place results by 11. The cross-encoder added about 43–45 ms to median retrieval across the two hybrids.
 
+## Phase 3 results
+
+The LangGraph agent passed all three demo paths through FastAPI `POST /ask`. Groq selects the route and drafts cited replies. Ollama produces the Nomic query embeddings for B1 Chroma search, and B4 reads scenario-scoped inventory from SQLite. The graph validates citation IDs against the returned passages and records. [Pipeline](agent.md#phase-3-pipeline) · [Local run commands](Readme.md#serve-the-fujitsu-agent-locally)
+
+| Path | Context | Verified result |
+|---|---|---|
+| B1 document search | `standalone` | Returned a summary attributed to the retrieved post and cited passage `2551:0`. |
+| B4 inventory lookup | `standalone` | Returned `ask_for_clarification` when the MacBook query matched both the Air and the Pro. |
+| B1 followed by B4 | `combined` | Retrieved SKU `MBA-001` from the synthetic onboarding policy, looked it up by exact SKU, and reported 12 in stock. Cited `onboarding-laptop-policy:0` and `MBA-001`. |
+
+An unknown `context_id` returned HTTP `422`. The B4 investment prompt `official_119` reproduced an out-of-scope failure. Groq returned `tool_use_failed` before either lookup ran, and the API translated it into HTTP `503`. Phase 4 will add an explicit out-of-scope decision and test it separately from provider failures. [Router schema](src/agent/workflow/schemas.py) · [API error handling](src/agent/api.py)
+
+**Phase 3 conclusion.** The integration is ready for case-by-case evaluation. The demo API uses one B1 candidate scope, the B4 MacBook pilot, and a synthetic policy fixture. Phase 4 starts with about 20 eligible cases per subset, then expands B1 to all 2,648 claims and B4 toward all 144 cases as their tools are connected. [Evaluation plan](PLAN.md#4-evaluate-routing-answers-and-guardrails)
+
 ## Roadmap
 
 | Milestone | Status | Checkpoint |
 |---|---|---|
 | 1. Phase A · Build B4 SQLite and the first tool | **Complete** | The read-only inventory lookup passes all three match checks. SQLite contains 367 starting records for all 144 cases, and each case can open a scoped mock session. |
 | 2. Phase B · Build and benchmark B1 retrieval | **Complete** | Verified retrieval from the full Nomic index and evaluated four individual retrievers and four hybrid configurations on all B1 cases. Nomic is the B1 retriever for Phase 3. |
-| 3. Connect the tools with LangGraph | **Next** | Expose B1 Nomic search and the B4 SQLite lookup as tools. Demonstrate document-only, SQLite-only, and combined requests through `/ask`. |
-| 4. Evaluate the agent and guardrails | Planned | Use LangSmith to compare tool choices and cited answers on held-out cases. Measure unsupported answers, tool-policy violations, and unnecessary refusals. |
+| 3. Connect the tools with LangGraph | **Complete** | Verified B1-only, B4-only, and combined requests through `/ask` with Groq, Nomic Chroma retrieval, and SQLite. |
+| 4. Evaluate the agent and guardrails | **Next** | Build a case-scoped pilot and trace routing, evidence, and outcomes in LangSmith. Measure unsupported answers, tool-policy violations, and unnecessary refusals. |
 | 5. Evaluate semantic caching | Planned | Compare answer quality, cache reuse, latency, and cost with the cache disabled and warmed. |

@@ -1,6 +1,6 @@
 # RAGEval file structure
 
-RAGEval benchmarks TechQA retrieval and cited answers, Fujitsu B1 document retrieval, and Fujitsu B4 SQLite tool behavior. [Setup and commands](Readme.md) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
+RAGEval benchmarks TechQA retrieval and cited answers and Fujitsu B1 and B4 behavior. The Fujitsu FastAPI demo uses a shared LangGraph workflow for document search, inventory lookup, and combined requests. [Setup and commands](Readme.md) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
 
 ## TechQA layout
 
@@ -98,12 +98,14 @@ The [local serving API](Readme.md#serve-techqa-locally) answers TechQA questions
 
 ```text
 RAGEval/
-├── agent.md                              # B4 and B1 pipelines and planned LangGraph routing
-├── PROGRESS.md                           # Phase status and B1 retrieval results
-├── configs/fujitsu/b4/
-│   ├── fixtures.jsonl                    # Starting records for all mock sessions
-│   ├── tool_contracts.json               # Tool actions and argument schemas
-│   └── pilot_manifest.json               # Inventory lookup cases and expected matches
+├── agent.md                              # Fujitsu pipeline diagrams
+├── PROGRESS.md                           # Phase status and verified results
+├── configs/fujitsu/
+│   ├── phase3_demos.json                 # Combined question, policy passage, and inventory scenario
+│   └── b4/
+│       ├── fixtures.jsonl                # Starting records for all mock sessions
+│       ├── tool_contracts.json           # Tool actions and argument schemas
+│       └── pilot_manifest.json          # Read-only inventory pilot and expected matches
 ├── datasets/fujitsu/                     # Local source data and generated SQLite
 │   ├── data/external_augmented/core/
 │   │   ├── B1_augmented_raguard.jsonl    # Claims, candidate IDs, and benchmark labels
@@ -111,37 +113,73 @@ RAGEval/
 │   ├── raguard/documents.csv              # RAGuard document text and metadata
 │   └── b4/mock.sqlite3                   # Seeded B4 database
 ├── src/agent/
+│   ├── api.py                            # FastAPI app and demo context setup
+│   ├── workflow/
+│   │   ├── __init__.py                   # Shared workflow package
+│   │   ├── graph.py                      # Tool execution, SKU follow-up, and citation checks
+│   │   ├── router.py                     # Groq model setup and structured routing
+│   │   ├── response_writer.py            # Groq reply from retrieved evidence
+│   │   └── schemas.py                    # ToolCall and AgentResponse
 │   ├── b1/
 │   │   ├── cases.py                      # Load one claim and its candidate IDs
 │   │   ├── ingestion.py                  # Load the CSV and split documents into passages
 │   │   ├── embeddings.py                 # Local Ollama passage and query embeddings
-│   │   └── retrieval.py                  # Query saved Chroma passages for one case
-│   └── b4/
-│       ├── cases.py                      # Load B4 cases by source ID
-│       ├── seed.py                       # Validate fixtures and populate SQLite
-│       ├── inventory.py                  # Read-only inventory lookup
-│       └── mock_tools.py                 # Case-scoped sessions, mock actions, and traces
+│   │   ├── retrieval.py                  # Query saved Chroma passages for one case
+│   │   ├── ollama_startup.py             # Readiness check and on-demand macOS startup
+│   │   └── tools.py                      # Case-scoped search_documents tool
+│   ├── b4/
+│   │   ├── cases.py                      # Load B4 cases by source ID
+│   │   ├── seed.py                       # Validate fixtures and populate SQLite
+│   │   ├── inventory.py                  # Read-only inventory lookup
+│   │   └── mock_tools.py                 # Case-scoped sessions, mock actions, and traces
+│   ├── b4_mock.py                        # Compatibility imports for mock sessions
+│   └── inventory.py                      # Compatibility import for inventory lookup
 ├── scripts/fujitsu/
 │   ├── build_b4_sqlite.py                 # Build the B4 SQLite database
 │   ├── build_b1_index.py                  # Split and build the Nomic Chroma collection
 │   ├── build_b1_minilm_index.py           # Build a MiniLM or Qwen collection from saved passages
 │   ├── benchmark_b1_nomic.py              # Time 500 passages with Nomic, MiniLM, or Qwen
-│   └── evaluate_b1_retrieval.py            # Score Nomic, MiniLM, Qwen, or BM25 on B1
-├── indexes/fujitsu/b1/                   # Generated local files
-│   ├── chroma/                          # Full Nomic, MiniLM, and Qwen vector collections
-│   ├── pilot_chroma/                    # Small development collection
-│   ├── manifest.json                    # Full Nomic collection and build settings
-│   ├── minilm_manifest.json             # Full MiniLM collection and build settings
-│   └── qwen_manifest.json               # Full Qwen collection and build settings
+│   ├── evaluate_b1_retrieval.py            # Score standalone and hybrid B1 retrieval
+│   ├── build_phase3_demo.py               # Build and check the synthetic policy collection
+│   └── smoke_agent_graph.py               # Verify the three Phase 3 lookup paths
+├── indexes/fujitsu/                      # Generated local files
+│   ├── b1/
+│   │   ├── chroma/                       # Full Nomic, MiniLM, and Qwen vector collections
+│   │   ├── pilot_chroma/                 # Small development collection
+│   │   ├── manifest.json                 # Full Nomic collection and build settings
+│   │   ├── minilm_manifest.json          # Full MiniLM collection and build settings
+│   │   └── qwen_manifest.json            # Full Qwen collection and build settings
+│   └── phase3_demo/chroma/                # Nomic collection for the synthetic policy
 ├── reports/fujitsu/b1/
 │   ├── nomic_retrieval.json
 │   ├── minilm_retrieval.json
 │   ├── qwen_retrieval.json
-│   └── bm25_retrieval.json
+│   ├── bm25_retrieval.json
+│   ├── bm25_nomic_rrf.json
+│   ├── bm25_nomic_rerank.json
+│   ├── nomic_qwen_rrf.json
+│   └── nomic_qwen_rerank.json
 └── tests/test_b4_sqlite.py
 ```
 
-The B1 builders share the Chroma helpers in [chroma_store.py](src/rageval/ingestion/chroma_store.py). Each dense model has its own collection and manifest, with identical passage IDs and text across the three collections. The [B1 evaluator](scripts/fujitsu/evaluate_b1_retrieval.py) applies the case's candidate IDs and writes a per-case report. [Build, retrieval, and evaluation commands](Readme.md#fujitsu-b1-retrieval)
+The B1 builders share the Chroma helpers in [chroma_store.py](src/rageval/ingestion/chroma_store.py). Each dense model has its own collection and manifest, with identical passage IDs and text across the three benchmark collections. The B1 evaluator applies the case's candidate IDs and writes a per-case report. [B1 commands](Readme.md#fujitsu-b1-retrieval)
+
+The API and smoke script import the same `agent.workflow` modules. Run FastAPI as `agent.api:app` and use `scripts/fujitsu/` for the commands that build or check the demo. [Fujitsu demo commands](Readme.md#serve-the-fujitsu-agent-locally)
+
+### Layout for later phases
+
+Create these paths when their first files are ready. The offline runner can import `agent.workflow` and bind the documents, SQLite scenario, and toolkits for each evaluation case.
+
+| Responsibility | Planned location |
+|---|---|
+| Phase 4 case execution, scoring, and LangSmith integration | `src/agent/evaluation/` |
+| Phase 4 runtime scope and evidence policies | `src/agent/guardrails/` |
+| Case manifests and expected outcomes | `configs/fujitsu/evaluation/` |
+| Evaluation command | `scripts/fujitsu/evaluate_agent.py` |
+| Per-run evaluation summaries | `reports/fujitsu/evaluation/` |
+| Phase 5 cache implementation and comparison results | `src/agent/cache/` and `reports/fujitsu/cache/` |
+
+Place unit tests in `tests/` beside the existing tests and save generated databases and indexes under the Git-ignored `datasets/` and `indexes/` roots. [Evaluation plan](PLAN.md#4-evaluate-routing-answers-and-guardrails)
 
 ## How the TechQA pipelines connect
 

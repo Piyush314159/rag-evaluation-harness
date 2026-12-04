@@ -10,7 +10,7 @@ def make_inventory_lookup(database_path: Path, scenario_id: str) -> BaseTool:
     database_uri = database_path.resolve().as_uri() + "?mode=ro"
 
     @tool
-    def inventory_lookup(
+    def inventory_lookup(                                   #this is for b4 data source
         query: str, by: Literal["name", "sku"] = "name"
     ) -> list[dict[str, str | int]]:
         """Look up inventory by partial product name or exact SKU."""

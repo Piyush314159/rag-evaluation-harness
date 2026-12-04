@@ -30,48 +30,59 @@ flowchart TB
     end
 ```
 
-**Phase A checkpoint.** All 144 cases load their own mock records, and the direct tool checks pass. Running a case through the LLM and grading its response are the next B4 milestones.
+**Phase A checkpoint.** All 144 cases load their own mock records, and the direct tool checks pass. Phase 3 uses the read-only MacBook tool to verify routing and clarification through the agent.
 
 ## Phase B · B1 document retrieval
 
 ```mermaid
 flowchart TB
-    subgraph Build["Build the indexes"]
-        CSV["RAGuard documents.csv<br/>16,328 documents with text"]
-        CSV --> Split["Split into 29,881 passages<br/>224-token target, 32-token overlap"]
-        Split --> Nomic[("Nomic v1.5 · 768D<br/>Main Chroma collection")]
-        Nomic -->|Reuse passage text and IDs| MiniLM[("MiniLM L6 v2 · 384D<br/>Chroma collection")]
-        Nomic -->|Reuse passage text and IDs| Qwen[("Qwen3 Embedding 0.6B · 1024D<br/>Chroma collection")]
+    subgraph Build["Build the indexes once"]
+        A["RAGuard CSV · 16,328 documents with text"]
+        A --> B["29,881 passages<br/>224-token target · 32-token overlap"]
+        B --> C[("Nomic Chroma collection · 768D")]
+        C -->|Reuse the same passage text and IDs| D[("MiniLM · 384D and Qwen · 1024D<br/>Separate Chroma collections")]
     end
 
-    subgraph Search["Retrieve and score"]
-        B1["Fujitsu B1 JSONL<br/>2,648 claims"]
-        B1 --> Scope["Use the claim as the query<br/>Limit search to its candidate document IDs"]
-        Scope --> Dense["Dense search<br/>Embed the claim with the collection's model"]
-        Scope --> BM25["BM25 keyword search"]
-        Dense --> Results["Ranked passages with source IDs"]
-        BM25 --> Results
-        Results --> Score["Score the first source<br/>Supporting, misleading, unrelated, or no result"]
-        B1 -.->|Benchmark labels| Score
+    subgraph Evaluate["Retrieve and score each case"]
+        E["B1 JSONL · 2,648 claims"] --> F["Search within the case's candidate document IDs"]
+        F --> G["Individual runs<br/>Nomic, MiniLM, Qwen, BM25"]
+        F --> H["Hybrid runs<br/>BM25 + Nomic or Nomic + Qwen"]
+        H --> I["Fuse each pair by source ID using RRF"]
+        I --> J["Optional MiniLM cross-encoder<br/>Rerank the top five fused sources"]
+        G --> K["Ranked source IDs"]
+        I -->|Fusion-only runs| K
+        J --> K
+        K --> L["Score supporting-at-1, misleading-at-1,<br/>empty results, and retrieval time"]
+        E -.->|Benchmark labels| L
     end
 
-    Nomic --> Dense
-    MiniLM --> Dense
-    Qwen --> Dense
-    Nomic -->|Stored passage text| BM25
+    C --> F
+    D --> F
 ```
 
-**Phase B checkpoint.** The full Nomic index returned a known benchmark source in a fresh process. All four retrieval methods were evaluated on the same 2,648 cases. [Results](PROGRESS.md#phase-b-retrieval-results) · [Build and evaluation commands](Readme.md#fujitsu-b1-retrieval)
+**Phase B checkpoint.** The full Nomic index returned a known benchmark source in a fresh process. Four standalone and four hybrid configurations were evaluated on the same 2,648 cases. [Results](PROGRESS.md#phase-b-retrieval-results) · [Build and evaluation commands](Readme.md#fujitsu-b1-retrieval)
 
-## Next phase · Connect B1 and B4 through LangGraph
+## Phase 3 pipeline
 
 ```mermaid
-flowchart LR
-    Request["User request"] --> Agent["LangGraph agent<br/>Selects one or both tools"]
-    Agent --> B1["B1 document search<br/>Nomic + Chroma"]
-    Agent --> B4["B4 record lookup<br/>Case-scoped SQLite"]
-    B1 --> Response["Use the returned evidence<br/>Answer, clarify, or report insufficient evidence"]
-    B4 --> Response
+flowchart TB
+    Request["POST /ask<br/>Question and context ID"] --> Scope["FastAPI selects the demo context"]
+    Scope --> Route["LangGraph route<br/>Groq returns a typed ToolCall"]
+    Route -->|Document search| B1["B1 passages<br/>Nomic embeddings from Ollama and Chroma"]
+    Route -->|Direct inventory lookup| B4["B4 records<br/>Read-only SQLite by name or SKU"]
+    B1 --> FollowUp{"Inventory follow-up?"}
+    FollowUp -->|No| Finalize["Finalize using returned evidence"]
+    FollowUp -->|Yes| SKU{"One SKU in the policy passage?"}
+    SKU -->|Yes| Exact["Exact SKU lookup in SQLite<br/>Keep the passage and matching record"]
+    SKU -->|Missing or ambiguous| Finalize
+    Exact --> Finalize
+    B4 --> Finalize
+    Finalize -->|Evidence to assess| Draft["Groq drafts a typed AgentResponse"]
+    Draft --> CitationCheck["Check citation IDs against evidence"]
+    CitationCheck --> Reply["Answer, clarification, or insufficient evidence"]
+    Finalize -->|Missing evidence or multiple name matches| Reply
 ```
 
-The planned checks cover document-only, SQLite-only, and combined requests. In the combined check, the agent finds an approved laptop SKU in a document and uses it to check availability in SQLite. [Implementation plan](PLAN.md#3-connect-both-tools-with-langgraph)
+**Phase 3 checkpoint.** B1-only, B4-only, and combined requests passed through `/ask`. The combined path found SKU `MBA-001` in the synthetic onboarding policy, retrieved 12 units from SQLite, and cited both the passage and inventory record. [Verified results](PROGRESS.md#phase-3-results) · [Run the local demo](Readme.md#serve-the-fujitsu-agent-locally)
+
+The workflow code lives in [`src/agent/workflow/`](src/agent/workflow), and [`agent.api:app`](src/agent/api.py) selects the data scope. `standalone` opens one B1 candidate set and the B4 MacBook scenario. `combined` opens the policy collection and the same inventory scenario. Phase 4 will reuse the workflow with the scope of each benchmark case. [File layout](FILE_STRUCTURE.md#fujitsu-layout)
