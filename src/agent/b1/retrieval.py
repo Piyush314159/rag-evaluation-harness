@@ -6,20 +6,77 @@ from langchain_core.documents import Document
 from agent.b1.cases import B1_PATH, PROJECT_ROOT, load_b1_case
 from agent.b1.embeddings import embed_nomic_query
 from rageval.ingestion.chroma_store import open_store
+from rageval.retrieval.bm25 import BM25
 
 
-def search_b1_case(collection, case: Document, *, embed_query=embed_nomic_query):
+def search_b1_case(
+    collection, case: Document, *, embed_query=embed_nomic_query, n_results=3
+):
     candidate_ids = [
-        str(document_id)
-        for document_id in case.metadata["candidate_document_ids"]
+        str(doc_id) for doc_id in case.metadata["candidate_document_ids"]
     ]
+    where = {"document_id": {"$in": candidate_ids}}
+
+    if n_results is None:
+        passage_ids = collection.get(where=where, include=[])["ids"]
+        n_results = max(1, len(passage_ids))
 
     return collection.query(
         query_embeddings=[embed_query(case.page_content)],
-        where={"document_id": {"$in": candidate_ids}},
-        n_results=3,
+        where=where,
+        n_results=n_results,
         include=["documents", "metadatas"],
     )
+
+
+def rank_dense_sources(
+    collection, case: Document, *, embed_query=embed_nomic_query
+) -> dict[str, Document]:
+    results = search_b1_case(
+        collection, case, embed_query=embed_query, n_results=None
+    )
+
+    ranked = {}
+    for metadata, text in zip(
+        results["metadatas"][0], results["documents"][0], strict=True
+    ):
+        source_id = metadata["document_id"]
+        if source_id not in ranked:
+            ranked[source_id] = Document(page_content=text, metadata=metadata)
+        if len(ranked) == 10:
+            break
+
+    return ranked
+
+def rank_bm25_sources(collection, case: Document) -> dict[str, Document]:
+    candidate_ids = [
+        str(doc_id) for doc_id in case.metadata["candidate_document_ids"]
+    ]
+    result = collection.get(
+        where={"document_id": {"$in": candidate_ids}},
+        include=["documents", "metadatas"],
+    )
+    if not result["ids"]:
+        return {}
+
+    passages = {
+        passage_id: Document(page_content=text, metadata=metadata)
+        for passage_id, text, metadata in zip(
+            result["ids"], result["documents"], result["metadatas"], strict=True
+        )
+    }
+    source_by_passage = {
+        passage_id: passage.metadata["document_id"]
+        for passage_id, passage in passages.items()
+    }
+
+    index = BM25((passage_id, doc.page_content) for passage_id, doc in passages.items())
+    hits = index.search_grouped_passages(case.page_content, source_by_passage, k=10)
+
+    return {
+        source_by_passage[hit.filename]: passages[hit.filename]
+        for hit in hits
+    }
 
 
 def main() -> None:
