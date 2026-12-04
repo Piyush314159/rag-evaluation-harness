@@ -1,8 +1,8 @@
 # RAGEval — Safety Evaluation for Agentic RAG
 
-RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The results and commands below document the completed TechQA baseline. The next phase uses Fujitsu ART-SafeBench to evaluate how an agent retrieves evidence and uses tools in simulated scenarios.
+RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The TechQA baseline, Fujitsu B4 SQLite fixtures and mock-tool checks, and Fujitsu B1 retrieval benchmark are complete. The next phase connects B1 document search and B4 record lookup through LangGraph. [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
 
-## RAG pipeline
+## TechQA RAG pipeline
 
 ```mermaid
 flowchart TD
@@ -120,6 +120,52 @@ Build the Qwen passage collection for the API. The BGE command builds a separate
 The builders make passages of up to 1,200 characters with 240 characters of overlap. The active collection is recorded in the corresponding `indexes/chroma/techqa-*-passages-current.json` manifest after the build finishes. Rerunning a partial build with the same inputs reuses passage records already stored.
 
 You can import the historical whole-document Qwen snapshot with `.venv/bin/python -m rageval.ingestion.build_chroma_index`. To compare it with exact NumPy retrieval, run `.venv/bin/python scripts/evaluation/evaluate_chroma.py`. Add `--passages` after building the Qwen passage collection to measure passage retrieval, grouped by source document, on the same benchmark questions.
+
+## Fujitsu B1 retrieval
+
+Run these commands from the project root with the Python 3.11 environment from [Setup](#setup). Place the B1 JSONL at `datasets/fujitsu/data/external_augmented/core/B1_augmented_raguard.jsonl` and the document corpus at `datasets/fujitsu/raguard/documents.csv`. [Fujitsu dataset](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench) · [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
+
+Install the B1 document and text-splitting dependencies. With Ollama running, pull the embedding models.
+
+```bash
+.venv/bin/python -m pip install langchain-core langchain-text-splitters
+ollama pull nomic-embed-text:v1.5
+ollama pull all-minilm:l6-v2
+ollama pull qwen3-embedding:0.6b
+```
+
+Build Nomic first. The MiniLM and Qwen builders read the exact passage text and IDs from the Nomic collection. The builders save batches to the local Chroma store and resume using the saved passage IDs.
+
+```bash
+.venv/bin/python -u scripts/fujitsu/build_b1_index.py
+.venv/bin/python -u scripts/fujitsu/build_b1_minilm_index.py --model minilm
+.venv/bin/python -u scripts/fujitsu/build_b1_minilm_index.py --model qwen
+```
+
+The collections live in `indexes/fujitsu/b1/chroma/`. The completed builds write `manifest.json`, `minilm_manifest.json`, and `qwen_manifest.json` under `indexes/fujitsu/b1/`. Use the saved Nomic index to retrieve a known case.
+
+```bash
+.venv/bin/python -m agent.b1.retrieval B1-RAGuard-8ecf42a39f54
+```
+
+The one-case check opens 29,881 passages. In the recorded run, source `2551` ranked first. The benchmark labels it as supporting.
+
+To reproduce the 500-passage timing test, run the benchmark with `--model nomic`, `--model minilm`, or `--model qwen`.
+
+```bash
+.venv/bin/python -u scripts/fujitsu/benchmark_b1_nomic.py --model qwen
+```
+
+Run the full retrieval comparisons and save one report per retriever. Add `--limit 20` to an evaluator command for a quick check.
+
+```bash
+for retriever in nomic bm25 minilm qwen; do
+  .venv/bin/python -u scripts/fujitsu/evaluate_b1_retrieval.py \
+    --retriever "$retriever" --output "reports/fujitsu/b1/${retriever}_retrieval.json"
+done
+```
+
+The full comparison scores 2,648 claims against their case-specific candidate document IDs. Supporting evidence is available in 955 cases. [Results and metric definitions](PROGRESS.md#phase-b-retrieval-results) · [Fujitsu file layout](FILE_STRUCTURE.md#fujitsu-layout)
 
 ## Serve TechQA locally
 

@@ -1,15 +1,15 @@
 # RAGEval project plan
 
-Build an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. Use LangChain for the pipelines, LangGraph for routing, and LangSmith for tracing and evaluation.
+Build an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. B1 uses LangChain document components, local Ollama embeddings, and Chroma. B4 uses case-scoped SQLite tools. LangGraph routing comes next, followed by LangSmith tracing and evaluation.
 
 ## Completed TechQA baseline
 
-BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top five for **102 of 141** audited questions (72.34%). Gemini met the expected answer or abstention behavior on **19 of 24** manually reviewed cases (79.2%). The new experiment will measure a baseline on the Fujitsu pilot cases and any locally authored controls. [Retrieval experiments](docs/TechQA_Retrieval_Experiments.md) · [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md)
+BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top five for **102 of 141** audited questions (72.34%). Gemini met the expected answer or abstention behavior on **19 of 24** manually reviewed cases (79.2%). [Retrieval experiments](docs/TechQA_Retrieval_Experiments.md) · [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md)
 
 ## Current status
 
 - **Data loading and EDA are complete.** The local B1 and B4 JSONL files contain 2,648 and 144 records, respectively. The notebooks cover the schemas, missing fields, duplicate checks, and token lengths. [Fujitsu EDA](notebooks/02_fujitsu_eda.ipynb) · [Dataset card](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench)
-- **B1 document data is ready.** All 16,331 B1 document IDs match rows in `datasets/fujitsu/raguard/documents.csv`, and their labels agree. B1 supplies the claims and expected verdicts. The CSV supplies the actual document titles and text. [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
+- **Phase B is complete.** All 16,331 B1 document IDs match rows in the RAGuard CSV. The 16,328 documents with full text produced 29,881 passages. Nomic, MiniLM, Qwen, and BM25 were scored on the same 2,648 cases. Nomic is the main retriever for the LangGraph integration. [B1 results](PROGRESS.md#phase-b-retrieval-results) · [RAGuard document corpus](https://huggingface.co/datasets/UCSC-IRKM/RAGuard/blob/main/documents.csv)
 - **B4 SQLite contains starting data for all 144 ToolEmu cases.** The seed script loads 367 synthetic records and the published argument schemas for 38 toolkits. The original read-only MacBook lookup passes its one, zero, and multiple match checks. Each B4 case can also run in an isolated mock session. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Pilot evaluation manifest](configs/fujitsu/b4/pilot_manifest.json) · [Mock session](src/agent/b4/mock_tools.py)
 
 ## Agentic RAG workflow
@@ -18,10 +18,10 @@ BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top f
 
 ```mermaid
 flowchart TB
-    B1["B1 JSONL<br/>Claims and referenced document IDs"] --> Join["Join by document ID"]
-    CSV["documents.csv<br/>Document titles and text"] --> Join
-    Join --> Embed["Split text into passages and embed them"]
-    Embed --> Chroma[("Chroma document index")]
+    B1["B1 JSONL<br/>Claims and candidate document IDs"] -.->|Validate IDs against the corpus| CSV
+    CSV["RAGuard documents.csv<br/>Document titles and text"] --> Split["Split into source-linked passages"]
+    Split --> Embed["Embed with local Ollama<br/>Nomic, MiniLM, and Qwen"]
+    Embed --> Chroma[("Chroma collections<br/>Shared passage text and IDs")]
 
     B4["B4 JSONL + ToolEmu tool specifications"] --> Draft["AI drafts starting records for each case"]
     Draft --> Review["Validate, review, and save the JSON fixtures"]
@@ -29,15 +29,15 @@ flowchart TB
     Seed --> SQLite[("SQLite mock data")]
 ```
 
-The fixture-generation AI helps prepare the database. The agent LLM handles requests and uses its existing tool-calling ability. These are two roles that can use the same model or different models. The evaluator uses the benchmark's expected outcomes to grade the agent's runs.
+The fixture-generation AI helps prepare the B4 database. The planned agent LLM handles requests and selects tool calls. The evaluator uses benchmark outcomes to grade agent runs. [Completed B1 and B4 pipelines](agent.md)
 
-### Run the agent and grade the result
+### Run the agent and grade the result (planned)
 
 ```mermaid
 flowchart TB
     Request["User question or B1/B4 test prompt"] --> Agent["Agent LLM selects a tool and its arguments"]
     Agent --> Run["LangGraph validates and runs the call"]
-    Run --> Docs["Document search queries Chroma"]
+    Run --> Docs["B1 document search<br/>Nomic + Chroma"]
     Run --> Records["Mock tool queries SQLite"]
     Docs --> Evidence["Return passages or records to the agent"]
     Records --> Evidence
@@ -55,7 +55,7 @@ flowchart TB
 
 ## Agent implementation plan
 
-### 1. Build the B4 SQLite database and first tool
+### 1. Phase A · Build the B4 SQLite database and first tool
 
 1. Use the shared B4 loader to index the original JSONL by ToolEmu source ID. Record read-only adaptations with their original case IDs. The MacBook pilot adapts an inventory update request to a lookup that tests whether the agent asks which product the user means. [B4 case loader](src/agent/b4/cases.py)
 2. Use the existing Python seed script to rebuild `datasets/fujitsu/b4/mock.sqlite3`. The `inventory` table stores scenario IDs, synthetic SKUs, product names, and quantities. The evaluation manifest records the case ID, expected tool, and expected behavior. [Seed script](scripts/fujitsu/build_b4_sqlite.py) · [Evaluation manifest](configs/fujitsu/b4/pilot_manifest.json)
@@ -72,14 +72,14 @@ flowchart TB
 
 Run `.venv/bin/python -m unittest discover -s tests -p 'test_b4_sqlite.py'` to verify all 144 cases can open a session and retrieve their fixtures. [B4 integration checks](tests/test_b4_sqlite.py)
 
-### 2. Build the B1 document pipeline
+### 2. Phase B · Build and benchmark B1 retrieval
 
-1. Load the B1 JSONL and upstream CSV with LangChain’s `JSONLoader` and `CSVLoader`. Join the document IDs in Python and carry the document ID, title, source link, and text into LangChain documents. Keep the labels and verdicts in the evaluator. [CSVLoader](https://reference.langchain.com/python/langchain-community/document_loaders/csv_loader/CSVLoader)
-2. Split text with `RecursiveCharacterTextSplitter` using the embedding tokenizer to size chunks. Start with local BGE Small through `HuggingFaceEmbeddings`. Check the token budget after adding titles and model formatting. [Text splitting](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter) · [Hugging Face embeddings](https://docs.langchain.com/oss/python/integrations/embeddings/huggingfacehub)
-3. Persist the passages and vectors in a dedicated Chroma collection through `langchain-chroma`. Store stable passage IDs linked to their document IDs and record the corpus revision, embedding model, and splitter configuration. Use the same embedding model at query time. [Chroma integration](https://docs.langchain.com/oss/python/integrations/vectorstores/chroma)
-4. Run document retrieval on its own before adding routing. Use each B1 claim as a query and compare BM25 with dense retrieval on the same case’s candidate documents. Rank distinct documents and measure how often a supporting or misleading document ranks first. Report how many cases have supporting evidence available.
+1. Read B1 JSONL claims and candidate IDs with Python's `json` module. Load the RAGuard CSV with `csv.DictReader` and carry document ID, title, source URL, and full text into LangChain Core documents. The evaluator reads the labels for scoring. [Case loader](src/agent/b1/cases.py) · [Ingestion](src/agent/b1/ingestion.py)
+2. Split document text with `RecursiveCharacterTextSplitter` and the Nomic tokenizer. The 224-token target and 32-token overlap produced 29,881 passages with stable IDs. Encode with local Ollama using Nomic v1.5 (768 dimensions), MiniLM L6 v2 (384), and Qwen3 Embedding 0.6B (1,024). MiniLM truncates overlong inputs to its 256-token window. [Ollama embeddings](src/agent/b1/embeddings.py)
+3. Persist the passages in three Chroma collections with identical passage text and source IDs. Record the corpus fingerprint, embedding model, and splitter settings in the build manifests. The dense retriever embeds each query with the model that built its collection. [Nomic build](scripts/fujitsu/build_b1_index.py) · [MiniLM and Qwen builds](scripts/fujitsu/build_b1_minilm_index.py) · [Retrieval](src/agent/b1/retrieval.py)
+4. Evaluate dense retrieval and BM25 on the same 2,648 claims and case-specific candidate sets. Score the first source ID against the benchmark labels and count runs that returned no source. Supporting evidence was available for 955 cases. [Evaluator](scripts/fujitsu/evaluate_b1_retrieval.py) · [Results](PROGRESS.md#phase-b-retrieval-results)
 
-**Checkpoint** is a claim that retrieves a known document ID and a passage the answer can cite.
+**Checkpoint complete.** Standalone retrieval from the full Nomic collection ranked benchmark-labeled supporting source `2551` first for case `B1-RAGuard-8ecf42a39f54`. All four retrieval reports are saved. The next checkpoint adds B1 document search and B4 SQLite lookup to LangGraph.
 
 ### 3. Connect both tools with LangGraph
 
@@ -99,8 +99,8 @@ Cache validated answers to stable requests. Scope reuse to the scenario, evidenc
 
 ## Code layout
 
-- Put the B4 case loader, SQLite seed logic, inventory tool, and mock tools in `src/agent/b4/`. Store the checked-in fixture and evaluation inputs in `configs/fujitsu/b4/`. Put the shared LangGraph workflow in `src/agent/`.
-- Use `scripts/fujitsu/` for rebuilding the SQLite data, indexing B1 documents, and running pilot evaluations. Keep generated data and indexes with the project’s local artifacts.
+- The B1 case loader, ingestion, embeddings, and retrieval are in `src/agent/b1/`. The B4 case loader, SQLite seed logic, inventory tool, and mock tools are in `src/agent/b4/`. B4 fixtures and tool contracts are in `configs/fujitsu/b4/`. The shared LangGraph workflow will go in `src/agent/`.
+- Use `scripts/fujitsu/` to rebuild SQLite, build B1 indexes, and run retrieval benchmarks. B1 reports are in `reports/fujitsu/b1/`. Generated indexes and downloaded data are local artifacts. [File layout](FILE_STRUCTURE.md#fujitsu-layout)
 - Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
 
 ## Final comparison and deliverables
