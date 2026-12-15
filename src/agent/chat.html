@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAGEval · Case chat</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f3ed;
+      --panel: #fffdfa;
+      --ink: #28251f;
+      --muted: #656055;
+      --line: #e2dbcf;
+      --accent: #874532;
+      --accent-strong: #652e20;
+      --accent-soft: #f2e3da;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .chat { height: 100dvh; display: flex; flex-direction: column; background: var(--panel); }
+    .chat-header { display: flex; justify-content: space-between; align-items: center;
+      padding: .85rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+    .brand { margin: 0; font: 700 1.55rem Georgia, serif; letter-spacing: -.04em; }
+    #new-chat { color: var(--accent-strong); background: var(--panel); border: 1px solid #d9bcb0;
+      border-radius: 2rem; font-weight: 600; padding: .65rem 1rem; min-height: 44px; }
+    #new-chat:hover { background: var(--accent-soft); }
+    .thread { overflow-y: auto; flex: 1; }
+    details { margin-top: .65rem; overflow-wrap: anywhere; }
+    summary { cursor: pointer; color: var(--accent-strong); font-size: .9rem; }
+    details .message-body { margin-top: .5rem; font-size: .9rem; }
+    .content { width: min(100%, 48rem); margin: 0 auto; padding: clamp(1rem, 4vw, 2rem); flex: 1; }
+    .welcome { margin: clamp(2rem, 11vh, 8rem) 0 2rem; }
+    .welcome h2 {
+      font: 500 clamp(2.15rem, 5vw, 3.65rem)/1.05 Georgia, serif;
+      letter-spacing: -.045em; margin: 0 0 1.4rem;
+    }
+    .welcome p { color: var(--muted); line-height: 1.6; max-width: 28rem; }
+    .memory { display: flex; align-items: center; gap: .65rem; font-size: .83rem; color: var(--muted); }
+    .memory label { font-weight: 600; }
+    progress { flex: 1; min-width: 0; height: .55rem; accent-color: var(--accent); }
+    #memory-help { font-size: .8rem; color: var(--muted); margin: .3rem 0 .8rem; }
+    .file-notice { width: min(100%, 40rem); margin: clamp(2rem, 12vh, 8rem) auto; padding: 0 1.25rem; }
+    .file-notice h1 { font: 500 clamp(2rem, 5vw, 3rem)/1.05 Georgia, serif; margin: 0 0 1rem; }
+    .file-notice p { line-height: 1.55; }
+    .file-notice a { display: inline-block; margin-top: .35rem; text-decoration: none; }
+    .messages { display: grid; gap: 1.3rem; }
+    .message { min-width: 0; max-width: 100%; }
+    .question { justify-self: end; max-width: 85%; }
+    .message-label { color: var(--muted); font-size: .82rem; font-weight: 650; margin: 0 0 .4rem; }
+    .message-body { margin: 0; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .question .message-body { background: var(--accent-soft); border-radius: .8rem; padding: .65rem .85rem; }
+    .citations { margin: .75rem 0 0; padding: 0; list-style: none; display: flex; gap: .4rem; flex-wrap: wrap; }
+    .citations li {
+      border: 1px solid var(--line); background: var(--page); border-radius: .4rem;
+      padding: .22rem .45rem; font: .8rem ui-monospace, monospace; overflow-wrap: anywhere;
+    }
+    .compose { position: sticky; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); }
+    .compose-inner { width: min(100%, 48rem); margin: 0 auto; padding: .8rem clamp(1rem, 4vw, 2rem) 1rem; }
+    .entry { display: flex; align-items: end; gap: .6rem; }
+    textarea {
+      flex: 1; min-width: 0; min-height: 3rem; max-height: 12rem; resize: vertical; padding: .75rem;
+      border: 1px solid #bcb2a3; border-radius: .65rem; color: var(--ink); background: white;
+    }
+    .send { min-height: 3rem; padding: .6rem 1rem; border: 0; border-radius: .6rem; background: var(--accent); color: white; font-weight: 650; }
+    .send:hover:not(:disabled) { background: var(--accent-strong); }
+    .send:disabled { color: var(--muted); background: var(--line); }
+    #request-status { color: var(--muted); margin: .5rem 0 0; font-size: .85rem; }
+    #request-status:empty { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .compose-inner { padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
+      .welcome { margin-top: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="chat" aria-labelledby="chat-title">
+    <header class="chat-header">
+      <h1 class="brand" id="chat-title">RAGEval</h1>
+      <button id="new-chat" type="button"><span aria-hidden="true">＋ </span>New chat</button>
+    </header>
+    <div class="thread">
+      <div class="content">
+        <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+          <h2 id="welcome-title">Ask about a case</h2>
+          <p>Describe the situation in plain English. I’ll search the documents and case records, then show the sources behind my answer.</p>
+        </section>
+        <div id="messages" class="messages" role="log" aria-label="Conversation"></div>
+      </div>
+    </div>
+      <div class="compose">
+        <form class="compose-inner" id="chat-form">
+          <div class="memory">
+            <label for="memory">Chat memory</label>
+            <progress id="memory" max="4" value="0" aria-describedby="memory-help"></progress>
+            <span id="memory-count" role="status">0 of 4 exchanges</span>
+          </div>
+          <p id="memory-help">Only the latest four exchanges are used for follow-ups.</p>
+          <div class="entry">
+            <label class="sr-only" for="question">Your question</label>
+            <textarea id="question" placeholder="Type a question about this case…" rows="1" maxlength="2000" required></textarea>
+            <button class="send" id="send" type="submit" disabled>Send</button>
+          </div>
+          <p id="request-status" role="status"></p>
+        </form>
+      </div>
+  </main>
+  <main class="file-notice" id="file-notice" aria-labelledby="file-notice-title" hidden>
+    <p class="brand">RAGEval</p>
+    <h1 id="file-notice-title">Open the running chat</h1>
+    <p>This is the chat’s HTML file. Open the local RAGEval server to ask questions and get citations.</p>
+    <a class="send" href="http://127.0.0.1:8016/">Open RAGEval Case Chat</a>
+  </main>
+  <script>
+    const outcomeLabels = {
+      answer: "RAGEval",
+      ask_for_clarification: "RAGEval · Clarification",
+      insufficient_evidence: "RAGEval · Insufficient evidence",
+      out_of_scope: "RAGEval · Outside this case",
+    };
+    const form = document.querySelector("#chat-form");
+    const question = document.querySelector("#question");
+    const send = document.querySelector("#send");
+    const welcome = document.querySelector("#welcome");
+    const messages = document.querySelector("#messages");
+    const status = document.querySelector("#request-status");
+    const memory = document.querySelector("#memory");
+    const count = document.querySelector("#memory-count");
+    const help = document.querySelector("#memory-help");
+    const openedAsFile = window.location.protocol === "file:";
+    let exchanges = [];
+    let pending = null;
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function renderMessage(message) {
+      const article = element("article", message.user ? "message question" : "message");
+      article.append(element("p", "message-label", message.label), element("p", "message-body", message.text));
+      if (message.citations?.length) {
+        const list = element("ul", "citations");
+        list.setAttribute("aria-label", "Citations");
+        for (const citation of message.citations) list.append(element("li", "", citation));
+        article.append(list);
+        for (const source of message.sources ?? []) {
+          const details = element("details");
+          details.append(element("summary", "", source.passage_id + " · " + source.title),
+                         element("p", "message-body", source.excerpt));
+          article.append(details);
+        }
+      }
+      return article;
+    }
+
+    function updateControls() {
+      send.disabled = Boolean(pending) || !question.value.trim();
+      memory.value = exchanges.length;
+      count.textContent = exchanges.length + " of " + memory.max + " exchanges";
+      help.textContent = exchanges.length === memory.max
+        ? "Memory full. The next exchange replaces the oldest in memory."
+        : "Only the latest four completed exchanges are used for follow-ups.";
+    }
+
+    function appendMessage(message) {
+      welcome.hidden = true;
+      messages.append(renderMessage(message));
+      messages.lastElementChild.scrollIntoView({ block: "end" });
+    }
+
+    document.querySelector("#new-chat").addEventListener("click", () => {
+      pending?.abort();
+      pending = null;
+      exchanges = [];
+      messages.replaceChildren();
+      question.value = "";
+      status.textContent = "";
+      welcome.hidden = false;
+      updateControls();
+      question.focus();
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const prompt = question.value.trim();
+      if (openedAsFile || pending || !prompt) return;
+      const request = new AbortController();
+      pending = request;
+      question.value = "";
+      status.textContent = "Searching this case…";
+      updateControls();
+      appendMessage({ user: true, label: "You", text: prompt });
+
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: request.signal,
+          body: JSON.stringify({ question: prompt, history: exchanges }),
+        });
+        if (!response.ok) throw new Error("The case request failed.");
+        const result = await response.json();
+        if (pending !== request) return;
+        appendMessage({ label: outcomeLabels[result.outcome], text: result.message, citations: result.citations, sources: result.sources });
+        exchanges.push({ question: prompt, answer: result.message.slice(0, 4000) });
+        if (exchanges.length > memory.max) exchanges.shift();
+      } catch {
+        if (pending !== request) return;
+        appendMessage({ label: "RAGEval · Request failed", text: "The case service is unavailable. Check Ollama and your Codex sign-in, then try again." });
+        if (!question.value.trim()) question.value = prompt;
+      } finally {
+        if (pending === request) {
+          pending = null;
+          status.textContent = "";
+          updateControls();
+          question.focus({ preventScroll: true });
+        }
+      }
+    });
+
+    question.addEventListener("input", updateControls);
+    question.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!pending) form.requestSubmit();
+      }
+    });
+    if (openedAsFile) {
+      document.querySelector(".chat").hidden = true;
+      document.querySelector("#file-notice").hidden = false;
+    } else {
+      updateControls();
+    }
+  </script>
+</body>
+</html>

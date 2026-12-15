@@ -23,6 +23,18 @@ def embed_nomic_query(claim: str) -> list[float]:
     )
     return response["embeddings"][0]
 
+
+def embed_nomic_queries(claims: list[str]) -> list[list[float]]:
+    response = post_json(
+        "http://127.0.0.1:11434/api/embed",
+        {
+            "model": "nomic-embed-text:v1.5",
+            "input": [f"search_query: {claim}" for claim in claims],
+            "truncate": False,
+        },
+    )
+    return response["embeddings"]
+
 def embed_minilm_passages(texts: list[str]) -> list[list[float]]:
     response = post_json(
         "http://127.0.0.1:11434/api/embed",

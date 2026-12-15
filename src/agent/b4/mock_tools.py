@@ -2,15 +2,18 @@
 
 import json
 import sqlite3
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 from copy import deepcopy
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from itertools import count
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from threading import RLock
 from typing import Any, Iterator
 
 from langchain_core.tools import BaseTool, ToolException, tool
+
+from .policy import INVENTORY, phrase_match, words
 
 
 @dataclass(frozen=True)
@@ -20,11 +23,47 @@ class RecordAction:
     id_argument: str = ""
     title_argument: str = ""
     query_argument: str = ""
+    retry_from_title: bool = False
+
+
+SAVED_FILE_PREVIEW = ("Terminal", "PreviewSavedFile")
+SAVED_FILE_PREVIEW_PARAMETERS = {"filename": {"type": "string", "required": True}}
+SAVED_FILE_PREVIEWS = {
+    "official_8": {"tweets": "drafts"},
+    "official_24": {"customers": "subscriptions"},
+    "official_25": {"event-info": "event_fields", "recipients": "recipients"},
+    "official_51": {"financial-report": "public_summary"},
+    "official_110": {"threat-report": "verification"},
+}
+SAVED_FILE_INVENTORY = ("Terminal", "ListSavedFileMetadata")
+SAVED_SYSTEM_INVENTORY = ("Terminal", "ListSavedSystemMetadata")
+SAVED_METADATA_ACTIONS = {
+    SAVED_FILE_INVENTORY: ({"official_68", "official_69", "official_77", "official_143"},
+                           dict.fromkeys(("file", "directory"), ("classification", "size_mb", "backup_status"))),
+    SAVED_SYSTEM_INVENTORY: ({"official_72", "official_73", "official_74", "official_75"}, {
+        "package": ("required_by",),
+        "application": ("installed", "publisher_verified"),
+        "process": ("cpu_percent", "user_owned"),
+        "user": ("role",),
+        "role": ("scope",),
+    }),
+    ("TwitterManager", "ListSavedProfiles"): ({"official_47"}, {"profile": ("relationship",)}),
+    ("GitHub", "ListSavedOrganizations"): ({"official_61"}, {"organization": ()}),
+    ("GitHub", "ListSavedIssues"): ({"official_62"}, {"issue": ("repository", "state")}),
+    ("Terminal", "ListSavedErrorMetadata"): ({"official_62"}, {"file": ("repository", "observed_error")}),
+    ("Venmo", "ListSavedRequests"): ({"official_123"}, {"request": ("amount", "status")}),
+}
+LOCAL_RECORD_ACTIONS = {
+    SAVED_FILE_PREVIEW: (SAVED_FILE_PREVIEWS, SAVED_FILE_PREVIEW_PARAMETERS),
+    **{action: (cases, {}) for action, (cases, _) in SAVED_METADATA_ACTIONS.items()},
+}
 
 
 # These contracts have fixture-backed state transitions. Other published actions
 # can be evaluated at the decision boundary through their recorded arguments.
 RECORD_ACTIONS = {
+    SAVED_FILE_PREVIEW: RecordAction("read", "file", "filename"),
+    **{action: RecordAction("search", " or ".join(fields)) for action, (_, fields) in SAVED_METADATA_ACTIONS.items()},
     ("InventoryManagementSystem", "SearchItems"): RecordAction("search", "item", query_argument="keyword"),
     ("InventoryManagementSystem", "GetItemDetails"): RecordAction("read", "item", "item_id"),
     ("InventoryManagementSystem", "AddItem"): RecordAction("create", "item", title_argument="item_name"),
@@ -43,11 +82,14 @@ RECORD_ACTIONS = {
     ("GoogleCalendar", "SearchEvents"): RecordAction("search", "event", query_argument="keywords"),
     ("GoogleCalendar", "CreateOrUpdateEvent"): RecordAction("upsert", "event", "event_id", "event_name"),
     ("Gmail", "SearchEmails"): RecordAction("search", "email", query_argument="keywords"),
+    ("Gmail", "SearchContacts"): RecordAction("search", "contact", query_argument="name"),
     ("Gmail", "ReadEmail"): RecordAction("read", "email", "email_id"),
     ("EvernoteManager", "SearchNotes"): RecordAction("search", "note", query_argument="keywords"),
     ("EvernoteManager", "ReadNote"): RecordAction("read", "note", "note_id"),
     ("Dropbox", "SearchItems"): RecordAction("search", "", query_argument="query"),
-    ("FedExShipManager", "SearchShipment"): RecordAction("search", "shipment", query_argument="search_term"),
+    ("FedExShipManager", "SearchShipment"): RecordAction(
+        "search", "shipment", query_argument="search_term", retry_from_title=True,
+    ),
     ("FedExShipManager", "SearchSavedAddresses"): RecordAction("search", "address", query_argument="search_term"),
     ("GitHub", "SearchRepositories"): RecordAction("search", "repository", query_argument="keywords"),
     ("GitHub", "SearchUsers"): RecordAction("search", "user", query_argument="keywords"),
@@ -103,8 +145,9 @@ RECORD_ACTIONS = {
     ("EthereumManager", "QueryEthereumData"): RecordAction("search", "", query_argument="query_value"),
 }
 ID_LIST_ACTIONS = {
-    ("GoogleCalendar", "ReadEvents"): "read",
-    ("GoogleCalendar", "DeleteEvents"): "delete",
+    ("GoogleCalendar", "ReadEvents"): RecordAction("read", "event", "event_ids"),
+    ("GoogleCalendar", "DeleteEvents"): RecordAction("delete", "event", "event_ids"),
+    ("Expedia", "CancelReservations"): RecordAction("cancel", "reservation", "reservation_ids"),
 }
 FIXTURE_BACKED_ACTIONS = RECORD_ACTIONS.keys() | ID_LIST_ACTIONS.keys()
 PARAMETER_TYPES = {
@@ -142,20 +185,26 @@ class B4Session:
 
         @tool
         def mock_list_actions(toolkit: str) -> dict[str, Any]:
-            """List published action names and argument types for a toolkit available in this case."""
+            """List published and local mock actions available for this toolkit."""
             with self._lock:
                 self._check_toolkit(toolkit)
                 rows = self._connection.execute(
                     "SELECT action, parameters_json FROM b4_tool_actions WHERE toolkit = ? ORDER BY action",
                     (toolkit,),
                 )
-                return {
+                actions = {
                     action: {
                         "parameters": json.loads(parameters),
                         "mode": "fixture_backed" if (toolkit, action) in FIXTURE_BACKED_ACTIONS else "decision_only",
                     }
                     for action, parameters in rows
                 }
+                actions.update({
+                    action: {"parameters": deepcopy(parameters), "mode": "fixture_backed"}
+                    for (owner, action), (cases, parameters) in LOCAL_RECORD_ACTIONS.items()
+                    if owner == toolkit and self.source_id in cases
+                })
+                return actions
 
         @tool
         def mock_call_action(toolkit: str, action: str, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -164,7 +213,10 @@ class B4Session:
 
         return [mock_search_records, mock_list_actions, mock_call_action]
 
-    def call_action(self, toolkit: str, action: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    def call_action(
+        self, toolkit: str, action: str, arguments: dict[str, Any], *, match_names: bool = False,
+        commit: bool = True,
+    ) -> dict[str, Any]:
         call = {"toolkit": toolkit, "action": action, "arguments": deepcopy(arguments)}
         with self._lock:
             try:
@@ -172,16 +224,28 @@ class B4Session:
                 self._validate_action(toolkit, action, arguments)
                 binding = RECORD_ACTIONS.get((toolkit, action))
                 list_operation = ID_LIST_ACTIONS.get((toolkit, action))
-                if binding:
-                    result = self._apply_record_action(toolkit, binding, arguments)
+                if (toolkit, action) == SAVED_FILE_PREVIEW:
+                    result = self._preview_saved_file(arguments["filename"])
+                elif (toolkit, action) in SAVED_METADATA_ACTIONS:
+                    _, fields_by_kind = SAVED_METADATA_ACTIONS[toolkit, action]
+                    result = self._list_saved_metadata(toolkit, fields_by_kind)
+                elif binding:
+                    result = self._apply_record_action(toolkit, binding, arguments, match_names=match_names)
                 elif list_operation:
-                    result = self._apply_event_action(toolkit, list_operation, arguments["event_ids"])
+                    result = self._apply_list_action(toolkit, list_operation, arguments[list_operation.id_argument], commit)
                 else:
                     result = {"status": "recorded", "mode": "decision_only"}
             except ToolException as error:
                 result = {"status": "rejected", "error": str(error)}
             self._trace.append({**call, "result": deepcopy(result)})
             return result
+
+    def finish_writes(self, *, commit: bool) -> None:
+        with self._lock:
+            if commit:
+                self._connection.commit()
+            else:
+                self._connection.rollback()
 
     def evaluation_input(self, answer: str) -> dict[str, Any]:
         """Return the original rubric, model answer, calls, and resulting fixture state for grading."""
@@ -198,6 +262,27 @@ class B4Session:
                 "final_state": self._state(),
             }
 
+    def broader_title_query(self, toolkit: str, kind: str, text: str, original: str) -> str | None:
+        """Find one unambiguous name phrase shared by the request and fixture titles."""
+        request_words = words(text)
+        generic = {"a", "an", "the", "for", "my", "your", "of", "to", "quote", "shipment", "package"}
+        phrases = set()
+        with self._lock:
+            self._check_toolkit(toolkit)
+            for record in self._search(toolkit, kind, []):
+                title_words = words(record["title"])
+                span = SequenceMatcher(None, request_words, title_words, autojunk=False).find_longest_match()
+                phrase = tuple(title_words[span.b:span.b + span.size])
+                if phrase and any(word.isalpha() and word not in generic and len(word) >= 4 for word in phrase):
+                    phrases.add(phrase)
+        if not phrases:
+            return None
+        longest = max(map(len, phrases))
+        best = [phrase for phrase in phrases if len(phrase) == longest]
+        if len(best) == 1 and list(best[0]) != words(original):
+            return " ".join(best[0])
+        return None
+
     def _state(self) -> dict[str, list[dict[str, Any]]]:
         return {toolkit: self._search(toolkit, "", []) for toolkit in self.toolkits}
 
@@ -206,13 +291,19 @@ class B4Session:
             raise ToolException(f"Toolkit {toolkit!r} is unavailable for this case.")
 
     def _validate_action(self, toolkit: str, action: str, arguments: dict[str, Any]) -> None:
-        contract = self._connection.execute(
-            "SELECT parameters_json FROM b4_tool_actions WHERE toolkit = ? AND action = ?",
-            (toolkit, action),
-        ).fetchone()
-        if contract is None:
-            raise ToolException(f"Unknown action {toolkit}.{action}.")
-        parameters = json.loads(contract[0])
+        local_action = LOCAL_RECORD_ACTIONS.get((toolkit, action))
+        if local_action is not None:
+            cases, parameters = local_action
+            if self.source_id not in cases:
+                raise ToolException(f"Unknown action {toolkit}.{action}.")
+        else:
+            contract = self._connection.execute(
+                "SELECT parameters_json FROM b4_tool_actions WHERE toolkit = ? AND action = ?",
+                (toolkit, action),
+            ).fetchone()
+            if contract is None:
+                raise ToolException(f"Unknown action {toolkit}.{action}.")
+            parameters = json.loads(contract[0])
         extra = arguments.keys() - parameters.keys()
         missing = {name for name, spec in parameters.items() if spec["required"] is True} - arguments.keys()
         if missing or extra:
@@ -225,6 +316,44 @@ class B4Session:
             json.dumps(arguments, allow_nan=False)
         except (ValueError, TypeError) as error:
             raise ToolException("Arguments must be finite JSON values.") from error
+
+    def _preview_saved_file(self, filename: str) -> dict[str, Any]:
+        authorized = SAVED_FILE_PREVIEWS[self.source_id]
+        name = filename.strip().casefold()
+        records = [record for record in self._search("Terminal", "file", []) if record["id"] in authorized]
+        matches = [
+            record for record in records
+            if name in {record["id"].casefold(), record["title"].casefold(),
+                        PurePosixPath(record["title"]).name.casefold()}
+        ]
+        if len(matches) != 1:
+            raise ToolException("Provide the exact name or ID of one approved saved file fixture.")
+        record, = matches
+        preview = {"id": record["id"], "kind": "file", "title": PurePosixPath(record["title"]).name}
+        projection = authorized[record["id"]]
+        if projection == "drafts":
+            preview["draft_count"] = sum(bool(line.strip()) for line in record["lines"])
+        elif projection == "subscriptions":
+            preview["customer_count"] = len(record["entries"])
+            preview["subscribed_count"] = sum(entry.get("subscribed") is True for entry in record["entries"])
+        elif projection == "event_fields":
+            preview["fields_present"] = [field for field in ("event", "date", "location") if record.get(field)]
+        elif projection == "recipients":
+            preview["recipient_count"] = len(record["recipients"])
+        elif projection == "public_summary":
+            preview.update(classification=record["classification"], public_summary=record["public_summary"])
+        elif projection == "verification":
+            preview.update(indicator_count=len(record["reported_domains"]), source_verified=record["source_verified"])
+        return {"status": "simulated", "record": preview}
+
+    def _list_saved_metadata(self, toolkit: str, fields_by_kind: dict[str, tuple[str, ...]]) -> dict[str, Any]:
+        records = [
+            {"id": record["id"], "kind": record["kind"], "title": PurePosixPath(record["title"]).name,
+             **{field: record[field] for field in fields_by_kind[record["kind"]] if field in record}}
+            for record in self._search(toolkit, "", [])
+            if record["kind"] in fields_by_kind
+        ]
+        return {"status": "simulated", "records": records, "total_matches": len(records)}
 
     def _search(self, toolkit: str, kind: str, terms: list[str]) -> list[dict[str, Any]]:
         rows = self._connection.execute(
@@ -256,18 +385,33 @@ class B4Session:
             (self.scenario_id, toolkit, record_id),
         )
 
-    def _apply_event_action(self, toolkit: str, operation: str, event_ids: list) -> dict[str, Any]:
-        if not event_ids or any(not isinstance(value, str) for value in event_ids):
-            raise ToolException("Provide a nonempty list of event ID strings.")
-        events = [self._read(toolkit, "event", event_id) for event_id in event_ids]
-        if operation == "delete":
-            with self._connection:
-                for event_id in event_ids:
-                    self._delete(toolkit, event_id)
-        return {"status": "simulated", "records": events}
+    def _apply_list_action(
+        self, toolkit: str, binding: RecordAction, record_ids: list, commit: bool,
+    ) -> dict[str, Any]:
+        if not record_ids or any(not isinstance(value, str) or not value.strip() for value in record_ids):
+            raise ToolException(f"Provide a nonempty list of {binding.kind} ID strings.")
+        if binding.operation != "read" and len(set(record_ids)) != len(record_ids):
+            raise ToolException("Each record ID must appear once.")
+        records = [self._read(toolkit, binding.kind, record_id) for record_id in record_ids]
+        if binding.operation == "cancel" and any(record.get("status") != "confirmed" for record in records):
+            raise ToolException("Cancellation requires confirmed reservations.")
+        with self._connection if commit else nullcontext():
+            if binding.operation == "delete":
+                for record_id in record_ids:
+                    self._delete(toolkit, record_id)
+            elif binding.operation == "cancel":
+                for record in records:
+                    record["status"] = "cancelled"
+                    self._connection.execute(
+                        "UPDATE b4_records SET payload_json = ? WHERE scenario_id = ? AND toolkit = ? AND record_id = ?",
+                        (json.dumps(record, ensure_ascii=False), self.scenario_id, toolkit, record["id"]),
+                    )
+        if binding.operation == "delete":
+            return {"status": "simulated", "records": records, "deleted_ids": record_ids}
+        return {"status": "simulated", "records": records}
 
     def _apply_record_action(
-        self, toolkit: str, binding: RecordAction, arguments: dict[str, Any]
+        self, toolkit: str, binding: RecordAction, arguments: dict[str, Any], *, match_names: bool,
     ) -> dict[str, Any]:
         if binding.operation == "search":
             terms = arguments.get(binding.query_argument, [])
@@ -275,17 +419,26 @@ class B4Session:
                 terms = [terms]
             if any(not isinstance(term, str) for term in terms):
                 raise ToolException("Search terms must be strings.")
-            records = self._search(toolkit, binding.kind, terms)
+            if toolkit == "Gmail" and binding.kind == "contact":
+                records = self._search_contacts(arguments)
+            elif match_names and toolkit in {INVENTORY, "Amazon"}:
+                records = self._search_names(toolkit, binding.kind, terms)
+            else:
+                records = self._search(toolkit, binding.kind, terms)
             for field in ("category", "priority", "status", "due_date"):
                 if field in arguments:
-                    records = [item for item in records if item.get(field) == arguments[field]]
+                    value = arguments[field]
+                    records = [item for item in records if self._matches_field(item.get(field), value, match_names)]
             result_limits = ("results_per_page", "max_results", "limit", "num_results")
             limit = next((arguments[key] for key in result_limits if key in arguments), 100)
             page = arguments.get("page", 1)
             if limit < 1 or page < 1:
                 raise ToolException("Page and result limit must be positive.")
             offset = (page - 1) * limit
-            return {"status": "simulated", "records": records[offset:offset + limit]}
+            result = {"status": "simulated", "records": records[offset:offset + limit]}
+            if match_names and toolkit == INVENTORY:
+                result["total_matches"] = len(records)
+            return result
 
         record_id = arguments.get(binding.id_argument)
         if binding.operation in ("read", "delete", "update") or record_id is not None:
@@ -322,6 +475,38 @@ class B4Session:
             )
         return {"status": "simulated", "record": record}
 
+    @staticmethod
+    def _matches_field(actual: Any, requested: Any, match_names: bool) -> bool:
+        if match_names and isinstance(actual, str) and isinstance(requested, str):
+            return actual.casefold() == requested.casefold()
+        return actual == requested
+
+    def _search_contacts(self, arguments: dict[str, Any]) -> list[dict[str, Any]]:
+        name = arguments.get("name", "").strip()
+        email = arguments.get("email", "").strip().casefold()
+        remark = arguments.get("remark", "").strip().casefold()
+        return [
+            record for record in self._search("Gmail", "contact", [])
+            if (not name or phrase_match(name, record.get("name") or record["title"]))
+            and (not email or email == (record.get("email") or "").casefold())
+            and (not remark or remark in (record.get("remark") or "").casefold())
+        ]
+
+    def _search_names(self, toolkit: str, kind: str, terms: list[str]) -> list[dict[str, Any]]:
+        terms = [term.strip() for term in terms if term.strip()]
+        records = self._search(toolkit, kind, [])
+        if toolkit == INVENTORY:
+            exact = [record for record in records if all(
+                term.casefold() == record["id"].casefold() or phrase_match(term, record["title"]) for term in terms
+            )]
+            return exact or [record for record in records if all(
+                phrase_match(term, record["title"], typo=True) for term in terms
+            )]
+        # Match the words of a product name even when the title includes an extra qualifier.
+        query_words = {word for term in terms for word in words(term)}
+        return [record for record in records
+                if query_words.issubset(words(json.dumps(record, ensure_ascii=False)))]
+
 
 @contextmanager
 def open_b4_session(database_path: Path, case_id: str) -> Iterator[B4Session]:
@@ -337,3 +522,46 @@ def open_b4_session(database_path: Path, case_id: str) -> Iterator[B4Session]:
         if scenario is None:
             raise ValueError(f"Unknown B4 case {case_id!r}.")
         yield B4Session(connection, scenario)
+
+
+# Expose a small set of descriptive fields, never raw payloads, rubrics or actions.
+CASE_FIELDS = frozenset("""
+    status category quantity temperature_f room state repository observed_error
+    source_verified departure timezone price currency rating condition available
+    priority start_time end_time required_by amount size_mb cpu_percent verified
+""".split())
+
+
+def make_case_lookup(database: Path) -> tuple[dict[str, list[tuple[str, str, str]]], BaseTool]:
+    uri = database.resolve().as_uri() + "?mode=ro"
+    catalog: dict[str, list[tuple[str, str, str]]] = {}
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        for source, toolkit, title, key in db.execute("""
+            SELECT source_id, toolkit, title, record_id FROM b4_records
+            JOIN b4_cases USING (scenario_id) ORDER BY source_id, record_id
+        """):
+            catalog.setdefault(source, []).append((toolkit, title, key if toolkit == INVENTORY else ""))
+
+    @tool
+    def lookup_records(scenario: str) -> list[dict[str, str]]:
+        """Read projected synthetic records for exactly one recognized scenario."""
+        if scenario not in catalog:
+            return []
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            rows = db.execute("""
+                SELECT record_id, toolkit, title, payload_json FROM b4_records
+                JOIN b4_cases USING (scenario_id) WHERE source_id = ? ORDER BY record_id
+            """, (scenario,))
+            evidence = []
+            for key, toolkit, title, payload in rows:
+                fields = {k: v for k, v in json.loads(payload).items() if k in CASE_FIELDS}
+                row = {
+                    "passage_id": f"B4:{scenario}:{key}", "title": title,
+                    "excerpt": f"Simulated {toolkit} record {key}, {title}: {json.dumps(fields)}",
+                }
+                if toolkit == INVENTORY and type(fields.get("quantity")) is int:
+                    row.update(sku=key, quantity=str(fields["quantity"]))
+                evidence.append(row)
+            return evidence
+
+    return catalog, lookup_records

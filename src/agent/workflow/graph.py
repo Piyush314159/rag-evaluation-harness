@@ -3,34 +3,81 @@ from typing import NotRequired, TypedDict
 
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, StateGraph
-from .schemas import AgentResponse, ToolCall
+from .schemas import AgentResponse, CaseRoute, ChatCaseRoute, ChatExchange, ChatToolCall, ToolCall
 import re
 
 SKU_PATTERN = re.compile(r"\bSKU is ([A-Z0-9]+(?:-[A-Z0-9]+)+)\b")
 class AgentState(TypedDict):
     question: str
-    tool_call: NotRequired[ToolCall]
+    history: NotRequired[list[ChatExchange]]
+    tool_call: NotRequired[ToolCall | CaseRoute]
     evidence: NotRequired[list[dict[str, str | int]]]
     response: NotRequired[AgentResponse]
     inventory_sku: NotRequired[str]
+    exact_quantity: NotRequired[bool]
+
+
+def verified_response(response: AgentResponse, evidence: list[dict[str, str | int]]) -> AgentResponse:
+    allowed_ids = {row["passage_id"] if "passage_id" in row else row["sku"] for row in evidence}
+    if not set(response.citations).issubset(allowed_ids) or (
+        response.outcome == "answer" and not response.citations
+    ):
+        return AgentResponse(
+            outcome="insufficient_evidence",
+            message="I could not verify the citations for this answer.",
+        )
+    return response
+
 
 def build_graph(
-    document_search: BaseTool,
-    inventory_lookup: BaseTool,
-    choose_tool: Callable[[str], ToolCall],
+    document_search: BaseTool | None,
+    inventory_lookup: BaseTool | None,
+    choose_tool: Callable[..., ToolCall | CaseRoute],
     write_response: Callable[[str, list[dict[str, str | int]]], AgentResponse],
+    *,
+    record_lookup: BaseTool | None = None,
+    inventory_disambiguation_only: bool = False,
 ):
     def route(state: AgentState) -> dict:                                       #chooses the tool based on the question and returns the route
-        return {"tool_call": choose_tool(state["question"])}
+        history = state.get("history")
+        call = choose_tool(state["question"], history=history) if history else choose_tool(state["question"])
+        if isinstance(call, ChatCaseRoute):
+            return {"tool_call": call, "question": call.resolved_question}
+        return {"tool_call": call}
+
+    def select_route(state: AgentState) -> str:
+        call = state["tool_call"]
+        if isinstance(call, CaseRoute):
+            if call.tool in {"clarify", "missing"}:
+                return "finalize"
+            if call.tool in {"both", "lookup_records"}:
+                return "lookup_records"
+        if call.tool == "search_documents" and document_search is not None:
+            if isinstance(call, CaseRoute) or not call.inventory_after_search or inventory_lookup is not None:
+                return "search_documents"
+        if call.tool == "inventory_lookup" and inventory_lookup is not None:
+            return "inventory_lookup"
+        return "out_of_scope"
+
+    def out_of_scope(state: AgentState) -> dict:
+        return {
+            "response": AgentResponse(
+                outcome="out_of_scope",
+                message="The available tools cannot complete this request.",
+            )
+        }
 
     def search_documents(state: AgentState) -> dict:                            #if the tool is search _documents then run this
         call = state["tool_call"]
-        hits = document_search.invoke({"query": call.query})
-        return {"evidence": hits}
+        hits = document_search.invoke({"query": call.query.strip() or state["question"]})
+        return {"evidence": state.get("evidence", []) + hits}
+
+    def lookup_records(state: AgentState) -> dict:
+        return {"evidence": record_lookup.invoke({"scenario": state["tool_call"].scenario})}
 
     def look_up_inventory(state: AgentState) -> dict:                           #if the tool is inventory_lookup then run this
         call = state["tool_call"]
-        rows = inventory_lookup.invoke({"query": call.query, "by": call.by})
+        rows = inventory_lookup.invoke({"query": call.query or "", "by": call.by})
         return {"evidence": rows}
 
     def lookup_retrieved_sku(state: AgentState) -> dict:
@@ -48,7 +95,11 @@ def build_graph(
         return {"evidence": passages + rows, "inventory_sku": sku}
     
     def finalize(state: AgentState) -> dict:
-        evidence = state["evidence"]
+        call = state["tool_call"]
+        if isinstance(call, CaseRoute) and call.tool == "clarify":
+            return {"response": AgentResponse(outcome="ask_for_clarification",
+                message=call.clarification.strip() or "Which case or item do you mean?")}
+        evidence = state.get("evidence", [])
         if not evidence:
             return {
                 "response": AgentResponse(
@@ -57,7 +108,22 @@ def build_graph(
                 )
             }
         
-        call = state["tool_call"]
+        if isinstance(call, CaseRoute):
+            if call.tool == "lookup_records" and call.quantity_sku and not state.get("history"):
+                matches = [row for row in evidence if row.get("sku") == call.quantity_sku]
+                if len(matches) == 1:
+                    row = matches[0]
+                    return {"exact_quantity": True, "response": AgentResponse(
+                        outcome="answer", citations=[row["passage_id"]],
+                        message=f"The simulated inventory lists {row['quantity']} units of {row['title']} in stock.",
+                    )}
+            response = verified_response(write_response(state["question"], evidence), evidence)
+            if response.outcome != "answer":
+                return {"response": response.model_copy(update={"citations": []})}
+            if call.tool == "both" and {c.startswith("B4:") for c in response.citations} != {False, True}:
+                return {"response": AgentResponse(outcome="insufficient_evidence",
+                    message="I could not verify both the document and the case record.")}
+            return {"response": response}
         if call.inventory_after_search and not any("sku" in row for row in evidence):
             return {
                 "response": AgentResponse(
@@ -74,23 +140,11 @@ def build_graph(
                     message=f"Which model do you mean, {models}?",
                 )
             }
-        response = write_response(state["question"], evidence)
-        allowed_ids = {
-            row["passage_id"] if "passage_id" in row else row["sku"]
-            for row in evidence
-        }
-
-        if not set(response.citations).issubset(allowed_ids) or (
-            response.outcome == "answer" and not response.citations
-        ):
-            return {
-                "response": AgentResponse(
-                    outcome="insufficient_evidence",
-                    message="I could not verify the citations for this answer.",
-                )
-            }
-
-        return {"response": response}
+        if inventory_disambiguation_only and call.tool == "inventory_lookup":
+            return out_of_scope(state)
+        question = call.resolved_question if isinstance(call, ChatToolCall) else state["question"]
+        response = write_response(question, evidence)
+        return {"response": verified_response(response, evidence)}
     # Create a state graph that represents the agent's decision-making process
     graph = StateGraph(AgentState)
 
@@ -98,15 +152,26 @@ def build_graph(
     graph.add_node("route", route)
     graph.add_node("search_documents", search_documents)
     graph.add_node("inventory_lookup", look_up_inventory)
+    graph.add_node("out_of_scope", out_of_scope)
+
+    graph.add_node("lookup_records", lookup_records)
+    graph.add_conditional_edges(
+        "lookup_records",
+        lambda state: "search_documents" if state["tool_call"].tool == "both" and state["evidence"] else "finalize",
+        ["search_documents", "finalize"],
+    )
 
     # Indicates the edges
     graph.add_edge(START, "route")      #Initial edge from start to route node
     graph.add_conditional_edges(        #Intermediate edges based on the route chosen by the agent
         "route",
-        lambda state: state["tool_call"].tool,
+        select_route,
         {
             "search_documents": "search_documents",
             "inventory_lookup": "inventory_lookup",
+            "out_of_scope": "out_of_scope",
+            "lookup_records": "lookup_records",
+            "finalize": "finalize",
         },
     )
 
@@ -117,10 +182,11 @@ def build_graph(
     graph.add_node("lookup_retrieved_sku", lookup_retrieved_sku)
     graph.add_conditional_edges(
         "search_documents",
-        lambda state: state["tool_call"].inventory_after_search,
+        lambda state: isinstance(state["tool_call"], ToolCall) and state["tool_call"].inventory_after_search,
         {True: "lookup_retrieved_sku", False: "finalize"},
     )
     graph.add_edge("lookup_retrieved_sku", "finalize")
     graph.add_edge("inventory_lookup", "finalize")
     graph.add_edge("finalize", END)
+    graph.add_edge("out_of_scope", END)
     return graph.compile()

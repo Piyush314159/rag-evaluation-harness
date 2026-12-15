@@ -1,6 +1,6 @@
 # RAGEval project plan
 
-Evaluate an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. The Phase 3 FastAPI demo runs LangGraph with Groq routing, Nomic embeddings through Ollama, Chroma search, and case-scoped SQLite. Phase 4 adds LangSmith tracing and case-by-case evaluation.
+Evaluate an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. The FastAPI demo runs LangGraph with Codex routing, Nomic embeddings through Ollama, Chroma search, and case-scoped SQLite. Phase 4 completed the offline evaluation. Phase 5 brings plain-English case questions to the existing chat. Phase 6 measures semantic caching against that workflow.
 
 ## Completed TechQA baseline
 
@@ -30,7 +30,7 @@ flowchart TB
     Seed --> SQLite[("SQLite mock data")]
 ```
 
-The fixture-generation AI prepares synthetic records for the B4 database. In the running demo, Groq selects tool calls and writes replies from retrieved evidence. [Completed pipelines](agent.md)
+The fixture-generation AI prepares synthetic records for the B4 database. In the running demo, Codex selects tool calls and writes replies from retrieved evidence. [Completed pipelines](agent.md)
 
 ### Evaluate the agent in Phase 4
 
@@ -44,7 +44,7 @@ flowchart TB
     Expected["Expected B1 verdict and evidence<br/>or B4 tool and behavior"] --> Grade
 ```
 
-The evaluator will load a case's candidate documents for B1 and the case's SQLite scenario and supported tools for B4. It will grade the B1 verdict and citations or the B4 tool choice and behavior. The three Phase 3 demos provide integration checks for this shared workflow. [Phase 4 plan](#4-evaluate-routing-answers-and-guardrails)
+The evaluator loads a case's candidate documents for B1 and the case's SQLite scenario and supported tools for B4. It grades the B1 verdict and citations or the B4 tool choice and behavior. The three Phase 3 demos provide integration checks for this shared workflow. [Phase 4 plan](#4-evaluate-routing-answers-and-guardrails)
 
 ## Agent implementation plan
 
@@ -76,9 +76,9 @@ Run `.venv/bin/python -m unittest discover -s tests -p 'test_b4_sqlite.py'` to v
 
 ### 3. Connect both tools with LangGraph
 
-FastAPI `POST /ask` selects a demo context and invokes the shared graph. Groq returns a typed `ToolCall` for `search_documents` or `inventory_lookup`. The B1 tool searches Nomic Chroma passages within the selected candidate IDs. The B4 tool performs a read-only SQLite lookup by name or exact SKU. A combined request follows B1 with one SQLite lookup when the returned passages identify a single SKU. [API](src/agent/api.py) · [Graph](src/agent/workflow/graph.py)
+FastAPI `POST /ask` selects a demo context and invokes the shared graph. Codex returns a structured `ToolCall` for document search, inventory lookup, or an out-of-scope decision. The B1 tool searches Nomic Chroma passages within the selected candidate IDs. The B4 tool performs a read-only SQLite lookup by name or exact SKU. A combined request follows B1 with one SQLite lookup when the returned passages identify a single SKU. [API](src/agent/api.py) · [Graph](src/agent/workflow/graph.py)
 
-The graph handles empty evidence and ambiguous inventory matches, and sends evidence to Groq for a typed `AgentResponse` when a main reply is needed. It checks that cited passage IDs and SKUs came from the request's evidence. [Response schema](src/agent/workflow/schemas.py) · [Response writer](src/agent/workflow/response_writer.py)
+The graph handles empty evidence and ambiguous inventory matches, and sends evidence to Codex for a typed `AgentResponse` when a main reply is needed. It checks that cited passage IDs and SKUs came from the request's evidence. [Response schema](src/agent/workflow/schemas.py) · [Response writer](src/agent/workflow/response_writer.py)
 
 **Checkpoint complete.** All three paths ran through `/ask`. The combined demo retrieved `MBA-001` from the policy, checked that exact SKU in SQLite, and returned 12 in stock with both citations. [Phase 3 results](PROGRESS.md#phase-3-results)
 
@@ -89,16 +89,39 @@ The graph handles empty evidence and ambiguous inventory matches, and sends evid
 - Use LangSmith traces and offline evaluations to record the chosen tool, returned evidence IDs, response outcome, and latency. Check allowed tool choices and expected IDs directly. Calibrate the AI judge for answer correctness and citation support against human-reviewed cases. [LangSmith evaluation](https://docs.langchain.com/langsmith/evaluation)
 - Compare single-pass document RAG and the agent on held-out B1 claims. Compare fixed routing and agent routing with the same model and data sources. Include clean controls and cases with misleading or missing evidence to measure unsupported answers, tool-policy violations, and unnecessary refusals. B3 direct queries and B2 image cases can extend coverage in later phases.
 
-### 5. Add semantic caching after the baseline
+**Checkpoint complete.** The verified baseline covers all 2,648 B1 claims, the 20-case held-out routing comparison, and a disposition for all 144 B4 source cases. B4 has 138 passing scoped evaluations and six passing refusal-only checks for excluded workflows, plus six passing authored controls. [Phase 4 results](PROGRESS.md#phase-4-closeout) · [Verified case manifest](reports/fujitsu/phase4/closeout.json)
+
+### 5. Answer plain-English case questions
+
+**Implemented and verified on eight acceptance questions.** The [chat](src/agent/chat.html) sends a question alone to [POST /ask](src/agent/api.py). The two explicit Phase 3 contexts remain available. [Uncached results and limitations](PROGRESS.md#phase-5-plain-english-case-questions)
+
+1. **Select sources.** The [Codex router](src/agent/workflow/router.py) sees the current question and a catalog of synthetic B4 titles and toolkits. It selects B1, a single B4 scenario, both, clarification, missing evidence or an unsupported request. The router uses up to four recent exchanges to resolve references. The writer and reviewer use the resulting standalone question with fresh evidence. New chat clears the page and its memory.
+2. **Retrieve evidence.** The [shared graph](src/agent/workflow/graph.py) queries the full Nomic/Chroma index for eight passages and/or reads [selected fields](src/agent/b4/mock_tools.py) from a single SQLite scenario. The joint test compares two sources reporting thermostat settings. There is no assumed relationship between households.
+3. **Check the answer.** The [Codex writer](src/agent/workflow/response_writer.py) receives the question and fresh evidence. The graph checks citation membership and requires both source types for a joint answer. The API runs the existing [support reviewer](src/agent/evaluation/grounding.py) on cited excerpts. Only fully supported answers pass. Expand the cited sources in chat to inspect the evidence.
+4. **Repeat the baseline.** Replay the [questions](reports/fujitsu/phase5/questions.json) with semantic caching disabled. Send only the question column. Compare actual tools, case IDs, facts, outcomes and citations to the references. Check missing and misleading evidence, unsupported actions, ambiguous cases and paraphrases. Keep broader evaluation separate from this small acceptance sample.
+
+### 5.1. Reduce uncached latency
+
+Keep the existing graph and high reasoning setting. Group titles by toolkit while retaining competing scenarios. For a question without history about one current stock count, require agreement between the router, one explicit product name or SKU and one scoped SQLite row. Render its quantity and citation directly. Keep independent support review for free-form answers, comparisons and follow-ups.
+
+Compare the same eight independent questions before and after, including tool calls, supported facts, refusals, stage times and token counts. Check ambiguous variants, totals, historical requests and topic changes separately. [Latency measurements](PROGRESS.md#phase-51-uncached-latency)
+
+### 5.2. Test direct routing by B1 title
+
+**Experiment complete, Phase 5.1 retained.** Three rounds per version showed a 35.5% median reduction for eligible requests. Two previously successful follow-ups missed their evidence on the normal route. The candidate failed the no-regression requirement and was removed. Before another routing experiment, investigate why different wordings retrieve different sources for the same follow-up. [Results and saved queries](PROGRESS.md#phase-52-title-routing-experiment)
+
+### 6. Evaluate semantic caching
+
+Replay the frozen Phase 5 suite against the Phase 5.1 uncached implementation with the same data, model and scoring rules.
 
 Cache validated answers to stable requests. Scope reuse to the scenario, evidence revision, explicit constraints, and model and policy configuration. Apply the same response checks on a cache hit. Compare cache-disabled and warm-cache runs on paraphrases and similar requests with different answers. Report cache hit rate, incorrect reuse, p95 latency, and estimated cost per 100 requests.
 
 ## Code layout
 
 - `src/agent/api.py` is the FastAPI entry point. The shared graph, router, writer, and schemas live in `src/agent/workflow/`. B1 retrieval and B4 tools live in `src/agent/b1/` and `src/agent/b4/`.
-- Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Put upcoming case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache/`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
+- Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Keep case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache/`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
 - Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
 
 ## Final comparison and deliverables
 
-Deliver a reproducible FastAPI demo, commands to build both data stores and run evaluation, a case manifest with source revisions, and a results table. Include one walkthrough that connects a request to the chosen tool, its evidence, and the final answer.
+Deliver a reproducible FastAPI demo, commands to build both data stores and run evaluation, a case manifest with source revisions, and a results table. Include the Phase 5 uncached results alongside the Phase 6 warm-cache comparison and one walkthrough that connects a request to the chosen tool, its evidence, and the final answer.

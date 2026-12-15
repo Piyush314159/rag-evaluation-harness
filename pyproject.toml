@@ -15,7 +15,7 @@ dense = [
     "sentence-transformers==6.3.0",
     "transformers==5.24.0",
 ]
-agent = ["langchain-core", "langchain-community", "jq", "langgraph","langchain-groq"]
+agent = ["langchain-core", "langchain-community", "jq", "langgraph", "jsonschema", "langsmith>=0.16.6", "python-dotenv"]
 serving = [
     "fastapi==0.165.0",
     "uvicorn==0.55.0",
@@ -26,3 +26,6 @@ chroma = ["chromadb==1.5.9"]
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["rageval*", "agent*"]
+
+[tool.setuptools.package-data]
+agent = ["chat.html"]

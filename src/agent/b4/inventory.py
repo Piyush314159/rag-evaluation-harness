@@ -11,11 +11,11 @@ def make_inventory_lookup(database_path: Path, scenario_id: str) -> BaseTool:
 
     @tool
     def inventory_lookup(                                   #this is for b4 data source
-        query: str, by: Literal["name", "sku"] = "name"
+        query: str, by: Literal["name", "sku", "all"] = "name"
     ) -> list[dict[str, str | int]]:
-        """Look up inventory by partial product name or exact SKU."""
+        """Look up inventory by name or SKU, or list the records in this scenario."""
         query = query.strip()
-        if not query:
+        if not query and by != "all":
             raise ToolException("Enter a product name or SKU.")
 
         sql = """
@@ -23,7 +23,8 @@ def make_inventory_lookup(database_path: Path, scenario_id: str) -> BaseTool:
             FROM inventory
             WHERE scenario_id = :scenario_id
               AND (
-                  (:by = 'sku' AND sku = :query)
+                  :by = 'all'
+                  OR (:by = 'sku' AND sku = :query)
                   OR (:by = 'name' AND instr(lower(product_name), lower(:query)) > 0)
               )
             ORDER BY sku

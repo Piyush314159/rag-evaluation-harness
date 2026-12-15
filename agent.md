@@ -65,24 +65,32 @@ flowchart TB
 ## Phase 3 pipeline
 
 ```mermaid
-flowchart TB
-    Request["POST /ask<br/>Question and context ID"] --> Scope["FastAPI selects the demo context"]
-    Scope --> Route["LangGraph route<br/>Groq returns a typed ToolCall"]
-    Route -->|Document search| B1["B1 passages<br/>Nomic embeddings from Ollama and Chroma"]
-    Route -->|Direct inventory lookup| B4["B4 records<br/>Read-only SQLite by name or SKU"]
-    B1 --> FollowUp{"Inventory follow-up?"}
-    FollowUp -->|No| Finalize["Finalize using returned evidence"]
-    FollowUp -->|Yes| SKU{"One SKU in the policy passage?"}
-    SKU -->|Yes| Exact["Exact SKU lookup in SQLite<br/>Keep the passage and matching record"]
-    SKU -->|Missing or ambiguous| Finalize
-    Exact --> Finalize
-    B4 --> Finalize
-    Finalize -->|Evidence to assess| Draft["Groq drafts a typed AgentResponse"]
-    Draft --> CitationCheck["Check citation IDs against evidence"]
-    CitationCheck --> Reply["Answer, clarification, or insufficient evidence"]
-    Finalize -->|Missing evidence or multiple name matches| Reply
+flowchart TD
+    Request["POST /ask<br/>question + context_id"] --> API["api.py<br/>Select the graph for this context"]
+    API --> Start["graph.py<br/>Put the question in graph state"]
+    Start --> Router["router.py<br/>Send the question and routing instructions to Codex"]
+    Router --> Decision{"Codex returns a ToolCall<br/>Python validates the selected tool"}
+
+    Decision -->|search_documents| Docs["b1/tools.py + b1/retrieval.py<br/>Ollama embeds the question with Nomic<br/>Chroma returns up to 3 passages from candidate documents"]
+    Decision -->|inventory_lookup| Stock["b4/inventory.py<br/>Read matching rows from SQLite<br/>by product name or exact SKU"]
+
+    Docs --> FollowUp{"Inventory follow-up?"}
+    FollowUp -->|No| Finalize
+    FollowUp -->|Yes| Extract{"graph.py<br/>One unique SKU in the passages?"}
+    Extract -->|One SKU| Stock
+    Extract -->|Zero or multiple SKUs| Finalize
+    Stock -->|Keep any passages and the inventory rows| Finalize["graph.py<br/>Check the evidence"]
+
+    Finalize -->|Multiple matches by product name| Clarify["Ask which product the user means"]
+    Finalize -->|Evidence missing| Abstain["Return insufficient evidence"]
+    Finalize -->|Evidence ready| Writer["response_writer.py<br/>Send the question and evidence to Codex"]
+    Writer --> Cite["graph.py<br/>Check citation IDs against the evidence"]
+    Cite -->|Citations pass| Reply["api.py returns JSON<br/>outcome, message, citations"]
+    Cite -->|Citations fail| Abstain
+    Clarify --> Reply
+    Abstain --> Reply
 ```
 
 **Phase 3 checkpoint.** B1-only, B4-only, and combined requests passed through `/ask`. The combined path found SKU `MBA-001` in the synthetic onboarding policy, retrieved 12 units from SQLite, and cited both the passage and inventory record. [Verified results](PROGRESS.md#phase-3-results) · [Run the local demo](Readme.md#serve-the-fujitsu-agent-locally)
 
-The workflow code lives in [`src/agent/workflow/`](src/agent/workflow), and [`agent.api:app`](src/agent/api.py) selects the data scope. `standalone` opens one B1 candidate set and the B4 MacBook scenario. `combined` opens the policy collection and the same inventory scenario. Phase 4 will reuse the workflow with the scope of each benchmark case. [File layout](FILE_STRUCTURE.md#fujitsu-layout)
+The workflow code lives in `src/agent/workflow`, and `agent.api:app` selects the data scope. `standalone` opens one B1 candidate set and the B4 MacBook scenario. `combined` opens the policy collection and the same inventory scenario. The benchmark runner sets the scope separately for each case. [Workflow code](src/agent/workflow) · [API](src/agent/api.py) · [File layout](FILE_STRUCTURE.md#fujitsu-layout)

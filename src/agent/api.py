@@ -6,24 +6,28 @@ from typing import Annotated, Literal
 
 from chromadb.errors import ChromaError
 from fastapi import FastAPI, HTTPException, Request
-from groq import APIError
-from pydantic import BaseModel, StringConstraints
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field, StringConstraints
 
 from agent.b1.cases import B1_PATH, PROJECT_ROOT, load_b1_case
 from agent.b1.tools import make_document_search
 from agent.b4.inventory import make_inventory_lookup
+from agent.b4.mock_tools import make_case_lookup
+from agent.evaluation.grounding import EvidenceReviewer
 from agent.workflow.graph import build_graph
-from agent.workflow.response_writer import make_response_writer
-from agent.workflow.router import make_model_router
-from agent.workflow.schemas import AgentResponse
+from agent.workflow.response_writer import CASE_PROMPT, make_response_writer
+from agent.workflow.router import make_case_router, make_model_router
+from agent.workflow.schemas import AgentResponse, CaseResponse, ChatExchange
+from agent.workflow.tracing import flush_agent_traces, invoke_agent
 from rageval.ingestion.chroma_store import open_store
 
 
 class AskRequest(BaseModel):
-    context_id: Literal["standalone", "combined"]
+    context_id: Literal["auto", "standalone", "combined"] = "auto"
     question: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)
     ]
+    history: Annotated[list[ChatExchange], Field(max_length=4)] = Field(default_factory=list)
 
 
 def read_json(path: Path):
@@ -51,9 +55,14 @@ async def lifespan(app: FastAPI):
         demo["collection"], embedding_function=None
     )
 
-    choose_tool = make_model_router()
+    choose_tool = make_model_router(inventory_listing=True)
     write_response = make_response_writer()
+    catalog, lookup = make_case_lookup(database)
     app.state.graphs = {
+        "auto": build_graph(
+            make_document_search(b1_collection), None, make_case_router(catalog),
+            make_response_writer(prompt=CASE_PROMPT), record_lookup=lookup,
+        ),
         "standalone": build_graph(
             make_document_search(b1_collection, case.metadata["candidate_document_ids"]),
             make_inventory_lookup(database, pilot["scenario_id"]),
@@ -67,18 +76,44 @@ async def lifespan(app: FastAPI):
             write_response,
         ),
     }
-    yield
+    try:
+        yield
+    finally:
+        flush_agent_traces()
 
 
 app = FastAPI(title="RAGEval Agent", lifespan=lifespan)
 
 
+@app.get("/", response_class=FileResponse, include_in_schema=False)
+def chat_page() -> FileResponse:
+    return FileResponse(Path(__file__).with_name("chat.html"), media_type="text/html")
+
+
 @app.post("/ask")
-def ask(body: AskRequest, request: Request) -> AgentResponse:
+def ask(body: AskRequest, request: Request) -> CaseResponse | AgentResponse:
     graph = request.app.state.graphs[body.context_id]
     try:
-        result = graph.invoke({"question": body.question})
-    except (APIError, ChromaError, sqlite3.Error, RuntimeError) as error:
+        result = invoke_agent(
+            graph,
+            body.question,
+            name="RAGEval /ask",
+            config={"metadata": {"context_id": body.context_id}},
+            history=body.history,
+        )
+        response = result["response"]
+        if body.context_id == "auto":
+            sources = [row for row in result.get("evidence", []) if row["passage_id"] in response.citations]
+            if response.outcome == "answer" and not result.get("exact_quantity"):
+                review = EvidenceReviewer().review({
+                    "question": result["question"], "response": response.model_dump(), "evidence": sources,
+                }, "citation_support")
+                if review["label"] != "fully_supported":
+                    return CaseResponse(outcome="insufficient_evidence",
+                                        message="The cited sources do not support the complete answer.",
+                                        sources=[])
+            return CaseResponse(**response.model_dump(), sources=sources)
+    except (ChromaError, sqlite3.Error, RuntimeError) as error:
         raise HTTPException(
             status_code=503,
             detail="An agent service is temporarily unavailable.",

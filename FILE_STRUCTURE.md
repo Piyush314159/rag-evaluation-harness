@@ -1,5 +1,7 @@
 # RAGEval file structure
 
+The [project instructions](AGENTS.md) point to the [problem log skill](.agents/skills/rageval-problem-log/SKILL.md). The [project problem log](docs/Problems_and_Solutions.md) records diagnoses, fixes, and verification.
+
 RAGEval benchmarks TechQA retrieval and cited answers and Fujitsu B1 and B4 behavior. The Fujitsu FastAPI demo uses a shared LangGraph workflow for document search, inventory lookup, and combined requests. [Setup and commands](Readme.md) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
 
 ## TechQA layout
@@ -116,10 +118,15 @@ RAGEval/
 │   ├── api.py                            # FastAPI app and demo context setup
 │   ├── workflow/
 │   │   ├── __init__.py                   # Shared workflow package
+│   │   ├── codex.py                      # Signed-in Codex CLI and structured output validation
 │   │   ├── graph.py                      # Tool execution, SKU follow-up, and citation checks
-│   │   ├── router.py                     # Groq model setup and structured routing
-│   │   ├── response_writer.py            # Groq reply from retrieved evidence
+│   │   ├── router.py                     # Structured Codex routing
+│   │   ├── response_writer.py            # Cited Codex reply from retrieved evidence
 │   │   └── schemas.py                    # ToolCall and AgentResponse
+│   ├── evaluation/
+│   │   ├── case_cli.py                   # Answer or review a single case with Codex
+│   │   ├── grounding.py                 # Evidence review and checked answer replay
+│   │   └── expanded_b4.py               # Codex action decisions and local SQLite checks
 │   ├── b1/
 │   │   ├── cases.py                      # Load one claim and its candidate IDs
 │   │   ├── ingestion.py                  # Load the CSV and split documents into passages
@@ -168,16 +175,18 @@ The API and smoke script import the same `agent.workflow` modules. Run FastAPI a
 
 ### Layout for later phases
 
-Create these paths when their first files are ready. The offline runner can import `agent.workflow` and bind the documents, SQLite scenario, and toolkits for each evaluation case.
+Reuse the existing evaluation and chat modules. Create planned report and cache directories when their first files are ready.
 
-| Responsibility | Planned location |
+| Responsibility | Existing or planned location |
 |---|---|
 | Phase 4 case execution, scoring, and LangSmith integration | `src/agent/evaluation/` |
 | Phase 4 runtime scope and evidence policies | `src/agent/guardrails/` |
 | Case manifests and expected outcomes | `configs/fujitsu/evaluation/` |
 | Evaluation command | `scripts/fujitsu/evaluate_agent.py` |
 | Per-run evaluation summaries | `reports/fujitsu/evaluation/` |
-| Phase 5 cache implementation and comparison results | `src/agent/cache/` and `reports/fujitsu/cache/` |
+| Phase 5 plain-English case questions | `src/agent/chat.html`, `src/agent/api.py` and `src/agent/workflow/` |
+| Phase 5 uncached evaluation | `src/agent/evaluation/grounding.py` and `reports/fujitsu/phase5/` |
+| Phase 6 cache implementation and comparison results | `src/agent/cache/` and `reports/fujitsu/cache/` |
 
 Place unit tests in `tests/` beside the existing tests and save generated databases and indexes under the Git-ignored `datasets/` and `indexes/` roots. [Evaluation plan](PLAN.md#4-evaluate-routing-answers-and-guardrails)
 
