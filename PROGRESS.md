@@ -4,7 +4,7 @@ Updated December 16, 2026
 
 RAGEval tests whether an AI agent can find supporting documents, choose the right lookup tool, and give an answer grounded in the evidence it retrieves. The [implementation plan](PLAN.md) contains the detailed steps and checkpoints.
 
-**[Phase 5](#phase-5-plain-english-case-questions) is working.** The [case chat](Readme.md#serve-the-fujitsu-agent-locally) and `/ask` accept a question alone. All eight uncached acceptance cases passed. [Phase 6](#phase-6-semantic-caching) supports limited reuse of reviewed B1 amounts.
+**[Phase 5](#phase-5-plain-english-case-questions) is working.** The [case chat](Readme.md#serve-the-fujitsu-agent-locally) and `/ask` accept a question alone. All eight uncached acceptance cases passed. [Phase 6](#phase-6-semantic-caching) supports limited reuse of reviewed B1 amounts. [Phase 7](#phase-7-conversation-and-memory) keeps eight case exchanges and handles greetings locally.
 
 ## Codex migration
 
@@ -155,7 +155,7 @@ Routes and outcomes matched **8/8**. All five answerable requests returned the e
 
 **Follow-up after the baseline.** The [automatic writer](src/agent/workflow/response_writer.py) now asks Codex to preserve source units and explicitly qualify implicit scales. The first repeat in the served chat returned insufficient evidence at the citation check. The [separate API replay](reports/fujitsu/phase5/joint-followup.jsonl) stated the Fahrenheit assumption, cited both sources and passed review. The final served JavaScript check on port 8016 also qualified the scale, rendered both excerpts and passed both demo regressions. The initial eight results remain separate from these repeats. The reviewer can abstain on a question it previously answered.
 
-**Automatic chat follow-ups.** The page now has one automatic chat with a four-exchange memory bar and New chat. The original demo contexts remain API options. The served JavaScript submitted a bedroom thermostat question and “And the one in the living room?” to live Codex. Responses cited `B4:official_18:bedroom-thermostat` (67°F) and `B4:official_18:living-thermostat` (66°F) respectively. Simulated DOM checks verified rollover, failed requests, draft and transcript reset, and a delayed reply after reset. All 67 local tests passed, including [follow-up resolution and review](tests/test_codex_workflow.py). Visual browser inspection was unavailable.
+**Automatic chat follow-ups.** Phase 5 introduced one automatic chat with a four-exchange memory bar and New chat. The original demo contexts remain API options. The served JavaScript submitted a bedroom thermostat question and “And the one in the living room?” to live Codex. Responses cited `B4:official_18:bedroom-thermostat` (67°F) and `B4:official_18:living-thermostat` (66°F) respectively. Simulated DOM checks verified rollover, failed requests, draft and transcript reset, and a delayed reply after reset. All 67 local tests passed, including [follow-up resolution and review](tests/test_codex_workflow.py). Visual browser inspection was unavailable.
 
 ## Phase 5.1 uncached latency
 
@@ -209,7 +209,7 @@ Request times include the FastAPI TestClient call with the app initialized. Stag
 
 ## Phase 5.3 document follow-ups
 
-**December 16, 2026 · Implemented on Phase 5.1.** The automatic chat retains citation IDs for four completed exchanges. The existing router identifies the referenced exchange when a question clearly continues one document. The retriever verifies the passage IDs and their common document ID against Chroma before searching that document again. The writer receives fresh passages. New topics, mixed requests and unverified hints keep ordinary retrieval. The Phase 5.2 title shortcut remains removed.
+**December 16, 2026 · Implemented on Phase 5.1.** Phase 5.3 retained citation IDs for four completed exchanges. The existing router identifies the referenced exchange when a question clearly continues one document. The retriever verifies the passage IDs and their common document ID against Chroma before searching that document again. The writer receives fresh passages. New topics, mixed requests and unverified hints keep ordinary retrieval. The Phase 5.2 title shortcut remains removed.
 
 - The [three recorded searches](reports/fujitsu/phase53/replay.json) each retrieved `8064:0` with the $130 increase in all three scoped attempts. Two of the saved searches share the same previously failing wording.
 - The [live API run](reports/fujitsu/phase53/live.jsonl) returned $571 and then $130 higher in three independent follow-ups to the original exchange, all citing `8064:0`. A [separate trace](reports/fujitsu/phase53/trace.json) recorded three Codex calls for routing, writing and review. Only `8064:0` and `8064:1` reached the writer.
@@ -266,6 +266,16 @@ Request times include the FastAPI TestClient call with the app initialized. Stag
 
 **Final verification.** All 76 automated tests passed. On [port 8016](http://127.0.0.1:8016/), the [served chat JavaScript](reports/fujitsu/cache/served.json) ran in a simulated DOM with real Codex and Ollama. A fresh chat reused the paraphrase in 81 ms. The follow-up returned $130 from the same post, then a topic switch returned $1,650 from a different post. The four-exchange limit, reset, late-response isolation, stock lookup and both explicit demo APIs passed. A [missing installation cost](reports/fujitsu/cache/missing.json) from the cached bill document returned insufficient evidence and left the cache unchanged. Visual layout was not rechecked.
 
+## Phase 7 conversation and memory
+
+**December 16, 2026.** The chat keeps the latest eight completed case exchanges, including citation hints. The ninth replaces the oldest in memory while earlier messages remain visible. Standalone greetings and simple help get local replies and use no slots. Mixed requests keep normal case handling.
+
+**Verification.** All 79 [automated tests](tests/test_codex_workflow.py) passed, including API history bounds, social replies without agent or database calls, mixed questions and eighth-turn references. The [served chat checks](reports/fujitsu/phase7/served.json) used the real app on port 8016 and a simulated DOM. A greeting at capacity left all eight slots intact. Rollover, the visible transcript, draft reset and delayed reply isolation passed. “hello” took 2 ms in one local request. A $571 bill cache hit followed by “Hello, how are you?” left one remembered exchange. The subsequent comparison retrieved fresh evidence and cited `8064:0` for the $130 increase. A greeting with an inventory question returned 12 units and cited `B4:official_99:MBA-001`.
+
+**Oldest reference.** In a separate [live Codex check](reports/fujitsu/phase7/eighth.json) with seven repeated inventory turns after the bill, the router selected `document_turn=8`. Retrieval returned the same $130 increase. This is a targeted check. Browser access was unavailable, so visual layout was not rechecked.
+
+**Short question fix, December 16.** In the [original replay](reports/fujitsu/phase7/short-before.json), “What was the Alabama Power bill?” skipped B1 twice. The exact phrase appeared in only one of 16,328 indexed documents’ titles. The [corrected chat and API](reports/fujitsu/phase7/short-after.json) returned the author’s $571 with `8064:0` after “hello”, on a fresh repeat and with the previous failure in history. All three bypassed the cache and took 10.5–12.3 s. The follow-up returned $130 higher from the same source. A duplicate hospital bill title prompted clarification. The full title still hit the cache, and switching to inventory returned 12 with `B4:official_99:MBA-001`. All 81 tests passed. The shortcut covers specific exact phrases in short amount questions. Other phrasing still depends on regular routing.
+
 ## Roadmap
 
 | Milestone | Status | Checkpoint |
@@ -280,3 +290,4 @@ Request times include the FastAPI TestClient call with the app initialized. Stag
 | 5.3. [Document follow-ups](#phase-53-document-follow-ups) | **Verified** | Fresh retrieval found the source in all nine targeted searches. |
 | 5.4. [Retest title routing](#phase-54-title-routing-retest) | **Accepted** | 37.1% lower eligible median, 30/30 expected outcomes. |
 | 6. [Semantic caching](#phase-6-semantic-caching) | **Measured for selected B1 amounts** | Disabled, cold and warm runs on the eight Phase 5 questions plus three additional checks. |
+| 7. [Conversation and memory](#phase-7-conversation-and-memory) | **Verified** | Eight case exchanges, local small talk, rollover and live cited follow-ups. |

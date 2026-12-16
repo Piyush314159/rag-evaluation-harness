@@ -95,7 +95,7 @@ The graph handles empty evidence and ambiguous inventory matches, and sends evid
 
 **Implemented and verified on eight acceptance questions.** The [chat](src/agent/chat.html) sends a question alone to [POST /ask](src/agent/api.py). The two explicit Phase 3 contexts remain available. [Uncached results and limitations](PROGRESS.md#phase-5-plain-english-case-questions)
 
-1. **Select sources.** The [Codex router](src/agent/workflow/router.py) sees the current question and a catalog of synthetic B4 titles and toolkits. It selects B1, a single B4 scenario, both, clarification, missing evidence or an unsupported request. The router uses up to four recent exchanges to resolve references. The writer and reviewer use the resulting standalone question with fresh evidence. New chat clears the page and its memory.
+1. **Select sources.** The [Codex router](src/agent/workflow/router.py) sees the current question and a catalog of synthetic B4 titles and toolkits. It selects B1, a single B4 scenario, both, clarification, missing evidence or an unsupported request. The router uses up to eight recent case exchanges to resolve references. The writer and reviewer use the resulting standalone question with fresh evidence. New chat clears the page and its memory.
 2. **Retrieve evidence.** The [shared graph](src/agent/workflow/graph.py) queries the full Nomic/Chroma index for eight passages and/or reads [selected fields](src/agent/b4/mock_tools.py) from a single SQLite scenario. The joint test compares two sources reporting thermostat settings. There is no assumed relationship between households.
 3. **Check the answer.** The [Codex writer](src/agent/workflow/response_writer.py) receives the question and fresh evidence. The graph checks citation membership and requires both source types for a joint answer. The API runs the existing [support reviewer](src/agent/evaluation/grounding.py) on cited excerpts. Only fully supported answers pass. Expand the cited sources in chat to inspect the evidence.
 4. **Repeat the baseline.** Replay the [questions](reports/fujitsu/phase5/questions.json) with semantic caching disabled. Send only the question column. Compare actual tools, case IDs, facts, outcomes and citations to the references. Check missing and misleading evidence, unsupported actions, ambiguous cases and paraphrases. Keep broader evaluation separate from this small acceptance sample.
@@ -112,7 +112,7 @@ Compare the same eight independent questions before and after, including tool ca
 
 ### 5.3. Preserve the document for a clear follow-up
 
-Use the existing four exchanges and router to select a single previously cited document. Check every passage ID against the B1 index and retrieve fresh evidence. Keep ordinary routing for unrelated, ambiguous, multi-source and B4 questions. Preserve the writer and evidence checks. [Verification](PROGRESS.md#phase-53-document-follow-ups)
+Use the recent case exchanges and router to select a single previously cited document. Check every passage ID against the B1 index and retrieve fresh evidence. Keep ordinary routing for unrelated, ambiguous, multi-source and B4 questions. Preserve the writer and evidence checks. [Verification](PROGRESS.md#phase-53-document-follow-ups)
 
 ### 5.4. Retest speed
 
@@ -126,6 +126,14 @@ Use the existing four exchanges and router to select a single previously cited d
 2. **6.2 Match paraphrases.** Share the B1 search embedding with the cache. Compare only standalone questions about the same uniquely named document and exact fact, including modifiers. Require cosine similarity of at least 0.90.
 3. **6.3 Check every hit.** Retrieve again. Require an unchanged evidence fingerprint, index manifest, model settings and policy. Recheck the citation and amount before reusing the prior review. Keep history, proposed amounts, ambiguous questions, B4, comparisons and demos outside the cache. Fall back to normal processing on a miss or storage failure.
 4. **6.4 Measure the result.** Compare the frozen eight Phase 5 questions with caching disabled, cold and warm. Report additional paraphrase and near-miss checks separately. Expand only after testing new facts and scopes against incorrect reuse.
+
+### 7. Conversation and memory
+
+Keep the latest eight completed case exchanges in the page. Older messages stay visible. New chat clears the transcript, draft and context and ignores late replies. Validate document references through the eighth exchange and search the source again for evidence.
+
+Answer standalone greetings and basic help locally before routing. Skip memory, retrieval, Codex and cache access. Pass mixed questions through the existing workflow unchanged. [Checks and limits](PROGRESS.md#phase-7-conversation-and-memory)
+
+**Short amount questions.** A self-contained question can identify a document by a contiguous phrase of three to six words ending in bill, price, fee, cost or charge. Require a unique B1 title match and check for competing B4 names. Ask for clarification on multiple matching documents. Validate the document hint, retrieve current passages and keep the writer and citation review. Limit cache eligibility to the existing full-title rules.
 
 ## Code layout
 

@@ -241,3 +241,19 @@ This log records problems encountered in the project, how they were investigated
 **Resolution.** The [title parser](../src/agent/b1/tools.py) excludes questions proposing a value. Only a unique B1 document, matching requested fact and qualifiers, unchanged evidence and matching settings allow a [cache lookup](../src/agent/cache.py). The original answer must have passed independent review. The graph rechecks fresh evidence and citations on reuse. History and B4 never use this cache.
 
 **Verification.** The [warm replay](../reports/fujitsu/cache/warm.jsonl) reused $571 for the paraphrase. The $900 premise bypassed reuse and was rejected. The separate increase question returned $130. [Tests](../tests/test_codex_workflow.py) cover changed evidence and settings, unsupported answers, invalid citations, corrupt storage and eviction. [Results and limits](../PROGRESS.md#phase-6-semantic-caching)
+
+## December 16, 2026 · “Hello” appeared outside the case and used memory
+
+**Problem and investigation.** The API sent every message through case routing. The chat then saved every successful reply in its four-slot history. A greeting could display “Outside this case” and displace a useful citation.
+
+**Resolution.** The [API](../src/agent/api.py) recognizes complete social messages before accessing the case graph or cache. The [chat](../src/agent/chat.html) displays them normally and checks the reply header before updating memory. The page, API and router now support eight case exchanges. Mixed requests retain normal routing.
+
+**Verification.** [Phase 7 checks](../PROGRESS.md#phase-7-conversation-and-memory) covered a full memory bar, an interrupted bill follow-up, oldest-turn citation selection, a mixed stock question and New chat. The served JavaScript ran with a simulated DOM. Existing tabs keep their previously loaded page until reopened.
+
+## December 16, 2026 · A short bill question skipped the only matching post
+
+**Problem and investigation.** After “hello”, “What was the Alabama Power bill?” returned insufficient evidence. The [first replay](../reports/fujitsu/phase7/short-before.json) selected `missing` and retrieved nothing. A repeat selected unrelated simulated banking records in `official_115`. The full-title question retrieved `8064:0` and `8064:1`. Only document 8064 contained the phrase in its title. The greeting had used no memory.
+
+**Resolution.** The [B1 title resolver](../src/agent/b1/tools.py) now accepts a narrow set of self-contained amount questions with an exact whole-word title phrase. It checks for conflicting B4 names and signals ambiguity across documents. The [graph](../src/agent/workflow/graph.py) uses a unique passage hint even on retry, with fresh retrieval, writing and support review. Short phrases do not qualify for cached answers.
+
+**Verification.** [Three live attempts](../reports/fujitsu/phase7/short-after.json) returned $571 with the original citation, including a retry after the failed response. The follow-up returned $130 higher. A duplicate title prompted clarification and the inventory topic switch cited its own record. [Tests](../tests/test_codex_workflow.py) also cover other titles, partial words, unrelated instructions, conflicting record names and failed review.

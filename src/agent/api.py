@@ -87,11 +87,13 @@ async def lifespan(app: FastAPI):
     choose_tool = make_model_router(inventory_listing=True)
     write_response = make_response_writer()
     catalog, lookup = make_case_lookup(database)
+    record_titles = [name for entries in catalog.values() for _, name, _ in entries]
     app.state.graphs = {
         "auto": build_graph(
             make_document_search(b1_collection), None, make_case_router(catalog),
             make_response_writer(prompt=CASE_PROMPT), record_lookup=lookup,
-            resolve_title=make_title_resolver(b1_collection), answer_cache=app.state.answer_cache,
+            resolve_title=make_title_resolver(b1_collection, record_titles),
+            answer_cache=app.state.answer_cache,
         ),
         "standalone": build_graph(
             make_document_search(b1_collection, case.metadata["candidate_document_ids"]),

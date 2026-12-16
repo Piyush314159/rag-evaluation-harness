@@ -77,7 +77,28 @@ def query_embedding(query: str) -> list[float]:
     return embed_nomic_query(query)
 
 
-def make_title_resolver(collection):
+class AmbiguousTitle(ValueError):
+    """A short phrase identifies multiple B1 documents."""
+
+
+def short_title_phrase(question: str) -> str | None:
+    """Require a self-contained amount question with at least two identifying words."""
+    match = re.fullmatch(
+        r"(?:what|how much) (?:was|is) the ((?:[a-z]+ ){2,5}(?:bill|price|fee|cost|charge))\??",
+        " ".join(question.casefold().split()),
+    )
+    if not match or title_question(question):
+        return None
+    phrase = match[1]
+    if set(phrase.split()) & {
+        "my", "our", "your", "their", "his", "her", "its", "this", "that", "other",
+        "and", "or", "vs", "record", "account", "inventory", "sku", "private", "personal",
+    }:
+        return None
+    return phrase
+
+
+def make_title_resolver(collection, record_titles: Sequence[str] = ()):
     """Return one indexed passage as a document hint, never as answer evidence."""
     def normalize(text):
         return text.strip().strip('“”"').rstrip("?.!").casefold()
@@ -96,7 +117,18 @@ def make_title_resolver(collection):
             title = normalize(match["title"])
             if len(title.split()) >= 3:
                 return titles.get(title)
-        return None
+        phrase = short_title_phrase(question)
+        if not phrase:
+            return None
+        subject = phrase.rsplit(" ", 1)[0]
+        if any(subject in name.casefold() or name.casefold() in subject for name in record_titles if name):
+            return None
+        # A duplicate title maps to None even when there is only one title string.
+        pattern = re.compile(r"\b" + re.escape(phrase) + r"\b")
+        matches = [key for title, key in titles.items() if pattern.search(title)]
+        if len(matches) > 1 or matches == [None]:
+            raise AmbiguousTitle(phrase)
+        return matches[0] if matches else None
 
     return resolve
 

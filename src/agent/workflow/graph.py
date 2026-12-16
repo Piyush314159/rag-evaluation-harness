@@ -3,7 +3,7 @@ from typing import NotRequired, TypedDict
 
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, StateGraph
-from agent.b1.tools import cacheable_fact, query_embedding
+from agent.b1.tools import AmbiguousTitle, cacheable_fact, query_embedding, short_title_phrase
 from agent.cache import AnswerCache, CacheKey, cache_key
 from .schemas import AgentResponse, CaseRoute, ChatCaseRoute, ChatExchange, ChatToolCall, ToolCall
 import re
@@ -47,8 +47,15 @@ def build_graph(
 ):
     def route(state: AgentState) -> dict:                                       #chooses the tool based on the question and returns the route
         history = state.get("history")
-        if resolve_title and not history:
-            hint = resolve_title(state["question"])
+        if resolve_title and (not history or short_title_phrase(state["question"])):
+            try:
+                hint = resolve_title(state["question"])
+            except AmbiguousTitle as phrase:
+                return {"tool_call": CaseRoute(
+                    tool="clarify", query="", scenario="",
+                    clarification=f"Several posts mention “{phrase}”. Which post do you mean? "
+                                  "Please share its title or another detail.",
+                )}
             if hint:
                 return {"title_hint": hint, "tool_call": CaseRoute(
                     tool="search_documents", query=state["question"], scenario="", clarification="",
@@ -91,7 +98,7 @@ def build_graph(
             hints = history[-call.document_turn].citations
             if hints:
                 args["citations"] = hints
-        fact = cacheable_fact(state["question"]) if answer_cache and "title_hint" in state else None
+        fact = cacheable_fact(state["question"]) if answer_cache and not history and "title_hint" in state else None
         if fact:
             args["query_vector"] = query_embedding(args["query"])
         hits = document_search.invoke(args)
