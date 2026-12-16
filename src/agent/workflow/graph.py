@@ -3,6 +3,8 @@ from typing import NotRequired, TypedDict
 
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, StateGraph
+from agent.b1.tools import cacheable_fact, query_embedding
+from agent.cache import AnswerCache, CacheKey, cache_key
 from .schemas import AgentResponse, CaseRoute, ChatCaseRoute, ChatExchange, ChatToolCall, ToolCall
 import re
 
@@ -15,6 +17,9 @@ class AgentState(TypedDict):
     response: NotRequired[AgentResponse]
     inventory_sku: NotRequired[str]
     exact_quantity: NotRequired[bool]
+    title_hint: NotRequired[str]
+    cache_key: NotRequired[CacheKey]
+    cache_hit: NotRequired[bool]
 
 
 def verified_response(response: AgentResponse, evidence: list[dict[str, str | int]]) -> AgentResponse:
@@ -36,10 +41,18 @@ def build_graph(
     write_response: Callable[[str, list[dict[str, str | int]]], AgentResponse],
     *,
     record_lookup: BaseTool | None = None,
+    resolve_title: Callable[[str], str | None] | None = None,
+    answer_cache: AnswerCache | None = None,
     inventory_disambiguation_only: bool = False,
 ):
     def route(state: AgentState) -> dict:                                       #chooses the tool based on the question and returns the route
         history = state.get("history")
+        if resolve_title and not history:
+            hint = resolve_title(state["question"])
+            if hint:
+                return {"title_hint": hint, "tool_call": CaseRoute(
+                    tool="search_documents", query=state["question"], scenario="", clarification="",
+                )}
         call = choose_tool(state["question"], history=history) if history else choose_tool(state["question"])
         if isinstance(call, ChatCaseRoute):
             return {"tool_call": call, "question": call.resolved_question}
@@ -69,8 +82,25 @@ def build_graph(
 
     def search_documents(state: AgentState) -> dict:                            #if the tool is search _documents then run this
         call = state["tool_call"]
-        hits = document_search.invoke({"query": call.query.strip() or state["question"]})
-        return {"evidence": state.get("evidence", []) + hits}
+        args = {"query": call.query.strip() or state["question"]}
+        history = state.get("history", [])
+        if "title_hint" in state:
+            args["citations"] = [state["title_hint"]]
+        elif (isinstance(call, ChatCaseRoute) and call.tool == "search_documents"
+                and 0 < call.document_turn <= len(history)):
+            hints = history[-call.document_turn].citations
+            if hints:
+                args["citations"] = hints
+        fact = cacheable_fact(state["question"]) if answer_cache and "title_hint" in state else None
+        if fact:
+            args["query_vector"] = query_embedding(args["query"])
+        hits = document_search.invoke(args)
+        result = {"evidence": state.get("evidence", []) + hits}
+        if fact:
+            key = cache_key(fact, state["title_hint"], args["query_vector"], hits, answer_cache.revision)
+            if key:
+                result["cache_key"] = key
+        return result
 
     def lookup_records(state: AgentState) -> dict:
         return {"evidence": record_lookup.invoke({"scenario": state["tool_call"].scenario})}
@@ -117,6 +147,10 @@ def build_graph(
                         outcome="answer", citations=[row["passage_id"]],
                         message=f"The simulated inventory lists {row['quantity']} units of {row['title']} in stock.",
                     )}
+            if answer_cache and "cache_key" in state:
+                cached = answer_cache.lookup(state["cache_key"], evidence)
+                if cached:
+                    return {"response": verified_response(cached, evidence), "cache_hit": True}
             response = verified_response(write_response(state["question"], evidence), evidence)
             if response.outcome != "answer":
                 return {"response": response.model_copy(update={"citations": []})}

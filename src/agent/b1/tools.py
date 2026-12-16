@@ -1,3 +1,4 @@
+import re
 from collections.abc import Sequence
 
 from langchain_core.documents import Document
@@ -22,21 +23,101 @@ def format_document_hits(results: dict) -> list[dict[str, str]]:
     ]
 
 
+def cited_document(collection, citations: list[str]) -> str | None:
+    """Accept only existing passage IDs from one indexed B1 document."""
+    if not citations or not all(re.fullmatch(r"[0-9]+:[0-9]+", key) for key in citations):
+        return None
+    documents = {key.split(":")[0] for key in citations}
+    if len(documents) != 1:
+        return None
+    document = documents.pop()
+    keys = set(citations)
+    rows = collection.get(ids=sorted(keys), include=["metadatas"])
+    if set(rows["ids"]) == keys and all(str(m.get("document_id")) == document for m in rows["metadatas"]):
+        return document
+    return None
+
+
+# Only single-clause questions about a reported amount can bypass routing.
+_AMOUNT = (
+    r"(?:(?:first|last|initial|final|original|new|monthly|annual|average|total|quoted|reported) )?"
+    r"(?:(?:sale|purchase|retail|rental|renewal|installation|delivery|entry|ticket|bill) )?"
+    r"(?:amount|price|cost|fee|charge|bill|rate|total)"
+)
+_TITLE_QUESTIONS = (
+    rf"what (?P<fact>{_AMOUNT}) did the author of (?P<title>.+) (?:report|mention|quote|state)",
+    rf"did the author of (?P<title>.+) say (?:their|the) {_AMOUNT} was [$£€]?[0-9]+(?:[.,][0-9]+)*%?",
+    rf"according to (?P<title>.+), what was the (?P<fact>{_AMOUNT})",
+    rf"what was the (?P<fact>{_AMOUNT}) in (?P<title>.+)",
+)
+
+
+def title_question(question: str) -> re.Match | None:
+    for pattern in _TITLE_QUESTIONS:
+        match = re.fullmatch(pattern, question.removesuffix("?"), re.IGNORECASE)
+        if match:
+            return match
+    return None
+
+
+def cacheable_fact(question: str) -> str | None:
+    """Keep all qualifiers. Exclude proposed values and generic amounts."""
+    match = title_question(question)
+    fact = match and match.groupdict().get("fact")
+    if fact and re.search(
+        r"(?:bill amount|(?:sale|purchase|retail|rental|renewal|installation|delivery|entry|ticket) "
+        r"(?:price|cost|fee|charge))$", fact.lower(),
+    ):
+        return fact.lower()
+    return None
+
+
+def query_embedding(query: str) -> list[float]:
+    ensure_ollama_running()
+    return embed_nomic_query(query)
+
+
+def make_title_resolver(collection):
+    """Return one indexed passage as a document hint, never as answer evidence."""
+    def normalize(text):
+        return text.strip().strip('“”"').rstrip("?.!").casefold()
+
+    titles = {}
+    rows = collection.get(include=["metadatas"])
+    for key, metadata in zip(rows["ids"], rows["metadatas"], strict=True):
+        title = normalize(metadata["title"])
+        previous = titles.setdefault(title, key)
+        if previous and previous.partition(":")[0] != key.partition(":")[0]:
+            titles[title] = None
+
+    def resolve(question: str) -> str | None:
+        match = title_question(question)
+        if match:
+            title = normalize(match["title"])
+            if len(title.split()) >= 3:
+                return titles.get(title)
+        return None
+
+    return resolve
+
+
 def make_document_search(                                       #this function gives the model the ability to choose between the different data sources 
     collection, candidate_document_ids: Sequence[str | int] | None = None
 ) -> BaseTool:
     candidate_ids = list(candidate_document_ids) if candidate_document_ids is not None else None
 
     @tool
-    def search_documents(query: str) -> list[dict[str, str]]:       #this is for b1 data source
+    def search_documents(query: str, citations: list[str] | None = None,
+                         query_vector: list[float] | None = None) -> list[dict[str, str]]:
         """Search source documents for passages relevant to the query."""
         query = query.strip()
         if not query:
             raise ToolException("Enter a document search query.")
         if candidate_ids is None:
-            ensure_ollama_running()
+            document = cited_document(collection, citations) if citations else None
             return format_document_hits(collection.query(
-                query_embeddings=[embed_nomic_query(query)], n_results=8,
+                where={"document_id": document} if document else None,
+                query_embeddings=[query_vector or query_embedding(query)], n_results=8,
                 include=["documents", "metadatas"],
             ))
         if not candidate_ids:

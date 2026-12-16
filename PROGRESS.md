@@ -1,10 +1,10 @@
 # RAGEval progress and roadmap
 
-Updated December 15, 2026
+Updated December 16, 2026
 
 RAGEval tests whether an AI agent can find supporting documents, choose the right lookup tool, and give an answer grounded in the evidence it retrieves. The [implementation plan](PLAN.md) contains the detailed steps and checkpoints.
 
-**[Phase 5](#phase-5-plain-english-case-questions) is working.** The [case chat](Readme.md#serve-the-fujitsu-agent-locally) and `/ask` accept a question alone. All eight uncached acceptance cases passed. Phase 6 semantic caching remains planned.
+**[Phase 5](#phase-5-plain-english-case-questions) is working.** The [case chat](Readme.md#serve-the-fujitsu-agent-locally) and `/ask` accept a question alone. All eight uncached acceptance cases passed. [Phase 6](#phase-6-semantic-caching) supports limited reuse of reviewed B1 amounts.
 
 ## Codex migration
 
@@ -184,7 +184,7 @@ Routes and outcomes matched **8/8**. All five answerable requests returned the e
 
 ## Phase 5.2 title routing experiment
 
-**December 15, 2026 · Rolled back.** Eligible median latency improved by 35.5%, exceeding the 25% threshold. The follow-up went from three correct answers to one, so the trial failed the no-regression requirement. Phase 5.1 remains active.
+**December 15, 2026 · Rolled back.** Eligible median latency improved by 35.5%, exceeding the 25% threshold. The follow-up went from three correct answers to one, so the trial failed the no-regression requirement. Phase 5.1 was retained for the follow-up fix.
 
 **Method.** Three sequential rounds of the same [ten questions and expected evidence](reports/fujitsu/phase52/questions.json) per version, with GPT-6 Luna High, semantic caching off and tracing disabled. The [baseline](reports/fujitsu/phase52/before.jsonl) ran first, then the [experiment](reports/fujitsu/phase52/after.jsonl). The trial matched a narrow set of standalone reported-price questions to a unique normalized title of at least three words. It skipped model routing and restricted the existing Nomic search to that document. The writer and independent citation reviewer stayed unchanged. Five prompts used the shortcut in every round (15/30 requests). The set deliberately emphasizes named titles and does not estimate usage in ordinary chats.
 
@@ -207,6 +207,65 @@ Request times include the FastAPI TestClient call with the app initialized. Stag
 
 **Follow-up and restoration.** Two trial follow-ups failed to retrieve `8064:0` for the $130 increase. History always used normal routing. The [restored retriever](reports/fujitsu/phase52/follow-up-replay.json) reproduced the same hits for all three trial queries, including both misses. The [served follow-up](reports/fujitsu/phase52/served-follow-up.json) also abstained, while the [stock check](reports/fujitsu/phase52/served-stock.json) returned 12 with its citation. The experiment passed 72 tests. All four edited code and test files were restored to their original SHA-256 hashes and all 70 baseline tests passed. [Open retrieval issue](docs/Problems_and_Solutions.md#december-15-2026--title-and-follow-up-retrieval-misses)
 
+## Phase 5.3 document follow-ups
+
+**December 16, 2026 · Implemented on Phase 5.1.** The automatic chat retains citation IDs for four completed exchanges. The existing router identifies the referenced exchange when a question clearly continues one document. The retriever verifies the passage IDs and their common document ID against Chroma before searching that document again. The writer receives fresh passages. New topics, mixed requests and unverified hints keep ordinary retrieval. The Phase 5.2 title shortcut remains removed.
+
+- The [three recorded searches](reports/fujitsu/phase53/replay.json) each retrieved `8064:0` with the $130 increase in all three scoped attempts. Two of the saved searches share the same previously failing wording.
+- The [live API run](reports/fujitsu/phase53/live.jsonl) returned $571 and then $130 higher in three independent follow-ups to the original exchange, all citing `8064:0`. A [separate trace](reports/fujitsu/phase53/trace.json) recorded three Codex calls for routing, writing and review. Only `8064:0` and `8064:1` reached the writer.
+- The live run also switched to `3051:0` for the $1,650 renewal, abstained on a missing meter serial number, cited distinct bedroom and living room records, clarified an isolated follow-up after reset and returned 12 units for the stock check. Both [explicit demo APIs](reports/fujitsu/phase53/demos.json) retained their response fields.
+- All 72 automated tests passed. The served JavaScript ran with a simulated DOM, including a live $571 → $130 exchange, citation rollover, reset and a delayed reply. Visual layout was not tested.
+
+**Limits.** The router can still misinterpret references. IDs establish index membership only. Clients without citation hints continue to use normal retrieval. These targeted checks do not measure broader accuracy or speed.
+
+## Phase 5.4 title routing retest
+
+**December 16, 2026 · Accepted.** Eligible median time fell **37.1%**, exceeding the 25% requirement. The shortcut ran on all 15 eligible requests and none of the other 15. The normal route retained all 15 expected outcomes and its median fell slightly. The slowest joint comparison took 2.077 s longer, including 14.476 s in review. Joint median rose from 27.163 to 27.631 s. These three repeats per prompt show no material overall slowdown on the normal route, but do not establish tail latency or real-world coverage.
+
+| Requests | [Phase 5.3 median / slowest](reports/fujitsu/phase54/before.jsonl) | [Phase 5.4 median / slowest](reports/fujitsu/phase54/after.jsonl) | Expected outcomes |
+|---|---:|---:|---:|
+| Eligible (15) | 21.397 / 26.033 s | 13.451 / 15.079 s | 12 → 15 |
+| Normal route (15) | 21.736 / 30.049 s | 21.170 / 32.126 s | 15 → 15 |
+| All (30) | 21.533 / 30.049 s | 13.839 / 32.126 s | 27 → 30 |
+
+| Median when invoked | Eligible control | Eligible candidate | Other control | Other candidate |
+|---|---:|---:|---:|---:|
+| Routing | 7.769 s | Skipped | 9.448 s | 8.479 s |
+| Retrieval | 124 ms | 145 ms | 149 ms | 115 ms |
+| Writer | 7.021 s | 7.005 s | 6.988 s | 7.495 s |
+| Review | 6.845 s | 6.586 s | 6.521 s | 6.409 s |
+
+**Method.** Three sequential rounds of the [same ten questions](reports/fujitsu/phase52/questions.json) per version, control first. Both carried that round’s actual post citation into the original follow-up history to exercise Phase 5.3. FastAPI TestClient measured initialized requests with GPT-6 Luna High, tracing off and no semantic cache. Timings cover CLI subprocesses and retrieval tool callbacks. Provider input reuse and service load can vary. One local title map build took 1.18 s at startup. Total model calls fell from 72 to 60.
+
+**Quality.** The control missed the riddle three times. The candidate returned $800 from `4081:0` each time. Both retrieved the $571 bill and $1,650 renewal. One control reply rejected $900 without repeating $571, so 26/30 control requests included every expected fact or behavior. The candidate met all 30. Both handled the absent installation cost, duplicate Printful title, ambiguous product, deletion refusal and joint comparison correctly. All six follow-ups returned $130 from `8064:0`. Every answer passed independent support review and cited retrieved evidence (18 control, 21 candidate).
+
+**Scope.** Only standalone reported-amount forms with one matching title of at least three words qualify. Phase 5.4 uses an indexed passage ID as a hint for the Phase 5.3 retriever. The writer and reviewer use fresh evidence. [Tests](tests/test_codex_workflow.py) cover ambiguous names, unsafe requests, stale hints and history precedence.
+
+**Final verification.** All 74 automated tests passed. The [served JavaScript and API checks](reports/fujitsu/phase54/served.json) used a simulated DOM and live Codex on port 8016. The chat returned $571, followed by $130 higher with the same citation, then $1,650 from a different source. Rolling memory, delayed-response isolation, New chat, a fresh 12-unit inventory lookup and both explicit demo contexts passed. Visual layout was not checked.
+
+## Phase 6 semantic caching
+
+**December 16, 2026.** Limited to standalone, uniquely titled B1 questions about specific monetary amounts. All 33 requests matched the expected outcomes, facts and sources. Of the three warm hits, none reused an incorrect answer. This small sample does not establish a general error rate.
+
+| Question set | Mode | Hits | Median | p95 | Codex calls | Estimated credits / 100 |
+|---|---|---:|---:|---:|---:|---:|
+| Frozen Phase 5 | Disabled | 0/8 | 12.116 s | 27.566 s | 13 | 1.926 |
+| Frozen Phase 5 | Cold | 0/8 | 12.872 s | 27.214 s | 13 | 2.235 |
+| Frozen Phase 5 | Warm | 1/8 | 8.678 s | 25.265 s | 11 | 1.790 |
+| Same eight + three probes | Disabled | 0/11 | 13.643 s | 27.566 s | 20 | 2.099 |
+| Same eight + three probes | Cold | 0/11 | 13.242 s | 27.214 s | 20 | 2.083 |
+| Same eight + three probes | Warm | 3/11 | 8.028 s | 25.265 s | 14 | 1.568 |
+
+**What changed.** On the three eligible questions, median latency was 14.497 s disabled, 12.786 s cold and 117 ms warm. Warm reuse returned the original $571 with citation `8064:0` in 93 ms, its paraphrase in 122 ms and the distinct $1,650 renewal with `3051:0` in 117 ms. These hits made zero Codex calls. The $900 premise and $130 year-on-year change bypassed reuse. Both inventory questions, the two-source comparison, ambiguity, missing evidence and refusal retained their existing paths. The joint comparison remained the slowest request.
+
+**Method.** One sequential pass per mode through initialized FastAPI TestClient with GPT-6 Luna High, tracing off and local Nomic. The [frozen eight](reports/fujitsu/phase5/questions.json) came first. Added the bill paraphrase, increase and renewal in that order. Cold used a separate empty file for the paraphrase. Warm used the original bill and renewal entries only. The new evidence and citations on each hit matched the earlier reviewed answer. The [Phase 5 token rates](#phase-5-plain-english-case-questions) give estimates, excluding local compute. Provider input reuse and service times vary. Nearest-rank p95 is the maximum on these small sets. In a separate [local check](reports/fujitsu/cache/local-ms.json) with ten repetitions per mode and fixed writer and reviewer outputs, median disabled and miss times were 81 and 78 ms. One miss took 177 ms. No clear median overhead was measurable.
+
+[Disabled](reports/fujitsu/cache/disabled.jsonl) · [Cold](reports/fujitsu/cache/cold.jsonl) · [Warm](reports/fujitsu/cache/warm.jsonl) · [Metrics and token counts](reports/fujitsu/cache/metrics.json)
+
+**Scope and safeguards.** The [cache](src/agent/cache.py) stores up to 256 short, single-citation answers after independent review. It stores no transcript, raw question or source text. It uses the existing Nomic query vector, requires cosine similarity ≥0.90 and matches the document, fact with qualifiers, index manifest, current evidence, model, prompts and policy version. It checks the stored response, citation and literal amount against fresh passages. A full eight-hit search page bypasses reuse because there may be omitted evidence. Other cases and storage failures retain normal processing. [Usage and disable switch](Readme.md#serve-the-fujitsu-agent-locally)
+
+**Final verification.** All 76 automated tests passed. On [port 8016](http://127.0.0.1:8016/), the [served chat JavaScript](reports/fujitsu/cache/served.json) ran in a simulated DOM with real Codex and Ollama. A fresh chat reused the paraphrase in 81 ms. The follow-up returned $130 from the same post, then a topic switch returned $1,650 from a different post. The four-exchange limit, reset, late-response isolation, stock lookup and both explicit demo APIs passed. A [missing installation cost](reports/fujitsu/cache/missing.json) from the cached bill document returned insufficient evidence and left the cache unchanged. Visual layout was not rechecked.
+
 ## Roadmap
 
 | Milestone | Status | Checkpoint |
@@ -218,4 +277,6 @@ Request times include the FastAPI TestClient call with the app initialized. Stag
 | 5. Answer plain-English case questions | **Acceptance checks passed** | [Eight uncached requests](#phase-5-plain-english-case-questions) verified source selection, citations, clarification, missing evidence and scope. |
 | 5.1. [Reduce uncached latency](#phase-51-uncached-latency) | **Measured** | Eight checks passed. Exact single-item counts avoid two Codex calls. |
 | 5.2. [Test direct B1 title routing](#phase-52-title-routing-experiment) | **Rolled back** | Eligible prompts were faster, but two follow-up checks regressed. |
-| 6. [Evaluate semantic caching](PLAN.md#6-evaluate-semantic-caching) | **Planned** | Replay Phase 5 with a warm cache and compare correctness, citation support, incorrect reuse, latency and cost. |
+| 5.3. [Document follow-ups](#phase-53-document-follow-ups) | **Verified** | Fresh retrieval found the source in all nine targeted searches. |
+| 5.4. [Retest title routing](#phase-54-title-routing-retest) | **Accepted** | 37.1% lower eligible median, 30/30 expected outcomes. |
+| 6. [Semantic caching](#phase-6-semantic-caching) | **Measured for selected B1 amounts** | Disabled, cold and warm runs on the eight Phase 5 questions plus three additional checks. |

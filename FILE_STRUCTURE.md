@@ -175,7 +175,7 @@ The API and smoke script import the same `agent.workflow` modules. Run FastAPI a
 
 ### Layout for later phases
 
-Reuse the existing evaluation and chat modules. Create planned report and cache directories when their first files are ready.
+Reuse the existing evaluation and chat modules. The answer cache is separate from the benchmark data.
 
 | Responsibility | Existing or planned location |
 |---|---|
@@ -186,7 +186,7 @@ Reuse the existing evaluation and chat modules. Create planned report and cache 
 | Per-run evaluation summaries | `reports/fujitsu/evaluation/` |
 | Phase 5 plain-English case questions | `src/agent/chat.html`, `src/agent/api.py` and `src/agent/workflow/` |
 | Phase 5 uncached evaluation | `src/agent/evaluation/grounding.py` and `reports/fujitsu/phase5/` |
-| Phase 6 cache implementation and comparison results | `src/agent/cache/` and `reports/fujitsu/cache/` |
+| Phase 6 cache implementation and comparison results | `src/agent/cache.py`, `indexes/fujitsu/answers.sqlite3` and `reports/fujitsu/cache/` |
 
 Place unit tests in `tests/` beside the existing tests and save generated databases and indexes under the Git-ignored `datasets/` and `indexes/` roots. [Evaluation plan](PLAN.md#4-evaluate-routing-answers-and-guardrails)
 

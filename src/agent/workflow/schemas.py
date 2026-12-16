@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 
+CHAT_LIMIT = 8
 ToolName = Literal["search_documents", "inventory_lookup"]
 
 
@@ -22,6 +23,7 @@ class ToolCall(BaseModel):
 
 
 class ChatExchange(BaseModel):
+    citations: Annotated[list[Annotated[str, StringConstraints(max_length=256)]], Field(max_length=16)] = Field(default_factory=list)
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
     answer: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 
@@ -45,6 +47,7 @@ class CaseRoute(BaseModel):
 
 
 class ChatCaseRoute(CaseRoute):
+    document_turn: int = Field(default=0, ge=0, le=CHAT_LIMIT, strict=True)
     resolved_question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 

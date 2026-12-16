@@ -108,18 +108,29 @@ Compare the same eight independent questions before and after, including tool ca
 
 ### 5.2. Test direct routing by B1 title
 
-**Experiment complete, Phase 5.1 retained.** Three rounds per version showed a 35.5% median reduction for eligible requests. Two previously successful follow-ups missed their evidence on the normal route. The candidate failed the no-regression requirement and was removed. Before another routing experiment, investigate why different wordings retrieve different sources for the same follow-up. [Results and saved queries](PROGRESS.md#phase-52-title-routing-experiment)
+**Experiment complete, Phase 5.1 retained.** Three rounds per version showed a 35.5% median reduction for eligible requests. Two previously successful follow-ups missed their evidence on the normal route. The candidate failed the no-regression requirement and was removed. The saved query variants informed Phase 5.3. [Results and saved queries](PROGRESS.md#phase-52-title-routing-experiment)
+
+### 5.3. Preserve the document for a clear follow-up
+
+Use the existing four exchanges and router to select a single previously cited document. Check every passage ID against the B1 index and retrieve fresh evidence. Keep ordinary routing for unrelated, ambiguous, multi-source and B4 questions. Preserve the writer and evidence checks. [Verification](PROGRESS.md#phase-53-document-follow-ups)
+
+### 5.4. Retest speed
+
+**Accepted.** A standalone reported-amount question matching one unique B1 title can use the existing validated document hint and skip routing. Keep the writer and independent review. History, duplicate or missing titles, commands, comparisons and other unsupported phrasing use normal routing. [Phase 5.4 measurements](PROGRESS.md#phase-54-title-routing-retest)
 
 ### 6. Evaluate semantic caching
 
-Replay the frozen Phase 5 suite against the Phase 5.1 uncached implementation with the same data, model and scoring rules.
+**Implemented for a narrow set of public B1 amounts.** [Measurements and limits](PROGRESS.md#phase-6-semantic-caching)
 
-Cache validated answers to stable requests. Scope reuse to the scenario, evidence revision, explicit constraints, and model and policy configuration. Apply the same response checks on a cache hit. Compare cache-disabled and warm-cache runs on paraphrases and similar requests with different answers. Report cache hit rate, incorrect reuse, p95 latency, and estimated cost per 100 requests.
+1. **6.1 Store reviewed answers.** Keep at most 256 single-amount answers with their citation and local Nomic vector in a disposable SQLite file. Require fresh citation membership, literal support and a fully supported independent review before writing.
+2. **6.2 Match paraphrases.** Share the B1 search embedding with the cache. Compare only standalone questions about the same uniquely named document and exact fact, including modifiers. Require cosine similarity of at least 0.90.
+3. **6.3 Check every hit.** Retrieve again. Require an unchanged evidence fingerprint, index manifest, model settings and policy. Recheck the citation and amount before reusing the prior review. Keep history, proposed amounts, ambiguous questions, B4, comparisons and demos outside the cache. Fall back to normal processing on a miss or storage failure.
+4. **6.4 Measure the result.** Compare the frozen eight Phase 5 questions with caching disabled, cold and warm. Report additional paraphrase and near-miss checks separately. Expand only after testing new facts and scopes against incorrect reuse.
 
 ## Code layout
 
 - `src/agent/api.py` is the FastAPI entry point. The shared graph, router, writer, and schemas live in `src/agent/workflow/`. B1 retrieval and B4 tools live in `src/agent/b1/` and `src/agent/b4/`.
-- Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Keep case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache/`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
+- Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Keep case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache.py`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
 - Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
 
 ## Final comparison and deliverables

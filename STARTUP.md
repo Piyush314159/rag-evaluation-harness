@@ -12,7 +12,9 @@ open -a Ollama
 
 Open **[RAGEval chat](http://127.0.0.1:8016/)** and ask in plain English. Try “What is the temperature of the bedroom thermostat?” followed by “And the one in the living room?” Expect 67°F and 66°F with separate citations.
 
-The bar shows how many of the latest four exchanges are remembered. Choose **New chat** to clear the conversation and start a different case. [API docs](http://127.0.0.1:8016/docs)
+The bar shows the latest four exchanges. For a document follow-up, the chat can use the prior citation to find the source again. Choose **New chat** to clear the conversation and start a different case. [API docs](http://127.0.0.1:8016/docs)
+
+A few reviewed B1 amounts can be reused across new chats. To disable this, put `RAGEVAL_CACHE=0` before the server command. [Try a cache hit or clear it](Readme.md#serve-the-fujitsu-agent-locally)
 
 Press **Ctrl+C** in the server terminal to stop. If the port is busy, use another port in both the command and the URL.
 

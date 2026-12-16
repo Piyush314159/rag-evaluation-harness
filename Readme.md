@@ -1,6 +1,6 @@
 # RAGEval — Safety Evaluation for Agentic RAG
 
-RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The Phase 3 Fujitsu demo serves B1 document search, B4 SQLite lookup, and a combined policy-to-inventory lookup through LangGraph and FastAPI. Phase 4 completed offline evaluation. [Phase 5](PLAN.md#5-answer-plain-english-case-questions) adds automatic source selection and cited answers to plain-English questions. Phase 6 will evaluate semantic caching. [Run the Fujitsu demo](#serve-the-fujitsu-agent-locally) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
+RAGEval is a testbed for evaluating retrieval, tool routing, guardrails, and semantic caching in agentic RAG. The Phase 3 Fujitsu demo serves B1 document search, B4 SQLite lookup, and a combined policy-to-inventory lookup through LangGraph and FastAPI. Phase 4 completed offline evaluation. [Phase 5](PLAN.md#5-answer-plain-english-case-questions) adds automatic source selection and cited answers to plain-English questions. [Phase 6](PROGRESS.md#phase-6-semantic-caching) reuses reviewed amounts from uniquely named B1 documents. [Run the Fujitsu demo](#serve-the-fujitsu-agent-locally) · [Progress and results](PROGRESS.md) · [Pipeline diagrams](agent.md)
 
 ## TechQA RAG pipeline
 
@@ -196,7 +196,7 @@ If another service uses port 8001, change `--port 8001` to `--port 8016` and use
 
 Open the [RAGEval case chat](http://127.0.0.1:8001/). Type a question, press Send and expand the cited sources to inspect the evidence. Follow-ups can refer to the latest four completed exchanges. The memory bar shows the count. When full, each new exchange replaces the oldest in memory while earlier messages remain visible. **New chat** clears the transcript, draft and memory and discards any pending reply. No transcript is saved by the page.
 
-The API accepts optional `history` with up to four `question` and `answer` pairs in chronological order. Codex resolves references before retrieval. The writer and citation reviewer use the resolved question and fresh evidence. Omit history for a fresh request.
+The API accepts optional `history` with up to four `question` and `answer` pairs in chronological order. Each exchange can also include the previous reply’s `citations` array. The chat sends it automatically. For a clear follow-up about one B1 document, the existing router selects a recent exchange. The retriever verifies that all its passage IDs exist and belong to the same document, then searches that document again. Empty, invalid or mixed hints leave normal retrieval in place. Older clients can keep sending question and answer pairs alone. The writer and citation reviewer use the resolved question and fresh evidence. Omit history for a fresh request.
 
 ```bash
 curl -sS http://127.0.0.1:8001/ask -H 'Content-Type: application/json' \
@@ -204,6 +204,12 @@ curl -sS http://127.0.0.1:8001/ask -H 'Content-Type: application/json' \
 ```
 
 Omit `context_id` or use `auto`. Codex selects B1 posts, one simulated B4 scenario, or both. The response includes `outcome`, `message`, `citations` and `sources`. The example compares the author's 75° setting with a separate simulated 67°F bedroom reading. The post leaves the scale implicit. B4 exposes selected record fields for read-only questions. No action is performed. [Phase 5 acceptance results](PROGRESS.md#phase-5-plain-english-case-questions)
+
+With empty history, a narrowly phrased amount question such as `What was the first purchase price in "A simple maths riddle"?` can search one uniquely titled B1 document directly. Use double quotes or an unquoted title. Codex writes and independently reviews each new answer. Other questions, including follow-ups, use normal routing. [Phase 5.4 results](PROGRESS.md#phase-54-title-routing-retest)
+
+**Local answer cache.** With an empty chat, ask `What bill amount did the author of Help with crazy Alabama Power bill report?`. Choose **New chat** and ask `According to “Help with crazy Alabama Power bill?”, what was the bill amount?` Use double quotes around the title or omit them. Both should return $571 with citation `8064:0`. A follow-up asking how much higher it was than last year should return $130 using fresh retrieval.
+
+The cache is on by default. It shares one Nomic embedding with search and rechecks current evidence before reusing a reviewed single amount. History, proposed values, B4, joint questions and demo contexts bypass it. **New chat** clears conversation memory. Reviewed public amounts can persist across chats. The `X-RAGEval-Cache` response header reports `hit`, `miss`, `bypass` or `disabled`. To disable, start the server with `RAGEVAL_CACHE=0` before the command. To clear it, stop the server and delete only `indexes/fujitsu/answers.sqlite3`. Restart after rebuilding the B1 index.
 
 For a current stock count with no chat history, the router can identify one exact inventory item. When the name or SKU and case match uniquely, the app displays the quantity directly from the cited SQLite row. Free-form answers still use the Codex writer and a separate citation check. No semantic cache is involved. [Phase 5.1 measurements](PROGRESS.md#phase-51-uncached-latency)
 

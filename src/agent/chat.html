@@ -101,10 +101,10 @@
         <form class="compose-inner" id="chat-form">
           <div class="memory">
             <label for="memory">Chat memory</label>
-            <progress id="memory" max="4" value="0" aria-describedby="memory-help"></progress>
-            <span id="memory-count" role="status">0 of 4 exchanges</span>
+            <progress id="memory" max="8" value="0" aria-describedby="memory-help"></progress>
+            <span id="memory-count" role="status">0 of 8 exchanges</span>
           </div>
-          <p id="memory-help">Only the latest four exchanges are used for follow-ups.</p>
+          <p id="memory-help">Follow-ups use the latest eight case exchanges. Small talk doesn’t count.</p>
           <div class="entry">
             <label class="sr-only" for="question">Your question</label>
             <textarea id="question" placeholder="Type a question about this case…" rows="1" maxlength="2000" required></textarea>
@@ -170,8 +170,8 @@
       memory.value = exchanges.length;
       count.textContent = exchanges.length + " of " + memory.max + " exchanges";
       help.textContent = exchanges.length === memory.max
-        ? "Memory full. The next exchange replaces the oldest in memory."
-        : "Only the latest four completed exchanges are used for follow-ups.";
+        ? "Memory full. The next case exchange replaces the oldest in memory."
+        : "Follow-ups use the latest eight case exchanges. Small talk doesn’t count.";
     }
 
     function appendMessage(message) {
@@ -199,7 +199,7 @@
       const request = new AbortController();
       pending = request;
       question.value = "";
-      status.textContent = "Searching this case…";
+      status.textContent = "Replying…";
       updateControls();
       appendMessage({ user: true, label: "You", text: prompt });
 
@@ -214,7 +214,11 @@
         const result = await response.json();
         if (pending !== request) return;
         appendMessage({ label: outcomeLabels[result.outcome], text: result.message, citations: result.citations, sources: result.sources });
-        exchanges.push({ question: prompt, answer: result.message.slice(0, 4000) });
+        if (response.headers?.get("X-RAGEval-Reply") === "small-talk") return;
+        exchanges.push({
+          question: prompt, answer: result.message.slice(0, 4000),
+          citations: result.outcome === "answer" ? result.citations : [],
+        });
         if (exchanges.length > memory.max) exchanges.shift();
       } catch {
         if (pending !== request) return;
