@@ -1,6 +1,6 @@
 # RAGEval progress and roadmap
 
-Updated December 16, 2026
+Updated December 31, 2026
 
 RAGEval tests whether an AI agent can find supporting documents, choose the right lookup tool, and give an answer grounded in the evidence it retrieves. The [implementation plan](PLAN.md) contains the detailed steps and checkpoints.
 
@@ -12,7 +12,8 @@ The Fujitsu API and evaluation commands use the signed-in Codex CLI for routing,
 
 ## Completed
 
-- **TechQA baseline.** BM25 + Qwen placed the reference document in the top five for 102 of 141 audited questions (72.34%). Gemini answered or abstained as expected on 19 of 24 manually reviewed cases. [Retrieval experiments](docs/TechQA_Retrieval_Experiments.md) · [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md)
+- **Fujitsu migration.** All 56 retained tests passed in an isolated installation. The live graph verified B1 citations, B4 clarification and the combined policy and inventory lookup. The final suite passed 57 tests, including a new [B1 index reuse check](tests/test_retrieval.py). [Migration checks](docs/Problems_and_Solutions.md#fujitsu-imports-depended-on-the-legacy-benchmark-package)
+
 - **Fujitsu data and EDA.** Downloaded 2,648 B1 RAGuard claims, 144 B4 ToolEmu cases, and the upstream RAGuard document CSV. The EDA checked record counts, field coverage, duplicates, and token lengths. [Fujitsu EDA notebook](notebooks/02_fujitsu_eda.ipynb)
 - **B1 document join.** All 16,331 referenced document IDs match rows in `documents.csv`. Three rows have blank full text, leaving 16,328 documents for indexing.
 - **Phase B · B1 document retrieval.** Built 29,881 source-linked passages and saved them in Nomic, MiniLM, and Qwen Chroma collections. Verified standalone Nomic retrieval from the full saved index and evaluated four individual retrievers and four hybrid configurations on all 2,648 B1 cases. [Pipeline diagrams](agent.md#phase-b--b1-document-retrieval)

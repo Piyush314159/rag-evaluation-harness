@@ -22,18 +22,11 @@ gemini_api_key
 ._*
 .ipynb_checkpoints/
 
-# Downloaded TechQA inputs, model weights, and generated indexes
-/datasets
-/datasets/techqa/corpus.zip
-/datasets/techqa/train.json
+# Local Fujitsu data, model weights and generated stores
+/datasets/
 /models/
 /indexes/
 
-# Generated provider traces (documented run snapshots are tracked)
-/reports/gemini/techqa_rag_gemini_*.json
-/reports/gemini/techqa_rag_gemini_*.jsonl
-/reports/ollama/techqa_rag_ollama_*.json
-/reports/ollama/techqa_rag_ollama_*.jsonl
 /PLAN.md
 /agent.md
 /PROGRESS.md

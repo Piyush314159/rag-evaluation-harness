@@ -1,4 +1,4 @@
-# Start RAGEval
+# Start the Fujitsu agent
 
 ## Daily startup on this Mac
 
@@ -24,7 +24,7 @@ From the RAGEval folder, with Python 3.11, Codex CLI and Ollama installed, run t
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -e '.[agent,dense,serving]' langchain-text-splitters
+.venv/bin/python -m pip install -e '.[agent,dense,serving]'
 codex login status
 open -a Ollama
 ollama pull nomic-embed-text:v1.5

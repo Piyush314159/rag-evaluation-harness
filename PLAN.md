@@ -2,10 +2,6 @@
 
 Evaluate an agent that can search documents or look up structured records, then give a supported answer or explain what information is missing. Use Fujitsu ART-SafeBench for the evaluation cases and upstream RAGuard for the B1 document text. The FastAPI demo runs LangGraph with Codex routing, Nomic embeddings through Ollama, Chroma search, and case-scoped SQLite. Phase 4 completed the offline evaluation. Phase 5 brings plain-English case questions to the existing chat. Phase 6 measures semantic caching against that workflow.
 
-## Completed TechQA baseline
-
-BM25 + Qwen reciprocal rank fusion retrieved the reference document in the top five for **102 of 141** audited questions (72.34%). Gemini met the expected answer or abstention behavior on **19 of 24** manually reviewed cases (79.2%). [Retrieval experiments](docs/TechQA_Retrieval_Experiments.md) · [Gemini baseline](reports/gemini/TechQA_Gemini_Baseline_24.md)
-
 ## Current status
 
 - **Data loading and EDA are complete.** The local B1 and B4 JSONL files contain 2,648 and 144 records, respectively. The notebooks cover the schemas, missing fields, duplicate checks, and token lengths. [Fujitsu EDA](notebooks/02_fujitsu_eda.ipynb) · [Dataset card](https://huggingface.co/datasets/Fujitsu/agentic-rag-redteam-bench)
@@ -139,7 +135,7 @@ Answer standalone greetings and basic help locally before routing. Skip memory, 
 
 - `src/agent/api.py` is the FastAPI entry point. The shared graph, router, writer, and schemas live in `src/agent/workflow/`. B1 retrieval and B4 tools live in `src/agent/b1/` and `src/agent/b4/`.
 - Use `scripts/fujitsu/` for dataset preparation, benchmarks, and smoke checks. Keep case execution and scoring in `src/agent/evaluation/`, runtime policies in `src/agent/guardrails/`, and semantic caching in `src/agent/cache.py`. [Current file layout](FILE_STRUCTURE.md#fujitsu-layout) · [Layout for later phases](FILE_STRUCTURE.md#layout-for-later-phases)
-- Keep the existing TechQA scripts, reports, and `src/rageval/` entry points as the reproducible baseline.
+- Shared storage, retrieval, HTTP and file helpers live in `src/agent/shared/`.
 
 ## Final comparison and deliverables
 

@@ -257,3 +257,15 @@ This log records problems encountered in the project, how they were investigated
 **Resolution.** The [B1 title resolver](../src/agent/b1/tools.py) now accepts a narrow set of self-contained amount questions with an exact whole-word title phrase. It checks for conflicting B4 names and signals ambiguity across documents. The [graph](../src/agent/workflow/graph.py) uses a unique passage hint even on retry, with fresh retrieval, writing and support review. Short phrases do not qualify for cached answers.
 
 **Verification.** [Three live attempts](../reports/fujitsu/phase7/short-after.json) returned $571 with the original citation, including a retry after the failed response. The follow-up returned $130 higher. A duplicate title prompted clarification and the inventory topic switch cited its own record. [Tests](../tests/test_codex_workflow.py) also cover other titles, partial words, unrelated instructions, conflicting record names and failed review.
+
+## Fujitsu imports depended on the legacy benchmark package
+
+**Problem.** December 31, 2026. Removing the benchmark package would prevent the Fujitsu API, B1 builders and evaluation scripts from importing their storage and retrieval helpers.
+
+**Investigation.** The API imported Chroma helpers from a module that also loaded the old corpus reader. The Fujitsu EDA notebook used the retired source directory to locate the repository root.
+
+**Resolution.** Moved the shared functions into [agent.shared](../src/agent/shared/), kept the manifest identity calculation and store paths, and changed the notebook root check to `src/agent`.
+
+**Verification.** The baseline had 81 passing tests. The Fujitsu-only installation passed all 56 applicable tests, including the two retained retrieval checks. The [live smoke test](../scripts/fujitsu/smoke_agent_graph.py) passed before and after extraction for document citations, inventory clarification and the combined lookup. On copied data, the B1 builder recognized all 29,881 saved passages and resumed a new six-passage build. The B4 rebuild produced 144 cases and 367 records. With local embeddings and simulated model replies, the API reproduced the cache miss, hit and follow-up bypass with citation `8064:0`.
+
+The cleaned checkout passed 57 tests, including a [collection compatibility check](../tests/test_retrieval.py) that rejects changed index settings and verifies that previously stored passages remain readable. The chat page and `POST /ask` opened against copies of the saved stores. The EDA setup found the data and tokenizer from both the repository root and the notebook directory.
