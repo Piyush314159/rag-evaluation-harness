@@ -6,7 +6,7 @@ from agent.b4.inventory import make_inventory_lookup
 from agent.workflow.graph import build_graph
 from agent.workflow.response_writer import make_response_writer
 from agent.workflow.router import make_model_router
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 
 case = load_b1_case(B1_PATH, "B1-RAGuard-8ecf42a39f54")
 index_dir = PROJECT_ROOT / "indexes/fujitsu/b1"

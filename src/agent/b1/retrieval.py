@@ -5,8 +5,8 @@ from langchain_core.documents import Document
 
 from agent.b1.cases import B1_PATH, PROJECT_ROOT, load_b1_case
 from agent.b1.embeddings import embed_nomic_query
-from rageval.ingestion.chroma_store import open_store
-from rageval.retrieval.bm25 import BM25
+from agent.shared.chroma_store import open_store
+from agent.shared.bm25 import BM25
 
 
 def search_b1_case(

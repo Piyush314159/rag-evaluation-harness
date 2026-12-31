@@ -16,7 +16,7 @@ from agent.evaluation.held_out import (
 )
 from agent.workflow.codex import codex_provenance
 from agent.workflow.tracing import flush_agent_traces
-from rageval.files import write_atomic
+from agent.shared.files import write_atomic
 
 
 BASELINE = PROJECT_ROOT / "reports/fujitsu/phase4/point5"

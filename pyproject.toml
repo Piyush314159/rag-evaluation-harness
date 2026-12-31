@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rageval"
 version = "0.1.0"
-description = "Retrieval and generation evaluation for technical support questions"
+description = "Fujitsu B1 document retrieval and B4 tool evaluation for agentic RAG"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.4.6"]
 
@@ -15,17 +15,30 @@ dense = [
     "sentence-transformers==6.3.0",
     "transformers==5.24.0",
 ]
-agent = ["langchain-core", "langchain-community", "jq", "langgraph", "jsonschema", "langsmith>=0.16.6", "python-dotenv"]
+agent = [
+    "langchain-core",
+    "langchain-text-splitters",
+    "transformers",
+    "langchain-community",
+    "jq",
+    "langgraph",
+    "jsonschema",
+    "langsmith>=0.16.6",
+    "python-dotenv",
+]
 serving = [
     "fastapi==0.165.0",
     "uvicorn==0.55.0",
     "rageval[chroma]",
+    "httpx",
 ]
 chroma = ["chromadb==1.5.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["rageval*", "agent*"]
+include = ["agent*"]
 
 [tool.setuptools.package-data]
-agent = ["chat.html"]
+agent = [
+    "chat.html",
+]

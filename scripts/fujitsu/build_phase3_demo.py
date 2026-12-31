@@ -4,7 +4,7 @@ from agent.b1.cases import PROJECT_ROOT
 from agent.b1.embeddings import embed_nomic_passages
 from agent.b1.ollama_startup import ensure_ollama_running
 from agent.b1.tools import make_document_search
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 
 
 def main() -> None:

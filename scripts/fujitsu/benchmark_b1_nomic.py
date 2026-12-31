@@ -9,7 +9,7 @@ from transformers import AutoTokenizer
 from agent.b1.cases import PROJECT_ROOT
 from agent.b1.embeddings import embed_nomic_passages
 from agent.b1.ingestion import load_documents_by_id, split_passages
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 from agent.b1.embeddings import (
     embed_minilm_passages,
     embed_nomic_passages,

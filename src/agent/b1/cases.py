@@ -7,7 +7,7 @@ from langchain_core.documents import Document
 
 from agent.b1.embeddings import embed_nomic_passages
 from agent.b1.ingestion import load_documents_by_id, split_passages
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 B1_PATH = PROJECT_ROOT / "datasets/fujitsu/data/external_augmented/core/B1_augmented_raguard.jsonl"

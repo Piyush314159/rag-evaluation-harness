@@ -6,7 +6,7 @@ from transformers import AutoTokenizer
 from agent.b1.cases import PROJECT_ROOT
 from agent.b1.embeddings import embed_nomic_passages
 from agent.b1.ingestion import load_documents_by_id, split_passages
-from rageval.ingestion.chroma_store import (
+from agent.shared.chroma_store import (
     collection_identity,
     create_collection,
     open_store,

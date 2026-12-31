@@ -22,7 +22,7 @@ from agent.workflow.response_writer import CASE_PROMPT, make_response_writer
 from agent.workflow.router import make_case_router, make_model_router
 from agent.workflow.schemas import CHAT_LIMIT, AgentResponse, CaseResponse, ChatExchange
 from agent.workflow.tracing import flush_agent_traces, invoke_agent
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 
 
 class AskRequest(BaseModel):

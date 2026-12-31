@@ -9,7 +9,7 @@ from agent.b4.cases import load_cases as load_b4_cases
 from agent.b4.seed import DATABASE_PATH
 from agent.evaluation.full_b1 import load_cases as load_b1_cases, summarize
 from agent.evaluation.held_out import PILOT_MANIFEST, digest, held_out_references, score_b1, validate_snapshot
-from rageval.files import write_atomic
+from agent.shared.files import write_atomic
 
 
 ROOT = Path(__file__).resolve().parents[2]

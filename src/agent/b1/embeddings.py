@@ -1,4 +1,4 @@
-from rageval.generation.http import post_json
+from agent.shared.http import post_json
 
 
 def embed_nomic_passages(texts: list[str]) -> list[list[float]]:

@@ -3,7 +3,7 @@ import json
 
 from agent.b1.cases import PROJECT_ROOT
 from agent.b1.embeddings import embed_minilm_passages, embed_qwen_passages
-from rageval.ingestion.chroma_store import (
+from agent.shared.chroma_store import (
     collection_identity,
     create_collection,
     open_store,

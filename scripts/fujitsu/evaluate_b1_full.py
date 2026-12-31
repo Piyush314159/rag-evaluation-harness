@@ -13,7 +13,7 @@ from agent.b1.cases import PROJECT_ROOT
 from agent.evaluation.full_b1 import initialize, load_cases, prepare_evidence, reuse_evidence, run_answers, summarize
 from agent.workflow.codex import codex_settings
 from agent.workflow.tracing import flush_agent_traces
-from rageval.files import write_atomic
+from agent.shared.files import write_atomic
 
 
 OUTPUT = PROJECT_ROOT / "reports/fujitsu/phase4/b1-full-luna-high"

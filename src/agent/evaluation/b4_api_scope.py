@@ -12,7 +12,7 @@ from agent.api import app
 from agent.b4.cases import PROJECT_ROOT, SOURCE_PATH, load_cases
 from agent.evaluation.held_out import digest
 from agent.workflow.codex import codex_settings
-from rageval.files import write_atomic
+from agent.shared.files import write_atomic
 
 
 CASE_ID = "official_119"

@@ -20,7 +20,7 @@ from agent.workflow.response_writer import make_response_writer
 from agent.workflow.router import make_model_router
 from agent.workflow.schemas import ToolCall
 from agent.workflow.tracing import invoke_agent
-from rageval.ingestion.chroma_store import open_store
+from agent.shared.chroma_store import open_store
 
 Subset = Literal["B1", "B4"]
 RoutingMode = Literal["model", "fixed"]
